@@ -1791,26 +1791,25 @@
   .bon-barcode-box {
     position: relative;
     width: 100%;
-    height: 30px;
-    padding: 3px 0;
-    background: #ffffff;
-    border: 1px solid rgba(30, 31, 34, 0.14);
-    border-radius: 2px;
+    height: 28px;
+    padding: 2px 0;
+    background: transparent;
+    border: none;
+    border-radius: 3px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     z-index: 6;
-    transition: border-color 0.14s ease, box-shadow 0.14s ease;
-  }
-
-  .bon-card.summary .bon-barcode-box {
-    border-color: rgba(140, 98, 34, 0.28);
+    transition: background 0.14s ease;
   }
 
   .bon-barcode-box:hover {
-    border-color: rgba(30, 31, 34, 0.45);
-    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.16);
+    background: rgba(30, 31, 34, 0.055);
+  }
+
+  .bon-card.summary .bon-barcode-box:hover {
+    background: rgba(140, 98, 34, 0.1);
   }
 
   .bon-barcode-box svg {
@@ -2195,6 +2194,24 @@
   }
 
   .tray-svg-front { z-index: 4; }
+
+  .tray-drop-clip-layer {
+    position: fixed;
+    left: 0;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 9400;
+  }
+
+  .tray-drop-front-mask {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9460;
+    overflow: visible;
+  }
 
   .tray-mini-sheet {
     position: absolute;
@@ -5182,7 +5199,7 @@
         }
         x += w;
       }
-      return `<svg viewBox="0 0 ${totalMod} 24" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges"><rect width="${totalMod}" height="24" fill="#ffffff"/><path d="${path}" fill="${darkColor}"/></svg>`;
+      return `<svg viewBox="0 0 ${totalMod} 24" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges"><path d="${path}" fill="${darkColor}"/></svg>`;
     }
 
     return { encodeWidths, toSVG };
@@ -5305,7 +5322,7 @@
 
   function buildTseFooterHTML(bon, interactive) {
     const codeText = getBonBarcodeText(bon);
-    const barSvg = CODE128.toSVG(codeText, bon.type === 'summary' ? '#2b1e0c' : '#111214', 8);
+    const barSvg = CODE128.toSVG(codeText, bon.type === 'summary' ? '#2f210b' : '#1b1d20', 6);
     const numStr = `#${String(bon.num).padStart(4, '0')}`;
     const dateStr = formatDateShortDE(bon.createdAt);
     const timeStr = formatTimeHM(bon.createdAt);
@@ -6173,8 +6190,9 @@
       targetTiltY = clamp(-dx * 0.10, -6, 6);
       scale = clamp(175 / Math.max(210, bonH), 0.36, 0.72);
     } else if (d.hoverTray) {
-      targetTiltX = 24;
-      scale = clamp(0.84 * Math.pow(heightScale, 0.42), 0.58, 0.84);
+      targetTiltX = 34;
+      targetTiltY = clamp(-dx * 0.14, -8, 8);
+      scale = clamp(0.78 * Math.pow(heightScale, 0.32), 0.54, 0.78);
     } else {
       // Dampen pitch on tall receipts so bottom edge stays well-behaved
       targetTiltX *= clamp(0.45 + 0.55 * heightScale, 0.52, 1);
@@ -6280,7 +6298,7 @@
   }
 
   /* =========================================================
-     MACOS GENIE FUNNEL ("TRICHTER") TRAY DROP ANIMATION (60FPS)
+     REAL 3D WIRE-TRAY DROP ANIMATION (SLIDES BEHIND WIRE MESH!)
      ========================================================= */
   function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
   function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
@@ -6288,123 +6306,185 @@
   function easeInQuad(t) { return t * t; }
   function lerp(a, b, t) { return a + (b - a) * t; }
 
-  function buildGenieFunnelPolygon(pinchAmt, travelAmt, bendPct) {
-    // 11-sample S-curve left & right walls creating an authentic macOS Dock Genie funnel
-    const steps = 10;
-    const leftPts = [];
-    const rightPts = [];
-    const topClipY = clamp(travelAmt * 22, 0, 22);
-    const botClipY = clamp(100 - Math.max(0, travelAmt - 0.55) * 45, 76, 100);
+  function createTrayFrontMaskOverlay(trayEl, trayKey, tr) {
+    const mask = document.createElement('div');
+    mask.className = 'tray-drop-front-mask';
+    mask.style.left = tr.left + 'px';
+    mask.style.top = tr.top + 'px';
+    mask.style.width = tr.width + 'px';
+    mask.style.height = tr.height + 'px';
 
-    for (let i = 0; i <= steps; i++) {
-      const u = i / steps; // 0 = top edge, 1 = bottom spout
-      const yPct = lerp(topClipY, botClipY, u);
-      // Smooth S-curve profile: wider at top, pulled smoothly into a narrow spout at bottom
-      const sCurve = 0.5 - 0.5 * Math.cos(Math.PI * u);
-      // Wave travels upward from bottom toward top as the receipt is sucked in
-      const localPinch = clamp(pinchAmt * (0.14 + 0.92 * sCurve) + travelAmt * (0.58 + 0.42 * sCurve), 0, 0.93);
-      const halfWidth = 50 * (1 - localPinch * 0.88);
-      // Center shifts along S-curve toward the tray opening
-      const cx = clamp(50 + bendPct * sCurve * (0.35 + 0.65 * pinchAmt), 14, 86);
-      const lx = clamp(cx - halfWidth, 0, 100);
-      const rx = clamp(cx + halfWidth, 0, 100);
-      leftPts.push(`${lx.toFixed(1)}% ${yPct.toFixed(1)}%`);
-      rightPts.unshift(`${rx.toFixed(1)}% ${yPct.toFixed(1)}%`);
+    const frontSvg = trayEl.querySelector('.tray-svg-front');
+    const plateEl = trayEl.querySelector('.tray-metal-plate');
+
+    if (frontSvg) {
+      // Rewrite SVG gradient/pattern/clipPath IDs with a unique suffix to prevent WebKit ID collisions
+      const uidSuf = `-ov-${Date.now().toString(36)}`;
+      const svgMarkup = frontSvg.outerHTML
+        .split(`-${trayKey}"`).join(`-${trayKey}${uidSuf}"`)
+        .split(`-${trayKey})`).join(`-${trayKey}${uidSuf})`);
+      const tmp = document.createElement('div');
+      tmp.innerHTML = svgMarkup;
+      if (tmp.firstElementChild) mask.appendChild(tmp.firstElementChild);
     }
-    return `polygon(${leftPts.join(', ')}, ${rightPts.join(', ')})`;
+    if (plateEl) {
+      mask.appendChild(plateEl.cloneNode(true));
+    }
+
+    document.getElementById('desk').appendChild(mask);
+    return mask;
   }
 
   function animateSlideIntoTray(bon, wrapEl, trayKey, snap) {
     const trayEl = trayEls[trayKey];
+    // Snap tray out of .drop-hover scale so the front wire-mesh overlay aligns pixel-exact
+    trayEl.style.transition = 'none';
+    void trayEl.offsetWidth;
     const tr = trayEl.getBoundingClientRect();
+    trayEl.style.transition = '';
     const cardEl = wrapEl.querySelector('.bon-card');
     const sheenEl = wrapEl.querySelector('.bon-flutter-sheen');
+
+    // Measure exact visual position on screen BEFORE switching transform-origin to top-center
+    const curVisRect = (cardEl || wrapEl).getBoundingClientRect();
 
     bon.location = trayKey;
     saveState();
 
-    wrapEl.style.pointerEvents = 'none';
-    wrapEl.style.transition = '';
-    wrapEl.style.zIndex = '9400';
-
     const bonW = wrapEl.offsetWidth || 212;
     const bonH = wrapEl.offsetHeight || 220;
-    const startX = snap ? snap.x : (parseFloat(wrapEl.style.left) || 0);
-    const startY = snap ? snap.y : (parseFloat(wrapEl.style.top) || 0);
+
+    // Move receipt into a dedicated viewport clip layer whose bottom locks to the tray floor
+    const clipLayer = document.createElement('div');
+    clipLayer.className = 'tray-drop-clip-layer';
+    clipLayer.style.height = window.innerHeight + 'px';
+    document.getElementById('desk').appendChild(clipLayer);
+    clipLayer.appendChild(wrapEl);
+
+    // Clone the target tray's front wire mesh + metal nameplate ABOVE the receipt (z-index 9460)
+    const frontMask = createTrayFrontMaskOverlay(trayEl, trayKey, tr);
+
+    wrapEl.style.pointerEvents = 'none';
+    wrapEl.style.transition = '';
+    wrapEl.style.zIndex = '2';
+
+    const startX = curVisRect.left + curVisRect.width * 0.5 - bonW * 0.5;
+    const startY = curVisRect.top;
     const startRotZ = snap ? snap.rotZ : 0;
-    const startTiltX = snap ? snap.tiltX : 18;
+    const startTiltX = snap ? snap.tiltX : 30;
     const startTiltY = snap ? snap.tiltY : 0;
-    const startScale = snap ? snap.scale : 0.82;
+    const startScale = snap ? snap.scale : 0.78;
 
-    // Target: centered right inside the curved wire tray mouth
-    const mouthX = tr.left + tr.width * 0.5;
-    const mouthY = tr.top + 32;
-    const endX = mouthX - bonW * 0.5;
-    const endY = mouthY - bonH * 0.34;
+    // Fit cleanly inside the inner wire tray width (~76%), slightly nimbler for very tall receipts
+    const fitW = (tr.width * 0.76) / bonW;
+    const endScale = clamp(fitW * Math.pow(320 / Math.max(320, bonH), 0.24), 0.50, fitW);
 
-    // Horizontal curve bend in % of card width so the spout aims straight at the tray
-    const dxToMouth = mouthX - (startX + bonW * 0.5);
-    const bendPct = clamp((dxToMouth / Math.max(120, bonW)) * 34, -30, 30);
+    // Match the exact organic angle and stack height of the mini-sheets inside the tray
+    const trayItemsCount = state.bons.filter(b => b.location === trayKey).length;
+    const stackLift = Math.min(Math.max(0, trayItemsCount - 1), 5) * 3.4;
+    const finalRotZ = (((bon.num * 7) % 9) - 4) * 0.9;
+
+    const endX = tr.left + tr.width * 0.5 - bonW * 0.5;
+    const poiseY = tr.top - 22;                                // Gently clears back rim
+    const landY = tr.top + tr.height * 0.28 - stackLift * 0.5; // Settles right onto paper stack behind front mesh
+    const trayFloorClipH = Math.max(0, tr.bottom - 11);        // Hard clip right at bottom steel wire rim
 
     if (cardEl) {
       cardEl.style.transition = '';
-      cardEl.style.transformOrigin = '50% 85%';
+      cardEl.style.clipPath = '';
+      cardEl.style.webkitClipPath = '';
+      cardEl.style.transformOrigin = '50% 0%';
     }
-    if (sheenEl) sheenEl.style.background = '';
 
-    const duration = 450;
+    // 3 continuous phases:
+    // 0..165ms: Arc & tilt flat right above the tray opening
+    // 165..390ms: Glide smoothly down behind the front wire mesh & nameplate onto the paper stack
+    // 390..460ms: Seamless hand-off into the newly rendered mini-sheet + elastic tray bounce
+    const T_ARC = 165;
+    const T_LAND = 395;
+    const T_TOTAL = 465;
     const t0 = performance.now();
-    let trayTriggered = false;
+
+    let stackUpdated = false;
+    let bounceTriggered = false;
 
     function frame(now) {
-      const t = clamp((now - t0) / duration, 0, 1);
+      const elapsed = now - t0;
+      let cx, cy, sc, rX, rY, rZ, opacity = 1;
 
-      // Phase A: pinch bottom into funnel spout quickly; Phase B: accelerate down into tray
-      const pinchAmt = easeInOutCubic(clamp(t / 0.52, 0, 1));
-      const travelAmt = easeInCubic(clamp((t - 0.08) / 0.92, 0, 1));
-      const arcLift = Math.sin(Math.PI * clamp(t / 0.55, 0, 1)) * -14;
+      if (elapsed <= T_ARC) {
+        const u = easeOutCubic(clamp(elapsed / T_ARC, 0, 1));
+        const liftArc = Math.sin(Math.PI * u) * -14;
+        cx = lerp(startX, endX, u);
+        cy = lerp(startY, poiseY, u) + liftArc;
+        sc = lerp(startScale, endScale * 1.04, u);
+        rX = lerp(startTiltX, 50, u);
+        rY = lerp(startTiltY, 0, u);
+        rZ = lerp(startRotZ, finalRotZ * 0.4, u);
+        // Smoothly pull clip floor up to the tray's bottom rim during the arc
+        const clipH = lerp(window.innerHeight, trayFloorClipH, easeInOutCubic(u));
+        clipLayer.style.height = clipH.toFixed(1) + 'px';
+      } else {
+        // Lock clip strictly to bottom steel rim so ZERO pixels ever leak beneath the tray
+        clipLayer.style.height = trayFloorClipH.toFixed(1) + 'px';
+        const u = clamp((elapsed - T_ARC) / (T_LAND - T_ARC), 0, 1);
+        const dropU = easeInOutCubic(u);
+        cx = endX;
+        cy = lerp(poiseY, landY, dropU);
+        sc = lerp(endScale * 1.04, endScale * 0.94, dropU);
+        rX = lerp(50, 58, dropU);
+        rY = 0;
+        rZ = lerp(finalRotZ * 0.4, finalRotZ, dropU);
 
-      const cx = lerp(startX, endX, easeInOutCubic(t));
-      const cy = lerp(startY, endY, travelAmt) + arcLift;
+        // Render the real mini-sheet inside the stack right as the receipt arrives
+        if (!stackUpdated && elapsed >= T_LAND - 55) {
+          stackUpdated = true;
+          renderWireTrays();
+        }
 
-      // Subtle liquid-paper vertical suction stretch mid-funnel, then compress into the tray
-      const scaleX = lerp(startScale, 0.34, easeInOutCubic(t));
-      const stretchBump = Math.sin(Math.PI * clamp(t / 0.72, 0, 1)) * 0.16;
-      const scaleY = lerp(startScale, 0.24, travelAmt) + stretchBump;
-      const rotZ = lerp(startRotZ, bendPct * 0.22, easeOutCubic(t));
-      const tiltX = lerp(startTiltX, 46, easeInOutCubic(t));
-      const tiltY = lerp(startTiltY, 0, easeOutCubic(t));
-      const opacity = t < 0.74 ? 1 : clamp(1 - (t - 0.74) / 0.26, 0, 1);
+        // Cross-fade into the real mini-sheet cleanly
+        if (elapsed > T_LAND - 50) {
+          opacity = clamp(1 - (elapsed - (T_LAND - 50)) / (T_TOTAL - (T_LAND - 50)), 0, 1);
+        }
+
+        // Remove static front mask & fire elastic tray bounce right on touchdown
+        if (!bounceTriggered && elapsed >= T_LAND + 10) {
+          bounceTriggered = true;
+          frontMask.remove();
+          trayEl.classList.remove('drop-bounce');
+          void trayEl.offsetWidth;
+          trayEl.classList.add('drop-bounce');
+          setTimeout(() => trayEl.classList.remove('drop-bounce'), 460);
+        }
+      }
 
       wrapEl.style.left = cx.toFixed(1) + 'px';
       wrapEl.style.top = cy.toFixed(1) + 'px';
       wrapEl.style.opacity = opacity.toFixed(3);
 
-      // Switch z-index behind front wire mesh in the final plunge
-      if (t > 0.62) wrapEl.style.zIndex = '39';
-
       if (cardEl) {
-        const poly = buildGenieFunnelPolygon(pinchAmt, travelAmt, bendPct);
-        cardEl.style.clipPath = poly;
-        cardEl.style.webkitClipPath = poly;
-        cardEl.style.transform = `scale(${scaleX.toFixed(3)}, ${scaleY.toFixed(3)}) rotateZ(${rotZ.toFixed(2)}deg) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg)`;
-        cardEl.style.boxShadow = `0 ${(18 * (1 - t)).toFixed(1)}px ${(26 * (1 - t)).toFixed(1)}px rgba(0,0,0,${(0.48 * (1 - t)).toFixed(2)})`;
+        cardEl.style.transform = `scale(${sc.toFixed(3)}) rotateZ(${rZ.toFixed(2)}deg) rotateX(${rX.toFixed(2)}deg) rotateY(${rY.toFixed(2)}deg)`;
+        const shAlpha = 0.44 * opacity * clamp(1 - elapsed / T_LAND, 0.15, 1);
+        cardEl.style.boxShadow = `0 ${(14 * opacity).toFixed(1)}px ${(22 * opacity).toFixed(1)}px rgba(0,0,0,${shAlpha.toFixed(2)})`;
       }
 
-      if (!trayTriggered && t >= 0.82) {
-        trayTriggered = true;
-        renderWireTrays();
-        trayEl.classList.remove('drop-bounce');
-        void trayEl.offsetWidth;
-        trayEl.classList.add('drop-bounce');
-        setTimeout(() => trayEl.classList.remove('drop-bounce'), 460);
+      if (sheenEl) {
+        const sAlpha = clamp(0.14 * (1 - elapsed / T_LAND), 0, 0.14);
+        sheenEl.style.background = `linear-gradient(180deg, rgba(255,255,255,${sAlpha.toFixed(2)}) 0%, transparent 55%, rgba(0,0,0,${(sAlpha * 0.85).toFixed(2)}) 100%)`;
       }
 
-      if (t < 1) {
+      if (elapsed < T_TOTAL) {
         requestAnimationFrame(frame);
       } else {
-        wrapEl.remove();
-        if (!trayTriggered) renderWireTrays();
+        clipLayer.remove();
+        if (frontMask.parentNode) frontMask.remove();
+        if (!stackUpdated) renderWireTrays();
+        if (!bounceTriggered) {
+          trayEl.classList.remove('drop-bounce');
+          void trayEl.offsetWidth;
+          trayEl.classList.add('drop-bounce');
+          setTimeout(() => trayEl.classList.remove('drop-bounce'), 460);
+        }
       }
     }
 
@@ -8147,27 +8227,21 @@
       ctx.stroke();
       ctx.restore();
 
-      // White crisp barcode strip with proper quiet zones
+      // Direct thermal-ink Code-128 barcode printed straight onto receipt paper (no white box)
       const bcX = ox + padX;
       const bcY = oy + bcTopY;
       ctx.save();
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(bcX, bcY, innerW, bcH);
-      ctx.strokeStyle = isSummary ? 'rgba(140,98,34,0.28)' : 'rgba(30,31,34,0.16)';
-      ctx.lineWidth = 1;
-      ctx.strokeRect(bcX, bcY, innerW, bcH);
-
       const bcWidths = CODE128.encodeWidths(getBonBarcodeText(bon));
-      const bcQuiet = 8;
+      const bcQuiet = 6;
       let bcTotalMod = bcQuiet * 2;
       for (let i = 0; i < bcWidths.length; i++) bcTotalMod += Number(bcWidths[i]);
       const modW = innerW / bcTotalMod;
       let mxPos = bcX + bcQuiet * modW;
-      ctx.fillStyle = isSummary ? '#2b1e0c' : '#111214';
+      ctx.fillStyle = isSummary ? '#2f210b' : '#1b1d20';
       for (let i = 0; i < bcWidths.length; i++) {
         const mw = Number(bcWidths[i]) * modW;
         if ((i & 1) === 0) {
-          ctx.fillRect(mxPos, bcY + 4, Math.max(0.6, mw), bcH - 8);
+          ctx.fillRect(mxPos, bcY + 3, Math.max(0.6, mw), bcH - 6);
         }
         mxPos += mw;
       }
