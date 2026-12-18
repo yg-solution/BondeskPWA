@@ -90,15 +90,16 @@
     pointer-events: none;
   }
 
-  /* Surface 2: Premium Dark Slate Merino Wool Felt Desk Mat */
+  /* Surface 2: Tactile 4mm Dark Slate Merino Wool Felt Desk Mat */
   #desk[data-theme="felt"] {
-    background-color: #353941;
+    background-color: #343840;
     background-image:
-      radial-gradient(ellipse 72% 62% at 24% 16%, rgba(255, 246, 230, 0.11) 0%, rgba(255, 246, 230, 0.03) 44%, transparent 74%),
-      radial-gradient(ellipse 96% 92% at 50% 46%, rgba(0, 0, 0, 0) 40%, rgba(11, 13, 17, 0.58) 100%),
+      radial-gradient(ellipse 70% 60% at 22% 15%, rgba(255, 247, 232, 0.13) 0%, rgba(255, 247, 232, 0.035) 45%, transparent 74%),
+      radial-gradient(ellipse 56% 48% at 76% 74%, rgba(255, 255, 255, 0.04) 0%, transparent 68%),
+      radial-gradient(ellipse 94% 90% at 50% 48%, rgba(0, 0, 0, 0) 38%, rgba(10, 12, 16, 0.60) 100%),
       var(--desk-tex-felt);
-    background-repeat: no-repeat, no-repeat, repeat;
-    background-size: 100% 100%, 100% 100%, 384px 384px;
+    background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+    background-size: 100% 100%, 100% 100%, 100% 100%, 512px 512px;
   }
 
   #desk[data-theme="felt"]::before {
@@ -106,22 +107,23 @@
   }
 
   #desk[data-theme="felt"]::after {
-    border-color: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.065);
     box-shadow:
-      inset 0 0 96px rgba(8, 10, 14, 0.52),
-      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      inset 0 0 100px rgba(8, 10, 14, 0.56),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
   }
 
-  /* Surface 3: Brushed Charcoal / Smoked Black-Gray Oak Wood */
+  /* Surface 3: Full-Width Brushed Charcoal / Smoked Oak Tabletop (Zero Repetition) */
   #desk[data-theme="wood"] {
-    background-color: #202123;
+    background-color: #1f2022;
     background-image:
-      linear-gradient(132deg, rgba(255, 248, 236, 0.075) 0%, rgba(255, 248, 236, 0.02) 34%, transparent 58%),
-      radial-gradient(ellipse 70% 58% at 24% 16%, rgba(255, 242, 220, 0.085) 0%, rgba(255, 242, 220, 0.02) 44%, transparent 72%),
-      radial-gradient(ellipse 95% 92% at 50% 48%, rgba(0, 0, 0, 0) 36%, rgba(6, 7, 9, 0.66) 100%),
+      linear-gradient(128deg, rgba(255, 248, 236, 0.085) 0%, rgba(255, 248, 236, 0.025) 32%, transparent 56%),
+      radial-gradient(ellipse 68% 58% at 22% 15%, rgba(255, 242, 220, 0.095) 0%, rgba(255, 242, 220, 0.025) 44%, transparent 72%),
+      radial-gradient(ellipse 96% 92% at 50% 48%, rgba(0, 0, 0, 0) 38%, rgba(5, 6, 8, 0.66) 100%),
       var(--desk-tex-wood);
-    background-repeat: no-repeat, no-repeat, no-repeat, repeat;
-    background-size: 100% 100%, 100% 100%, 100% 100%, 768px 512px;
+    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
+    background-position: center, center, center, center;
+    background-size: 100% 100%, 100% 100%, 100% 100%, cover;
   }
 
   #desk[data-theme="wood"]::before {
@@ -129,10 +131,10 @@
   }
 
   #desk[data-theme="wood"]::after {
-    border-color: rgba(255, 255, 255, 0.045);
+    border-color: rgba(255, 255, 255, 0.048);
     box-shadow:
-      inset 0 0 110px rgba(0, 0, 0, 0.64),
-      inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      inset 0 0 112px rgba(0, 0, 0, 0.66),
+      inset 0 1px 0 rgba(255, 255, 255, 0.045);
   }
 
   /* =========================================================
@@ -9332,7 +9334,7 @@
   });
 
   /* =========================================================
-     PROCEDURAL HIGH-RES DESK SURFACES (GRAPHIT · WOLLFILZ · DUNKELHOLZ)
+     PROCEDURAL 3D BUMP-MAPPED DESK SURFACES (GRAPHIT · WOLLFILZ · DUNKELHOLZ)
      ========================================================= */
   const deskTextureCache = {};
 
@@ -9345,6 +9347,38 @@
       t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
       return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     };
+  }
+
+  function makePermTable(seed) {
+    const rand = makePRNG(seed);
+    const p = new Uint8Array(512);
+    for (let i = 0; i < 256; i++) p[i] = i;
+    for (let i = 255; i > 0; i--) {
+      const j = (rand() * (i + 1)) | 0;
+      const tmp = p[i];
+      p[i] = p[j];
+      p[j] = tmp;
+    }
+    for (let i = 0; i < 256; i++) p[i + 256] = p[i];
+    return p;
+  }
+
+  function fastNoise2D(x, y, perm) {
+    const ix = Math.floor(x);
+    const iy = Math.floor(y);
+    const fx = x - ix;
+    const fy = y - iy;
+    const ux = fx * fx * (3 - 2 * fx);
+    const uy = fy * fy * (3 - 2 * fy);
+    const X = ix & 255;
+    const Y = iy & 255;
+    const a = perm[perm[X] + Y];
+    const b = perm[perm[(X + 1) & 255] + Y];
+    const c = perm[perm[X] + ((Y + 1) & 255)];
+    const d = perm[perm[(X + 1) & 255] + ((Y + 1) & 255)];
+    const ab = a + (b - a) * ux;
+    const cd = c + (d - c) * ux;
+    return (ab + (cd - ab) * uy) * 0.0039215686; // / 255
   }
 
   function hashTile2D(ix, iy, px, py, seed) {
@@ -9371,200 +9405,316 @@
     return ab + (cd - ab) * uy;
   }
 
-  function tileFbm(u, v, fx, fy, seed, octaves = 3) {
-    let sum = 0, amp = 0.55, norm = 0;
-    for (let o = 0; o < octaves; o++) {
-      const m = 1 << o;
-      sum += amp * tileValueNoise(u * fx * m, v * fy * m, fx * m, fy * m, seed + o * 19);
-      norm += amp;
-      amp *= 0.5;
-    }
-    return sum / norm;
-  }
-
+  /* ---------------------------------------------------------
+     SURFACE 2: TACTILE 4MM MERINO WOOL FELT (512x512 BUMP-MAPPED)
+     --------------------------------------------------------- */
   function generateWoolFeltDataURL() {
-    const W = 384, H = 384;
+    const W = 512, H = 512;
     const canvas = document.createElement('canvas');
     canvas.width = W;
     canvas.height = H;
     const ctx = canvas.getContext('2d');
     const img = ctx.createImageData(W, H);
     const data = img.data;
+    const hMap = new Float32Array(W * H);
     const rand = makePRNG(42071);
 
-    // 1. Dense Merino wool melange base with subtle organic clouding
+    // Pass 1: Build seamless 3D pressed-wool heightmap (soft tufts + coarse pressed grain + micro fuzz)
     for (let y = 0; y < H; y++) {
       const v = y / H;
+      const rowOff = y * W;
       for (let x = 0; x < W; x++) {
         const u = x / W;
-        const cloud = (tileFbm(u, v, 5, 5, 13, 3) - 0.5) * 9.5;
-        const weave = (tileFbm(u, v, 24, 24, 97, 2) - 0.5) * 7.5;
-        const speckle = (rand() - 0.5) * 9.5;
-        const delta = cloud + weave + speckle;
-        const idx = (y * W + x) * 4;
-        data[idx]     = clamp(Math.round(54 + delta), 0, 255);
-        data[idx + 1] = clamp(Math.round(58 + delta), 0, 255);
-        data[idx + 2] = clamp(Math.round(65 + delta * 1.04), 0, 255);
+        const tuftMacro = tileValueNoise(u * 8, v * 8, 8, 8, 17);
+        const tuftMid   = tileValueNoise(u * 22, v * 22, 22, 22, 53);
+        const tuftFine  = tileValueNoise(u * 64, v * 64, 64, 64, 131);
+        const micro     = tileValueNoise(u * 128, v * 128, 128, 128, 257);
+        const woolPore  = (rand() - 0.5) * 0.24;
+        hMap[rowOff + x] = tuftMacro * 0.34 + tuftMid * 0.32 + tuftFine * 0.24 + micro * 0.14 + woolPore;
+      }
+    }
+
+    // Pass 2: Directional bump shading from top-left desk lamp + tactile shadow pockets
+    for (let y = 0; y < H; y++) {
+      const ym = ((y - 1 + H) % H) * W;
+      const y0 = y * W;
+      const yp = ((y + 1) % H) * W;
+      for (let x = 0; x < W; x++) {
+        const xm = (x - 1 + W) % W;
+        const xp = (x + 1) % W;
+        const hc = hMap[y0 + x];
+        const gx = hMap[y0 + xp] - hMap[y0 + xm];
+        const gy = hMap[yp + x] - hMap[ym + x];
+
+        // Top-left lighting reveals pressed wool tuft relief
+        const shade = gx * 26.0 + gy * 34.0;
+        const ao = (hc - 0.52) * 24.0;
+        const base = 57 + ao + shade;
+
+        const idx = (y0 + x) * 4;
+        data[idx]     = clamp(Math.round(base - 2.0), 0, 255);
+        data[idx + 1] = clamp(Math.round(base + 0.5), 0, 255);
+        data[idx + 2] = clamp(Math.round(base + 5.0), 0, 255);
         data[idx + 3] = 255;
       }
     }
     ctx.putImageData(img, 0, 0);
 
-    // 2. Seamlessly wrapped curved wool micro-fibers & authentic natural merino heather flecks
-    ctx.lineCap = 'round';
-    const fiberCount = 6800;
-    for (let i = 0; i < fiberCount; i++) {
-      const x0 = rand() * W;
-      const y0 = rand() * H;
-      const ang = rand() * Math.PI * 2;
-      const rPick = rand();
-
-      let len, lw, stroke;
-      if (rPick < 0.44) {
-        // Deep shadow wool hairs
-        len = 3.2 + rand() * 6.8;
-        lw = 0.65 + rand() * 0.45;
-        stroke = `rgba(18, 20, 25, ${(0.14 + rand() * 0.14).toFixed(2)})`;
-      } else if (rPick < 0.80) {
-        // Mid-slate body fibers
-        len = 3.5 + rand() * 7.2;
-        lw = 0.6 + rand() * 0.45;
-        stroke = `rgba(88, 94, 104, ${(0.12 + rand() * 0.13).toFixed(2)})`;
-      } else if (rPick < 0.955) {
-        // Soft warm-gray wool strands
-        len = 3.0 + rand() * 6.2;
-        lw = 0.55 + rand() * 0.4;
-        stroke = `rgba(134, 138, 145, ${(0.10 + rand() * 0.11).toFixed(2)})`;
-      } else {
-        // Rare fine light silver-merino flecks (signature wool-felt realism)
-        len = 2.4 + rand() * 3.8;
-        lw = 0.55 + rand() * 0.35;
-        stroke = `rgba(204, 208, 214, ${(0.11 + rand() * 0.11).toFixed(2)})`;
-      }
-
-      const x1 = x0 + Math.cos(ang) * len;
-      const y1 = y0 + Math.sin(ang) * len;
-      const bend = (rand() - 0.5) * len * 0.52;
-      const cx = (x0 + x1) * 0.5 - Math.sin(ang) * bend;
-      const cy = (y0 + y1) * 0.5 + Math.cos(ang) * bend;
-
-      ctx.strokeStyle = stroke;
-      ctx.lineWidth = lw;
-
-      // Wrap smoothly across tile edges so zero seam can ever appear
+    // Helper: draw seamlessly wrapped curved fiber across tile borders
+    const drawWrappedCurve = (x0, y0, cx, cy, x1, y1, oxOff, oyOff) => {
       const oxList = [0];
       const oyList = [0];
-      if (x0 < 14 || x1 < 14) oxList.push(W);
-      else if (x0 > W - 14 || x1 > W - 14) oxList.push(-W);
-      if (y0 < 14 || y1 < 14) oyList.push(H);
-      else if (y0 > H - 14 || y1 > H - 14) oyList.push(-H);
+      if (x0 < 20 || x1 < 20) oxList.push(W);
+      else if (x0 > W - 20 || x1 > W - 20) oxList.push(-W);
+      if (y0 < 20 || y1 < 20) oyList.push(H);
+      else if (y0 > H - 20 || y1 > H - 20) oyList.push(-H);
 
-      for (let oxIdx = 0; oxIdx < oxList.length; oxIdx++) {
-        const ox = oxList[oxIdx];
-        for (let oyIdx = 0; oyIdx < oyList.length; oyIdx++) {
-          const oy = oyList[oyIdx];
+      for (let a = 0; a < oxList.length; a++) {
+        const ox = oxList[a] + oxOff;
+        for (let b = 0; b < oyList.length; b++) {
+          const oy = oyList[b] + oyOff;
           ctx.beginPath();
           ctx.moveTo(x0 + ox, y0 + oy);
           ctx.quadraticCurveTo(cx + ox, cy + oy, x1 + ox, y1 + oy);
           ctx.stroke();
         }
       }
+    };
+
+    // Pass 3: Multi-layered 3D relief wool strands (deep shadow fibers -> matted body -> raised merino hairs)
+    ctx.lineCap = 'round';
+    const fiberCount = 9600;
+    for (let i = 0; i < fiberCount; i++) {
+      const x0 = rand() * W;
+      const y0 = rand() * H;
+      const ang = rand() * Math.PI * 2;
+      const rPick = rand();
+
+      let len, lw, bodyStroke, castShadow = false;
+      if (rPick < 0.36) {
+        // Deep recessed charcoal shadow hairs (gives matted 4mm felt depth)
+        len = 3.8 + rand() * 8.5;
+        lw = 0.8 + rand() * 0.65;
+        bodyStroke = `rgba(14, 16, 21, ${(0.22 + rand() * 0.20).toFixed(2)})`;
+      } else if (rPick < 0.72) {
+        // Pressed mid-slate wool tufts with subtle shadow under-edge
+        len = 4.2 + rand() * 9.5;
+        lw = 0.75 + rand() * 0.6;
+        bodyStroke = `rgba(88, 94, 105, ${(0.18 + rand() * 0.18).toFixed(2)})`;
+        castShadow = true;
+      } else if (rPick < 0.935) {
+        // Coarse warm-gray merino strands catching top-left lamp light
+        len = 3.8 + rand() * 8.2;
+        lw = 0.65 + rand() * 0.5;
+        bodyStroke = `rgba(136, 141, 150, ${(0.15 + rand() * 0.16).toFixed(2)})`;
+        castShadow = true;
+      } else {
+        // Fine light silver-merino natural heather flecks (authentic felt signature)
+        len = 2.6 + rand() * 5.2;
+        lw = 0.6 + rand() * 0.4;
+        bodyStroke = `rgba(210, 214, 222, ${(0.16 + rand() * 0.16).toFixed(2)})`;
+        castShadow = true;
+      }
+
+      const x1 = x0 + Math.cos(ang) * len;
+      const y1 = y0 + Math.sin(ang) * len;
+      const bend = (rand() - 0.5) * len * 0.62;
+      const cx = (x0 + x1) * 0.5 - Math.sin(ang) * bend;
+      const cy = (y0 + y1) * 0.5 + Math.cos(ang) * bend;
+
+      if (castShadow) {
+        ctx.strokeStyle = 'rgba(9, 11, 15, 0.24)';
+        ctx.lineWidth = lw + 0.25;
+        drawWrappedCurve(x0, y0, cx, cy, x1, y1, 0.75, 1.05);
+      }
+
+      ctx.strokeStyle = bodyStroke;
+      ctx.lineWidth = lw;
+      drawWrappedCurve(x0, y0, cx, cy, x1, y1, 0, 0);
     }
 
     return canvas.toDataURL('image/png');
   }
 
+  /* ---------------------------------------------------------
+     SURFACE 3: FULL-TABLETOP BRUSHED SMOKED OAK (1600x960, ZERO TILING,
+                ORGANIC FLADERUNG + SUBTLE KNOTS + REAL 3D BUMP SHADING)
+     --------------------------------------------------------- */
   function generateDarkWoodDataURL() {
-    const W = 768, H = 512;
-    const planks = 4;
-    const plankH = H / planks;
+    const W = 1600, H = 960;
     const canvas = document.createElement('canvas');
     canvas.width = W;
     canvas.height = H;
     const ctx = canvas.getContext('2d');
     const img = ctx.createImageData(W, H);
     const data = img.data;
-    const rand = makePRNG(89137);
 
-    // Subtle tonal & grain variation per horizontal oak plank
-    const plankTone = [-2.2, 2.0, -1.0, 1.4];
-    const plankRingFreq = [4.6, 5.4, 4.1, 5.0];
-    const plankSeed = [103, 211, 307, 409];
-    const plankPhase = [0.2, 1.7, 3.1, 0.9];
+    const hMap = new Float32Array(W * H);
+    const aMap = new Float32Array(W * H);
+    const perm = makePermTable(51923);
+    const rand = makePRNG(94117);
+
+    // 5 unequal-width solid oak planks spanning the full tabletop (sum = 960px)
+    const planks = [
+      { h: 182, cx: 430,  cy: 0.42, ax: 620, ay: 48, rScale: 3.3, tone: -1.8, warm:  0.6, ox:  11.3, oy:  4.7, knot: { x: 1260, yr: 0.56, r: 17 } },
+      { h: 210, cx: 1180, cy: 0.60, ax: 680, ay: 54, rScale: 3.0, tone:  2.3, warm: -0.4, ox:  47.9, oy: 23.1, knot: { x:  320, yr: 0.35, r: 14 } },
+      { h: 166, cx: 710,  cy: 0.32, ax: 560, ay: 44, rScale: 3.5, tone: -1.0, warm:  0.3, ox:  89.4, oy: 47.8, knot: null },
+      { h: 208, cx: 290,  cy: 0.66, ax: 700, ay: 52, rScale: 3.1, tone:  1.6, warm:  0.8, ox: 132.7, oy: 74.2, knot: { x: 1010, yr: 0.48, r: 19 } },
+      { h: 194, cx: 1050, cy: 0.48, ax: 640, ay: 49, rScale: 3.4, tone: -2.0, warm: -0.5, ox: 176.2, oy: 98.5, knot: { x:  540, yr: 0.64, r: 15 } }
+    ];
+
+    // Pass 1: Compute continuous biological wood grain, Fladerung cathedrals, subtle knots & brushed oak pores
+    let yCursor = 0;
+    for (let pIdx = 0; pIdx < planks.length; pIdx++) {
+      const pl = planks[pIdx];
+      const ph = pl.h;
+      const yStart = yCursor;
+      yCursor += ph;
+
+      const invAx = 1 / pl.ax;
+      const invAy = 1 / pl.ay;
+      const cyPx = pl.cy * ph;
+      const knot = pl.knot;
+      const kInvX = knot ? 1 / (knot.r * 4.2) : 0;
+      const kInvY = knot ? 1 / (knot.r * 1.15) : 0;
+      const kCy = knot ? knot.yr * ph : 0;
+
+      for (let ly = 0; ly < ph; ly++) {
+        const y = yStart + ly;
+        const rowOff = y * W;
+
+        // Recessed V-groove bevel between planks (catches directional light in Pass 2)
+        let grooveH = 0;
+        let grooveDark = 0;
+        if (pIdx > 0 && ly < 3) {
+          if (ly === 0)      { grooveH = -2.2; grooveDark = -13; }
+          else if (ly === 1) { grooveH = -1.0; grooveDark = -5; }
+          else               { grooveH = -0.3; grooveDark = -1; }
+        } else if (pIdx < planks.length - 1 && ly >= ph - 2) {
+          if (ly === ph - 1) { grooveH = -1.8; grooveDark = -10; }
+          else               { grooveH = -0.6; grooveDark = -3; }
+        }
+
+        const nY1 = ly * 0.0085 + pl.oy;
+        const nY2 = ly * 0.028  + pl.oy + 11.7;
+        const fY  = ly * 0.25   + pl.oy + 29.3;
+        const pY  = ly * 0.44   + pl.oy + 51.1;
+
+        for (let x = 0; x < W; x++) {
+          // Smooth organic domain warp (non-periodic across full 1600px tabletop)
+          const w1 = fastNoise2D(x * 0.0020 + pl.ox, nY1, perm) - 0.5;
+          const w2 = fastNoise2D(x * 0.0072 + pl.ox + 19.3, nY2, perm) - 0.5;
+          const macroShift = (fastNoise2D(x * 0.0012 + pl.ox + 61.2, ly * 0.003 + pl.oy, perm) - 0.5) * 6.5;
+
+          const dx = (x - pl.cx) * invAx;
+          let dy = (ly - cyPx) * invAy + w1 * 1.38 + w2 * 0.34;
+
+          // Subtle organic knot deflecting surrounding grain fibers
+          let knotH = 0;
+          let knotDark = 0;
+          if (knot) {
+            const kdx = (x - knot.x) * kInvX;
+            const kdy = (ly - kCy) * kInvY;
+            const kd2 = kdx * kdx + kdy * kdy;
+            if (kd2 < 3.6) {
+              const infl = Math.exp(-kd2 * 1.45);
+              dy += (kdy >= 0 ? 1 : -1) * infl * 0.48;
+              if (kd2 < 1.5) {
+                const core = Math.exp(-kd2 * 4.4);
+                knotH = -core * 0.95;
+                knotDark = -core * 13.5;
+              }
+            }
+          }
+
+          // Cylindrical slice distance -> real elongated oak Fladerung arches fading into parallel grain
+          const dist = Math.sqrt(dx * dx + dy * dy + 0.22) * pl.rScale + w1 * 1.35 + w2 * 0.22;
+          const phase = dist - Math.floor(dist);
+
+          // Asymmetric annual oak ring: narrow porous earlywood trough + wide denser latewood ridge
+          const ewDist = (phase - 0.12) * 9.5;
+          const earlywood = Math.exp(-(ewDist * ewDist));
+          const latewood = phase > 0.16 ? (phase - 0.16) * 1.1905 : 0;
+
+          // Stretched brushed wood fibers + open oak vessels concentrated in earlywood bands
+          const fiber = (fastNoise2D(x * 0.015 + pl.ox, fY, perm) - 0.5) * 2.0;
+          const poreNoise = fastNoise2D(x * 0.048 + pl.ox + 7.4, pY, perm);
+          const poreThresh = 0.77 - earlywood * 0.22;
+          let pore = 0;
+          if (poreNoise > poreThresh) {
+            pore = (poreNoise - poreThresh) * 5.8;
+            if (pore > 1) pore = 1;
+          }
+
+          // Store surface height (for 3D normal bump shading) & base albedo separately
+          hMap[rowOff + x] = latewood * 0.62 - earlywood * 0.92 + fiber * 0.36 - pore * 1.35 + knotH + grooveH;
+          aMap[rowOff + x] = 35.5 + pl.tone + macroShift + latewood * 7.8 - earlywood * 5.8 + fiber * 3.4 - pore * 11.5 + knotDark + grooveDark;
+        }
+      }
+    }
+
+    // Pass 2: Carve crisp horizontal wire-brushed open oak pore slits directly into heightmap & albedo
+    const slitCount = 5200;
+    for (let i = 0; i < slitCount; i++) {
+      const sx = (rand() * (W - 28)) | 0;
+      const sy = 1 + ((rand() * (H - 2)) | 0);
+      const len = 5 + ((rand() * 22) | 0);
+      const depth = 0.45 + rand() * 0.75;
+      const dark = 5.5 + rand() * 8.5;
+      const rowOff = sy * W;
+      for (let k = 0; k < len; k++) {
+        // Taper ends smoothly so each brushed vessel looks natural
+        const env = (k === 0 || k === len - 1) ? 0.5 : 1.0;
+        const idx = rowOff + sx + k;
+        hMap[idx] -= depth * env;
+        aMap[idx] -= dark * env;
+      }
+    }
+
+    // Pass 3: Directional 3D Bump-Map Shading + subtle satin oiled-oak sheen from top-left desk lamp
+    yCursor = 0;
+    let curPlank = 0;
+    let nextPlankY = planks[0].h;
 
     for (let y = 0; y < H; y++) {
-      const pIdx = Math.min(planks - 1, Math.floor(y / plankH));
-      const localY = y - pIdx * plankH;
-      const pv = localY / plankH;
-      const v = y / H;
-      const seed = plankSeed[pIdx];
-      const tone = plankTone[pIdx];
-      const rFreq = plankRingFreq[pIdx];
-      const phase = plankPhase[pIdx];
-
-      // Ultra-subtle dark hairline micro-bevel seam between planks
-      const isTopGroove = localY === 0;
-      const isHighlightEdge = localY === 1;
-      const isBottomBevel = localY === plankH - 1;
+      if (y >= nextPlankY && curPlank < planks.length - 1) {
+        curPlank++;
+        nextPlankY += planks[curPlank].h;
+      }
+      const warm = planks[curPlank].warm;
+      const ym = (y > 0 ? y - 1 : 0) * W;
+      const y0 = y * W;
+      const yp = (y < H - 1 ? y + 1 : H - 1) * W;
 
       for (let x = 0; x < W; x++) {
-        const u = x / W;
+        const xm = x > 0 ? x - 1 : 0;
+        const xp = x < W - 1 ? x + 1 : W - 1;
 
-        // Horizontal anisotropic warp creating natural smoked-oak grain curves
-        const warpLarge = tileFbm(u, v, 2, 4, seed, 3);
-        const warpDetail = tileFbm(u, v, 5, 12, seed + 17, 2);
-        const fineGrain = tileFbm(u, v, 4, 48, seed + 41, 2);
+        const gx = (hMap[y0 + xp] - hMap[y0 + xm]) * 0.5;
+        const gy = (hMap[yp + x] - hMap[ym + x]) * 0.5;
 
-        const ringPos = pv * rFreq + warpLarge * 2.15 + (warpDetail - 0.5) * 0.42 + phase;
-        let ring = 0.5 + 0.5 * Math.sin(ringPos * Math.PI * 2);
-        ring = Math.pow(ring, 1.45);
+        // Light vector from upper-left lamp (-0.32, -0.86, 0.40) -> raised ridges & lower pore rims catch satin light
+        let bump = gx * 0.34 + gy * 0.92;
+        if (bump < -1.4) bump = -1.4;
+        else if (bump > 1.4) bump = 1.4;
 
-        // Crisp subtle secondary ring harmonics
-        const subRing = 0.5 + 0.5 * Math.sin((ringPos * 2.0 + 0.4) * Math.PI * 2);
+        // Subtle satin sheen strongest on upper-left half under the warm lamp
+        const lampFactor = 1.15 - (x / W) * 0.35 - (y / H) * 0.35;
+        const spec = bump > 0.08 ? bump * bump * 7.5 * lampFactor : 0;
 
-        let lum = 31.5 + tone + ring * 10.5 + subRing * 2.4 + (fineGrain - 0.5) * 8.2 + (rand() - 0.5) * 2.0;
+        const lum = aMap[y0 + x] + bump * 12.5 + spec;
+        const idx = (y0 + x) * 4;
 
-        if (isTopGroove) lum -= 14;
-        else if (isBottomBevel) lum -= 6;
-        else if (isHighlightEdge) lum += 3.2;
-
-        // Charcoal smoked oak tint: very dark neutral gray-black with micro warm organic undertone
-        const idx = (y * W + x) * 4;
-        data[idx]     = clamp(Math.round(lum + 1.4), 0, 255);
-        data[idx + 1] = clamp(Math.round(lum + 0.4), 0, 255);
-        data[idx + 2] = clamp(Math.round(lum - 0.6), 0, 255);
+        // Smoked charcoal-gray oak palette (neutral dark graphite-black with micro warm wood depth)
+        data[idx]     = clamp(Math.round(lum + 1.4 + warm), 0, 255);
+        data[idx + 1] = clamp(Math.round(lum + 0.5 + warm * 0.4), 0, 255);
+        data[idx + 2] = clamp(Math.round(lum - 0.5 - warm * 0.3), 0, 255);
         data[idx + 3] = 255;
       }
     }
+
     ctx.putImageData(img, 0, 0);
-
-    // 2. Brushed open-pore oak streaks (makes dark wood look tactile & genuine up close)
-    ctx.lineCap = 'round';
-    const poreCount = 2900;
-    for (let i = 0; i < poreCount; i++) {
-      const x0 = rand() * W;
-      const y0 = rand() * H;
-      const len = 4 + rand() * 19;
-      const dy = (rand() - 0.5) * 0.8;
-      const isHighlight = rand() > 0.86;
-      const alpha = isHighlight ? (0.022 + rand() * 0.024) : (0.14 + rand() * 0.22);
-
-      ctx.strokeStyle = isHighlight
-        ? `rgba(255, 250, 240, ${alpha.toFixed(3)})`
-        : `rgba(8, 9, 10, ${alpha.toFixed(2)})`;
-      ctx.lineWidth = isHighlight ? 0.65 : (0.65 + rand() * 0.55);
-
-      const drawStreak = ox => {
-        ctx.beginPath();
-        ctx.moveTo(x0 + ox, y0);
-        ctx.lineTo(x0 + ox + len, y0 + dy);
-        ctx.stroke();
-      };
-      drawStreak(0);
-      if (x0 + len > W) drawStreak(-W);
-    }
-
-    return canvas.toDataURL('image/png');
+    return canvas.toDataURL('image/jpeg', 0.94);
   }
 
   function ensureDeskTexture(theme) {
