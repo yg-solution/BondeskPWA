@@ -760,14 +760,14 @@
 
   .calc-keypad-top {
     display: grid;
-    grid-template-columns: 0.9fr 0.85fr 1.12fr 1.18fr 0.75fr;
-    gap: 4px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
     margin-bottom: 5px;
   }
 
   .calc-keypad-top .calc-key {
-    padding: 7px 2px;
-    font-size: 9.8px;
+    padding: 7px 4px;
+    font-size: 10.5px;
   }
 
   .calc-keypad {
@@ -873,7 +873,7 @@
     border: 1px solid rgba(30, 31, 34, 0.16);
     border-radius: 5px;
     padding: 8px 9px;
-    min-height: 98px;
+    min-height: 80px;
     font-size: 10.5px;
     display: flex;
     flex-direction: column;
@@ -951,7 +951,6 @@
   .calc-bon-row.stacked .c-val { align-self: flex-end; max-width: 100%; }
 
   .calc-bon-row.neg { color: var(--stamp-red); }
-  .calc-bon-row.muted { font-size: 9.5px; color: var(--paper-muted); }
 
   .calc-bon-row .c-lbl {
     font-size: 9.5px;
@@ -3686,8 +3685,6 @@
           <div class="calc-keypad-top" id="calc-keypad-top">
             <button type="button" class="calc-key ac" data-ck="AC" title="Alles löschen (2× Delete / Clear)">AC</button>
             <button type="button" class="calc-key fn" data-ck="BACKSPACE" title="Ziffer oder letzten Schritt zurück (Backspace)">⌫</button>
-            <button type="button" class="calc-key fn" data-ck="VAT_ADD" title="Netto + 19% MwSt">+19%</button>
-            <button type="button" class="calc-key fn" data-ck="VAT_SUB" title="Brutto zu Netto (÷1,19)">÷1,19</button>
             <button type="button" class="calc-key fn" data-ck="PCT" title="Prozent / Rabatt">%</button>
           </div>
           <div class="calc-keypad" id="calc-keypad">
@@ -5539,7 +5536,6 @@
             <div class="calc-bon-rows">
               ${buildCalcRowHTML('EP (NETTO)', `${formatDECurrency(cd.ep)} €`, '', '', '', true)}
               ${buildCalcRowHTML('VK (NETTO)', `${formatDECurrency(cd.vk)} €`, '', '', '', true)}
-              ${buildCalcRowHTML('VK BRUTTO (+19%)', `${formatDECurrency(cd.vk * 1.19)} €`, '', 'muted', '', true)}
               <hr class="bon-divider" />
               ${buildCalcRowHTML('DB / STÜCK', `${formatDECurrency(cd.dbUnit)} €`, '', negCls, '', true)}
               ${buildCalcRowHTML('MARGE (SPANNE)', `${formatDECurrency(cd.marge, 1)} %`, '', negCls, '', true)}
@@ -7239,7 +7235,7 @@
         renderTapeCalculator();
         return;
       }
-      // 2. Right after an operator, '=', '%', or VAT -> undo last committed step cleanly!
+      // 2. Right after an operator, '=', or '%' -> undo last committed step cleanly!
       if (tapeUndoStack.length > 0) {
         const prev = tapeUndoStack.pop();
         tapeLines = prev.tapeLines;
@@ -7280,71 +7276,6 @@
       showGlobalToast('Division durch 0 nicht möglich');
       renderTapeCalculator();
     };
-
-    // VAT +19% (Netto -> Brutto)
-    if (key === 'VAT_ADD') {
-      const curNum = getCalcEntryNumber();
-      if (calcPendingOp === '/' && !calcResetEntry && curNum === 0) {
-        rejectDivByZero();
-        return;
-      }
-      pushTapeSnapshot();
-      // Fresh number typed right after a completed '=' starts a clean tape
-      if (calcAcc !== null && !calcPendingOp && !calcResetEntry) {
-        tapeLines = [];
-        calcAcc = null;
-      }
-      const base = (calcPendingOp && !calcResetEntry)
-        ? applyBinaryOp(calcAcc, calcPendingOp, curNum)
-        : (calcAcc !== null && calcResetEntry ? calcAcc : curNum);
-      if (calcAcc === null || !tapeLines.length) {
-        tapeLines.push({ val: base, valText: formatDECurrency(base), op: '', note: 'Netto', isNeg: base < 0, isSub: false });
-      } else if (calcPendingOp && !calcResetEntry) {
-        tapeLines.push({ val: curNum, valText: formatDECurrency(curNum), op: opSymbol(calcPendingOp), note: '', isNeg: calcPendingOp === '-' || curNum < 0, isSub: false });
-      }
-      const tax = base * 0.19;
-      const brutto = base + tax;
-      tapeLines.push({ val: tax, valText: formatDECurrency(tax), op: '+', note: '+19% MwSt', isNeg: tax < 0, isSub: false });
-      tapeLines.push({ val: brutto, valText: formatDECurrency(brutto), op: '=', note: 'Brutto', isNeg: brutto < 0, isSub: true });
-      calcAcc = brutto;
-      calcPendingOp = null;
-      setCalcEntryFromNumber(brutto);
-      calcResetEntry = true;
-      renderTapeCalculator();
-      return;
-    }
-
-    // VAT ÷1,19 (Brutto -> Netto)
-    if (key === 'VAT_SUB') {
-      const curNum = getCalcEntryNumber();
-      if (calcPendingOp === '/' && !calcResetEntry && curNum === 0) {
-        rejectDivByZero();
-        return;
-      }
-      pushTapeSnapshot();
-      if (calcAcc !== null && !calcPendingOp && !calcResetEntry) {
-        tapeLines = [];
-        calcAcc = null;
-      }
-      const base = (calcPendingOp && !calcResetEntry)
-        ? applyBinaryOp(calcAcc, calcPendingOp, curNum)
-        : (calcAcc !== null && calcResetEntry ? calcAcc : curNum);
-      if (calcAcc === null || !tapeLines.length) {
-        tapeLines.push({ val: base, valText: formatDECurrency(base), op: '', note: 'Brutto', isNeg: base < 0, isSub: false });
-      } else if (calcPendingOp && !calcResetEntry) {
-        tapeLines.push({ val: curNum, valText: formatDECurrency(curNum), op: opSymbol(calcPendingOp), note: '', isNeg: calcPendingOp === '-' || curNum < 0, isSub: false });
-      }
-      const netto = base / 1.19;
-      const tax = base - netto;
-      tapeLines.push({ val: -tax, valText: `-${formatDECurrency(Math.abs(tax))}`, op: '−', note: '19% enth.', isNeg: true, isSub: false });
-      tapeLines.push({ val: netto, valText: formatDECurrency(netto), op: '=', note: 'Netto', isNeg: netto < 0, isSub: true });
-      calcAcc = netto;
-      calcPendingOp = null;
-      setCalcEntryFromNumber(netto);
-      calcResetEntry = true;
-      renderTapeCalculator();
-      return;
-    }
 
     // Smart Sales Percentage (e.g. 1200 - 15% - 3%)
     if (key === 'PCT') {
@@ -7585,10 +7516,6 @@
         <span>AUFSCHLAG</span>
         <strong>${Number.isFinite(aufschlag) ? formatDECurrency(aufschlag, 1) + ' %' : '—'}</strong>
       </div>
-      <div class="kalk-res-row">
-        <span>VK BRUTTO (+19%)</span>
-        <span>${formatDECurrency(vk * 1.19)} €</span>
-      </div>
       ${qtyRows}
     `;
   }
@@ -7776,7 +7703,6 @@
       if (cd.mode === 'kalk') {
         lines.push(`EP (Netto):       ${formatDECurrency(cd.ep)} €`);
         lines.push(`VK (Netto):       ${formatDECurrency(cd.vk)} €`);
-        lines.push(`VK (Brutto +19%): ${formatDECurrency(cd.vk * 1.19)} €`);
         lines.push('----------------------------');
         lines.push(`DB / Stück:       ${formatDECurrency(cd.dbUnit)} €`);
         lines.push(`Marge (Spanne):   ${formatDECurrency(cd.marge, 1)} %`);
@@ -7834,7 +7760,6 @@
       lines.push(`${bon.title} (${numStr})`);
       if (cd.mode === 'kalk') {
         lines.push(`EP: ${formatDECurrency(cd.ep)} € | VK: ${formatDECurrency(cd.vk)} €`);
-        lines.push(`Brutto: ${formatDECurrency(cd.vk * 1.19)} €`);
         lines.push(`DB: ${formatDECurrency(cd.dbUnit)} € | Marge: ${formatDECurrency(cd.marge, 1)}%`);
         if (Number.isFinite(cd.aufschlag)) lines.push(`Aufschlag: ${formatDECurrency(cd.aufschlag, 1)}%`);
         if (cd.qty > 1) {
@@ -8115,7 +8040,6 @@
           const negLbl = cd.dbUnit < 0 ? inkRed : inkMuted;
           pushLR('EP (NETTO)', `${formatDECurrency(cd.ep)} €`, { weight: 700, size: 11.5, minSize: 8.8, color: inkMuted, rightColor: inkMain, dots: true, lineH: 17 });
           pushLR('VK (NETTO)', `${formatDECurrency(cd.vk)} €`, { weight: 700, size: 11.5, minSize: 8.8, color: inkMuted, rightColor: inkMain, dots: true, lineH: 17 });
-          pushLR('VK BRUTTO (+19%)', `${formatDECurrency(cd.vk * 1.19)} €`, { weight: 600, size: 10.5, minSize: 8.5, color: inkMuted, rightColor: inkMuted, dots: true, lineH: 15 });
           ops.push({ k: 'dashed', y, color: ruleCol }); y += 14;
           pushLR('DB / STÜCK', `${formatDECurrency(cd.dbUnit)} €`, { weight: 700, size: 11.5, minSize: 8.8, color: negLbl, rightColor: negCol, dots: true, lineH: 17 });
           pushLR('MARGE (SPANNE)', `${formatDECurrency(cd.marge, 1)} %`, { weight: 700, size: 11.5, minSize: 8.8, color: negLbl, rightColor: negCol, dots: true, lineH: 17 });
