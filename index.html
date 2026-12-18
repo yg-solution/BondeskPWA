@@ -2086,11 +2086,258 @@
     display: none;
   }
 
-  .corner-icon-btn.fs-linked .corner-dot { display: block; }
-  .corner-icon-btn.fs-pending .corner-dot {
+  .corner-icon-btn.fs-linked .corner-dot,
+  .corner-icon-btn.notify-active .corner-dot { display: block; }
+  .corner-icon-btn.fs-pending .corner-dot,
+  .corner-icon-btn.notify-pending .corner-dot {
     display: block;
     background: #f59e0b;
     box-shadow: 0 0 7px rgba(245, 158, 11, 0.85);
+  }
+
+  /* Notification Modal Controls */
+  .notify-body {
+    padding: 15px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-family: var(--font-mono);
+    overflow-y: auto;
+  }
+
+  .notify-toggle-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .notify-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 11px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .notify-row-info {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .notify-row-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #f3f0e8;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .notify-row-sub {
+    font-size: 9.5px;
+    color: rgba(230, 232, 238, 0.5);
+    margin-top: 2px;
+  }
+
+  .notify-pill-badge {
+    font-size: 9px;
+    font-weight: 800;
+    background: rgba(201, 70, 29, 0.25);
+    color: #ffb8a3;
+    border: 1px solid rgba(201, 70, 29, 0.45);
+    border-radius: 99px;
+    padding: 1px 6px;
+  }
+
+  .notify-switch {
+    position: relative;
+    width: 38px;
+    height: 22px;
+    border-radius: 99px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(0, 0, 0, 0.42);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.18s ease, border-color 0.18s ease;
+    padding: 0;
+  }
+
+  .notify-switch::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #cfd4dc;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+    transition: transform 0.18s cubic-bezier(.22,1,.36,1), background 0.18s ease;
+  }
+
+  .notify-switch.on {
+    background: rgba(34, 197, 94, 0.32);
+    border-color: rgba(34, 197, 94, 0.65);
+  }
+
+  .notify-switch.on::after {
+    transform: translateX(16px);
+    background: #86efac;
+  }
+
+  .notify-schedule-box {
+    padding: 11px 12px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: opacity 0.18s ease;
+  }
+
+  .notify-schedule-box.dimmed {
+    opacity: 0.45;
+  }
+
+  .notify-seg {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    padding: 3px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.34);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .notify-seg-btn {
+    border: none;
+    background: transparent;
+    color: rgba(230, 232, 238, 0.6);
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    padding: 6px 6px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+
+  .notify-seg-btn.active {
+    background: rgba(255, 255, 255, 0.12);
+    color: #f6f2e9;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  }
+
+  .notify-times-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .notify-time-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #f5f1e6;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .notify-time-chip button {
+    border: none;
+    background: transparent;
+    color: rgba(235, 237, 242, 0.55);
+    font-size: 13px;
+    line-height: 1;
+    padding: 0 1px;
+    cursor: pointer;
+  }
+
+  .notify-time-chip button:hover {
+    color: #fca5a5;
+  }
+
+  .notify-add-time-row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .notify-time-input {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.32);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 7px;
+    color: #f4f1e8;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 9px;
+    outline: none;
+    color-scheme: dark;
+  }
+
+  .notify-add-btn {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.09);
+    color: #f4f1e8;
+    border-radius: 7px;
+    padding: 6px 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .notify-add-btn:hover {
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  .notify-interval-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+
+  .notify-int-btn {
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(235, 237, 242, 0.78);
+    border-radius: 6px;
+    padding: 7px 4px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+
+  .notify-int-btn.active {
+    background: rgba(223, 184, 107, 0.22);
+    border-color: rgba(223, 184, 107, 0.6);
+    color: #f9e6ba;
+  }
+
+  .notify-sw-select {
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 6px;
+    color: #f4f1e8;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 6px;
+    outline: none;
+    color-scheme: dark;
   }
 
   /* =========================================================
@@ -2513,8 +2760,114 @@
     </div>
   </div>
 
-  <!-- MINIMAL CORNER CONTROLS: BACKUP + MUTE -->
+  <!-- MACOS NOTIFICATIONS & DOCK BADGE MODAL -->
+  <div id="notify-modal" class="modal-backdrop">
+    <div class="archive-panel">
+      <div class="arch-top">
+        <div class="tray-rail-title">MITTEILUNGEN &amp; DOCK</div>
+        <button type="button" class="tray-rail-close" id="notify-close" aria-label="Schließen">×</button>
+      </div>
+
+      <div class="notify-body">
+        <div class="backup-status-card">
+          <div class="backup-status-left">
+            <span class="backup-led" id="notify-led"></span>
+            <div style="min-width:0">
+              <div class="backup-status-title" id="notify-perm-title">Mitteilungen</div>
+              <div class="backup-status-sub" id="notify-perm-sub">Status wird geprüft…</div>
+            </div>
+          </div>
+          <button type="button" class="arch-restore-btn" id="notify-action-btn">ERLAUBEN</button>
+        </div>
+
+        <div class="notify-toggle-list">
+          <div class="notify-row">
+            <div class="notify-row-info">
+              <div class="notify-row-title">
+                <span>Roter Dock-Badge</span>
+                <span class="notify-pill-badge" id="notify-open-pill">0 offen</span>
+              </div>
+              <div class="notify-row-sub">Zähler direkt am macOS-Dock-Icon</div>
+            </div>
+            <button type="button" class="notify-switch" id="toggle-dock-badge" aria-label="Roter Dock-Badge"></button>
+          </div>
+
+          <div class="notify-row">
+            <div class="notify-row-info">
+              <div class="notify-row-title">macOS-Banner</div>
+              <div class="notify-row-sub">Zeigt offene Tasks per System-Mitteilung</div>
+            </div>
+            <button type="button" class="notify-switch" id="toggle-banner-notify" aria-label="macOS-Banner"></button>
+          </div>
+
+          <div class="notify-schedule-box" id="notify-schedule-box">
+            <div class="notify-seg">
+              <button type="button" class="notify-seg-btn" id="mode-times-btn">FESTE UHRZEITEN</button>
+              <button type="button" class="notify-seg-btn" id="mode-interval-btn">INTERVALL</button>
+            </div>
+
+            <div id="notify-times-panel">
+              <div class="notify-times-chips" id="notify-times-chips"></div>
+              <div class="notify-add-time-row" style="margin-top:8px;">
+                <input type="time" class="notify-time-input" id="notify-new-time" value="11:00" />
+                <button type="button" class="notify-add-btn" id="notify-add-time-btn">+ ZEIT</button>
+              </div>
+            </div>
+
+            <div id="notify-interval-panel" style="display:none;">
+              <div class="notify-interval-row" id="notify-interval-row">
+                <button type="button" class="notify-int-btn" data-int="30">30m</button>
+                <button type="button" class="notify-int-btn" data-int="60">1h</button>
+                <button type="button" class="notify-int-btn" data-int="120">2h</button>
+                <button type="button" class="notify-int-btn" data-int="180">3h</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="notify-row">
+            <div class="notify-row-info">
+              <div class="notify-row-title">Stoppuhr-Stupser</div>
+              <div class="notify-row-sub">Erinnert, falls eine Uhr durchläuft</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:7px;">
+              <select class="notify-sw-select" id="notify-sw-min" aria-label="Stoppuhr-Limit">
+                <option value="30">30m</option>
+                <option value="60">60m</option>
+                <option value="90">90m</option>
+                <option value="120">2h</option>
+              </select>
+              <button type="button" class="notify-switch" id="toggle-sw-alert" aria-label="Stoppuhr-Erinnerung"></button>
+            </div>
+          </div>
+
+          <div class="notify-row">
+            <div class="notify-row-info">
+              <div class="notify-row-title">Notiz-Korb mitzählen</div>
+              <div class="notify-row-sub">Sonst nur Desk, WIP &amp; To-Do</div>
+            </div>
+            <button type="button" class="notify-switch" id="toggle-include-notes" aria-label="Notiz-Korb mitzählen"></button>
+          </div>
+        </div>
+
+        <div class="backup-note">
+          Läuft 100 % lokal solange Print-O-Mat geöffnet ist (auch im Hintergrund oder per ⌘H ausgeblendet). Wenn 0 Tasks offen sind, bleibt es ruhig.
+        </div>
+
+        <div class="backup-toast" id="notify-toast"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MINIMAL CORNER CONTROLS: NOTIFY + BACKUP + MUTE -->
   <div id="corner-controls">
+    <button type="button" id="notify-btn" class="corner-icon-btn" aria-label="Mitteilungen & Dock-Badge" title="Mitteilungen & Dock-Badge">
+      <span class="corner-dot"></span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+      </svg>
+    </button>
+
     <button type="button" id="backup-btn" class="corner-icon-btn" aria-label="Speicher & Backup" title="Speicher & Backup">
       <span class="corner-dot"></span>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -2548,6 +2901,7 @@
      CONSTANTS & STATE
      ========================================================= */
   const STORAGE_KEY = 'bondesk_v4_state';
+  const NOTIFY_LOG_KEY = 'bondesk_notify_log_v1';
   const FS_IDB_NAME = 'bondesk_fs_db';
   const FS_IDB_STORE = 'handles';
   const FS_IDB_KEY = 'autosave_file';
@@ -2558,9 +2912,41 @@
     note: { label: 'NOTIZ',            color: '#9d7be8' }
   };
 
+  function defaultNotifyConfig() {
+    return {
+      enabled: false,
+      dockBadge: true,
+      includeNotes: false,
+      mode: 'times',
+      times: ['09:00', '13:00', '16:30'],
+      intervalMin: 120,
+      stopwatchAlert: true,
+      stopwatchMin: 60
+    };
+  }
+
+  function normalizeNotifyConfig(raw) {
+    const def = defaultNotifyConfig();
+    if (!raw || typeof raw !== 'object') return def;
+    const validTimes = Array.isArray(raw.times)
+      ? Array.from(new Set(raw.times.filter(t => typeof t === 'string' && /^\d{2}:\d{2}$/.test(t)))).sort()
+      : def.times;
+    return {
+      enabled: !!raw.enabled,
+      dockBadge: typeof raw.dockBadge === 'boolean' ? raw.dockBadge : def.dockBadge,
+      includeNotes: !!raw.includeNotes,
+      mode: raw.mode === 'interval' ? 'interval' : 'times',
+      times: validTimes,
+      intervalMin: [30, 60, 120, 180].includes(Number(raw.intervalMin)) ? Number(raw.intervalMin) : def.intervalMin,
+      stopwatchAlert: typeof raw.stopwatchAlert === 'boolean' ? raw.stopwatchAlert : def.stopwatchAlert,
+      stopwatchMin: [30, 60, 90, 120].includes(Number(raw.stopwatchMin)) ? Number(raw.stopwatchMin) : def.stopwatchMin
+    };
+  }
+
   let state = {
     nextNum: 1,
     muted: false,
+    notify: defaultNotifyConfig(),
     bons: []
   };
 
@@ -2643,6 +3029,30 @@
   const jsonImportBtn = document.getElementById('json-import-btn');
   const jsonImportInput = document.getElementById('json-import-input');
   const backupToast = document.getElementById('backup-toast');
+
+  const notifyBtn = document.getElementById('notify-btn');
+  const notifyModal = document.getElementById('notify-modal');
+  const notifyCloseBtn = document.getElementById('notify-close');
+  const notifyLed = document.getElementById('notify-led');
+  const notifyPermTitle = document.getElementById('notify-perm-title');
+  const notifyPermSub = document.getElementById('notify-perm-sub');
+  const notifyActionBtn = document.getElementById('notify-action-btn');
+  const notifyOpenPill = document.getElementById('notify-open-pill');
+  const toggleDockBadge = document.getElementById('toggle-dock-badge');
+  const toggleBannerNotify = document.getElementById('toggle-banner-notify');
+  const notifyScheduleBox = document.getElementById('notify-schedule-box');
+  const modeTimesBtn = document.getElementById('mode-times-btn');
+  const modeIntervalBtn = document.getElementById('mode-interval-btn');
+  const notifyTimesPanel = document.getElementById('notify-times-panel');
+  const notifyIntervalPanel = document.getElementById('notify-interval-panel');
+  const notifyTimesChips = document.getElementById('notify-times-chips');
+  const notifyNewTime = document.getElementById('notify-new-time');
+  const notifyAddTimeBtn = document.getElementById('notify-add-time-btn');
+  const notifyIntervalRow = document.getElementById('notify-interval-row');
+  const notifySwMinSelect = document.getElementById('notify-sw-min');
+  const toggleSwAlert = document.getElementById('toggle-sw-alert');
+  const toggleIncludeNotes = document.getElementById('toggle-include-notes');
+  const notifyToast = document.getElementById('notify-toast');
 
   const muteBtn = document.getElementById('mute-btn');
   const muteIconOn = document.getElementById('mute-icon-on');
@@ -2978,18 +3388,21 @@
   function saveState() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
     scheduleFileWrite();
+    updateAppBadge();
   }
 
   function applyImportedState(parsed, alsoWriteFile = true) {
     state = {
       nextNum: typeof parsed.nextNum === 'number' ? parsed.nextNum : 1,
       muted: !!parsed.muted,
+      notify: normalizeNotifyConfig(parsed.notify || state.notify),
       bons: (parsed.bons || []).map(normalizeBon)
     };
     topZ = Math.max(200, ...state.bons.map(b => b.z || 200)) + 2;
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
     if (alsoWriteFile) scheduleFileWrite();
     syncMuteUI();
+    syncNotifyUI();
     renderAll();
     updateRunningTabTitle();
     syncBackupUI();
@@ -3002,6 +3415,7 @@
         const parsed = JSON.parse(raw);
         if (parsed && Array.isArray(parsed.bons)) {
           state = parsed;
+          state.notify = normalizeNotifyConfig(parsed.notify);
           state.bons = state.bons.map(normalizeBon);
           topZ = Math.max(200, ...state.bons.map(b => b.z || 200)) + 2;
           return;
@@ -3012,6 +3426,7 @@
     // Start completely clean with zero example bons
     state.bons = [];
     state.nextNum = 1;
+    state.notify = defaultNotifyConfig();
     saveState();
   }
 
@@ -3390,6 +3805,7 @@
     renderWireTrays();
     renderSpikePile();
     if (openTrayKey) renderTrayRailContent(openTrayKey, false);
+    updateAppBadge();
   }
 
   function renderDeskBons() {
@@ -4721,6 +5137,446 @@
   });
 
   /* =========================================================
+     MACOS DESKTOP NOTIFICATIONS & DOCK ICON BADGE ENGINE
+     ========================================================= */
+  const supportsNotifications = typeof window.Notification === 'function';
+  const supportsAppBadge = typeof navigator.setAppBadge === 'function';
+  let swAlertCountByBon = {}; // { [bonId]: lastTriggeredMultiplier }
+
+  function loadNotifyLog() {
+    const today = toISODate(new Date());
+    try {
+      const raw = localStorage.getItem(NOTIFY_LOG_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.date === today) {
+          return {
+            date: today,
+            firedTimes: Array.isArray(parsed.firedTimes) ? parsed.firedTimes : [],
+            lastIntervalAt: typeof parsed.lastIntervalAt === 'number' ? parsed.lastIntervalAt : Date.now()
+          };
+        }
+      }
+    } catch (_) {}
+    return { date: today, firedTimes: [], lastIntervalAt: Date.now() };
+  }
+
+  function saveNotifyLog(log) {
+    try { localStorage.setItem(NOTIFY_LOG_KEY, JSON.stringify(log)); } catch (_) {}
+  }
+
+  function getOpenTaskStats() {
+    const includeNotes = !!(state.notify && state.notify.includeNotes);
+    let desk = 0, wip = 0, todo = 0, note = 0, openSubTodos = 0;
+
+    state.bons.forEach(b => {
+      if (b.type === 'summary' || b.location === 'spike' || b.location === 'printing') return;
+      if (b.location === 'desk') desk++;
+      else if (b.location === 'wip') wip++;
+      else if (b.location === 'todo') todo++;
+      else if (b.location === 'note') {
+        if (!includeNotes) return;
+        note++;
+      } else {
+        return;
+      }
+      openSubTodos += (b.todos || []).filter(t => !t.done).length;
+    });
+
+    const total = desk + wip + todo + note;
+    return { total, desk, wip, todo, note, openSubTodos };
+  }
+
+  function updateAppBadge() {
+    const stats = getOpenTaskStats();
+    if (notifyOpenPill) {
+      notifyOpenPill.textContent = `${stats.total} offen`;
+    }
+    if (!supportsAppBadge) return;
+    try {
+      if (state.notify && state.notify.dockBadge && stats.total > 0) {
+        navigator.setAppBadge(stats.total).catch(() => {});
+      } else if (typeof navigator.clearAppBadge === 'function') {
+        navigator.clearAppBadge().catch(() => {});
+      } else {
+        navigator.setAppBadge(0).catch(() => {});
+      }
+    } catch (_) {}
+  }
+
+  function getNotificationPermission() {
+    if (!supportsNotifications) return 'unsupported';
+    return Notification.permission; // 'default' | 'granted' | 'denied'
+  }
+
+  function requestNotificationPermission() {
+    return new Promise(resolve => {
+      if (!supportsNotifications) return resolve('unsupported');
+      try {
+        const res = Notification.requestPermission(perm => resolve(perm));
+        if (res && typeof res.then === 'function') {
+          res.then(resolve).catch(() => resolve(Notification.permission));
+        }
+      } catch (_) {
+        resolve(Notification.permission || 'denied');
+      }
+    });
+  }
+
+  function dispatchSystemNotification(title, body, tag) {
+    if (!supportsNotifications || Notification.permission !== 'granted') return false;
+    const opts = {
+      body,
+      icon: './icon-192.png',
+      badge: './icon-192.png',
+      tag: tag || 'printomat-reminder',
+      renotify: true
+    };
+    try {
+      const n = new Notification(title, opts);
+      n.onclick = () => {
+        try { window.focus(); } catch (_) {}
+        n.close();
+      };
+      return true;
+    } catch (_) {
+      // Fallback for mobile Chromium PWAs where Notification constructor requires SW
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.ready
+          .then(reg => reg.showNotification(title, opts))
+          .catch(() => {});
+        return true;
+      }
+      return false;
+    }
+  }
+
+  function buildOpenTasksSummaryMessage() {
+    const s = getOpenTaskStats();
+    if (s.total === 0) {
+      return {
+        title: 'Alles erledigt!',
+        body: 'Keine offenen Tasks auf dem Desk oder in den Körben.'
+      };
+    }
+    const title = s.total === 1 ? '1 offener Task heute' : `${s.total} offene Tasks heute`;
+    const parts = [];
+    if (s.desk > 0) parts.push(`${s.desk} auf dem Desk`);
+    if (s.wip > 0) parts.push(`${s.wip} in Arbeit`);
+    if (s.todo > 0) parts.push(`${s.todo} im To-Do-Korb`);
+    if (s.note > 0) parts.push(`${s.note} Notiz${s.note === 1 ? '' : 'en'}`);
+    let body = parts.join(' · ');
+    if (s.openSubTodos > 0) {
+      body += ` (${s.openSubTodos} offene${s.openSubTodos === 1 ? 'r Punkt' : ' Punkte'})`;
+    }
+    return { title, body };
+  }
+
+  function checkScheduledNotifications() {
+    const cfg = state.notify;
+    if (!cfg) return;
+    if (!supportsNotifications || Notification.permission !== 'granted') return;
+
+    const now = new Date();
+    const nowMs = now.getTime();
+    const stats = getOpenTaskStats();
+
+    // 1. Scheduled open-task reminders
+    if (cfg.enabled && stats.total > 0) {
+      const log = loadNotifyLog();
+
+      if (cfg.mode === 'times') {
+        let changed = false;
+        for (const hhmm of (cfg.times || [])) {
+          if (log.firedTimes.includes(hhmm)) continue;
+          const [hh, mm] = hhmm.split(':').map(Number);
+          const target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hh, mm, 0, 0).getTime();
+          const diff = nowMs - target;
+          // 10-minute grace window handles macOS/Safari background timer throttling cleanly
+          if (diff >= 0 && diff <= 10 * 60 * 1000) {
+            const msg = buildOpenTasksSummaryMessage();
+            dispatchSystemNotification(msg.title, msg.body, `printomat-time-${hhmm}`);
+            log.firedTimes.push(hhmm);
+            changed = true;
+            break;
+          }
+        }
+        if (changed) saveNotifyLog(log);
+      } else if (cfg.mode === 'interval') {
+        const intervalMs = (cfg.intervalMin || 120) * 60 * 1000;
+        if (nowMs - log.lastIntervalAt >= intervalMs) {
+          const msg = buildOpenTasksSummaryMessage();
+          dispatchSystemNotification(msg.title, msg.body, 'printomat-interval');
+          log.lastIntervalAt = nowMs;
+          saveNotifyLog(log);
+        }
+      }
+    }
+
+    // 2. Long-running stopwatch reminder
+    if (cfg.stopwatchAlert) {
+      const limitMs = (cfg.stopwatchMin || 60) * 60 * 1000;
+      state.bons.forEach(b => {
+        if (!b.timerStartedAt) {
+          delete swAlertCountByBon[b.id];
+          return;
+        }
+        const runMs = Math.max(0, nowMs - b.timerStartedAt);
+        const mult = Math.floor(runMs / limitMs);
+        if (mult >= 1 && (swAlertCountByBon[b.id] || 0) < mult) {
+          swAlertCountByBon[b.id] = mult;
+          const runMin = Math.round(runMs / 60000);
+          dispatchSystemNotification(
+            `⏱ Stoppuhr läuft seit ${formatDuration(runMin)}`,
+            `„${b.title}“ läuft noch — noch dran oder pausieren?`,
+            `printomat-sw-${b.id}`
+          );
+        }
+      });
+    }
+  }
+
+  function flashNotifyToast(msg) {
+    notifyToast.textContent = msg;
+    setTimeout(() => {
+      if (notifyToast.textContent === msg) notifyToast.textContent = '';
+    }, 3200);
+  }
+
+  function syncNotifyUI() {
+    const cfg = state.notify || defaultNotifyConfig();
+    const perm = getNotificationPermission();
+    const stats = getOpenTaskStats();
+
+    notifyOpenPill.textContent = `${stats.total} offen`;
+
+    // Corner bell dot indicator
+    notifyBtn.classList.remove('notify-active', 'notify-pending');
+    if ((cfg.enabled || cfg.stopwatchAlert) && perm === 'granted') {
+      notifyBtn.classList.add('notify-active');
+    } else if (cfg.enabled && perm !== 'granted') {
+      notifyBtn.classList.add('notify-pending');
+    } else if (cfg.dockBadge && supportsAppBadge) {
+      notifyBtn.classList.add('notify-active');
+    }
+
+    // Status card
+    notifyLed.classList.remove('linked', 'pending');
+    if (perm === 'granted') {
+      notifyLed.classList.add('linked');
+      notifyPermTitle.textContent = 'macOS-Mitteilungen erlaubt';
+      notifyPermSub.textContent = cfg.enabled
+        ? (cfg.mode === 'times'
+            ? `Aktiv (${cfg.times.length} Uhrzeit${cfg.times.length === 1 ? '' : 'en'})`
+            : `Aktiv (alle ${formatDuration(cfg.intervalMin)})`)
+        : 'Banner pausiert — per Schalter aktivierbar';
+      notifyActionBtn.textContent = 'TEST';
+      notifyActionBtn.style.display = 'inline-block';
+    } else if (perm === 'denied') {
+      notifyLed.classList.add('pending');
+      notifyPermTitle.textContent = 'Im System blockiert';
+      notifyPermSub.textContent = 'In macOS Systemeinstellungen → Mitteilungen freigeben';
+      notifyActionBtn.style.display = 'none';
+    } else if (perm === 'unsupported') {
+      notifyPermTitle.textContent = 'Banner nicht unterstützt';
+      notifyPermSub.textContent = 'Dieser Browser unterstützt keine Web-Mitteilungen';
+      notifyActionBtn.style.display = 'none';
+    } else {
+      notifyLed.classList.add('pending');
+      notifyPermTitle.textContent = 'Freigabe erforderlich';
+      notifyPermSub.textContent = 'Einmal erlauben für echte macOS-Banner';
+      notifyActionBtn.textContent = 'ERLAUBEN';
+      notifyActionBtn.style.display = 'inline-block';
+    }
+
+    // Switches
+    toggleDockBadge.classList.toggle('on', !!cfg.dockBadge);
+    toggleBannerNotify.classList.toggle('on', !!cfg.enabled);
+    toggleSwAlert.classList.toggle('on', !!cfg.stopwatchAlert);
+    toggleIncludeNotes.classList.toggle('on', !!cfg.includeNotes);
+    notifySwMinSelect.value = String(cfg.stopwatchMin || 60);
+
+    // Schedule box
+    notifyScheduleBox.classList.toggle('dimmed', !cfg.enabled);
+    modeTimesBtn.classList.toggle('active', cfg.mode === 'times');
+    modeIntervalBtn.classList.toggle('active', cfg.mode === 'interval');
+    notifyTimesPanel.style.display = cfg.mode === 'times' ? 'block' : 'none';
+    notifyIntervalPanel.style.display = cfg.mode === 'interval' ? 'block' : 'none';
+
+    // Render fixed time chips
+    if (!cfg.times.length) {
+      notifyTimesChips.innerHTML = `<span style="font-size:10px; color:rgba(230,232,238,0.45);">Keine Uhrzeiten gesetzt</span>`;
+    } else {
+      notifyTimesChips.innerHTML = cfg.times.map(t => `
+        <span class="notify-time-chip">
+          <span>${t}</span>
+          <button type="button" data-del-time="${t}" aria-label="Entfernen">×</button>
+        </span>
+      `).join('');
+      notifyTimesChips.querySelectorAll('[data-del-time]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetT = btn.dataset.delTime;
+          state.notify.times = state.notify.times.filter(x => x !== targetT);
+          saveState();
+          syncNotifyUI();
+        });
+      });
+    }
+
+    // Highlight active interval button
+    notifyIntervalRow.querySelectorAll('.notify-int-btn').forEach(btn => {
+      btn.classList.toggle('active', Number(btn.dataset.int) === cfg.intervalMin);
+    });
+  }
+
+  function openNotifyModal() {
+    notifyToast.textContent = '';
+    syncNotifyUI();
+    notifyModal.classList.add('open');
+  }
+
+  function closeNotifyModal() {
+    notifyModal.classList.remove('open');
+  }
+
+  notifyBtn.addEventListener('click', openNotifyModal);
+  notifyCloseBtn.addEventListener('click', closeNotifyModal);
+  notifyModal.addEventListener('click', e => {
+    if (e.target === notifyModal) closeNotifyModal();
+  });
+
+  notifyActionBtn.addEventListener('click', async () => {
+    const perm = getNotificationPermission();
+    if (perm === 'granted') {
+      const msg = buildOpenTasksSummaryMessage();
+      dispatchSystemNotification(msg.title, msg.body, 'printomat-test');
+      flashNotifyToast('Test-Mitteilung gesendet');
+      return;
+    }
+    const res = await requestNotificationPermission();
+    if (res === 'granted') {
+      state.notify.enabled = true;
+      saveState();
+      const msg = buildOpenTasksSummaryMessage();
+      dispatchSystemNotification('TASK PRINT-O-MAT bereit', msg.title + (msg.body ? ` · ${msg.body}` : ''), 'printomat-ready');
+      flashNotifyToast('Mitteilungen aktiviert!');
+    } else {
+      flashNotifyToast('Bitte in den macOS-Einstellungen erlauben');
+    }
+    syncNotifyUI();
+  });
+
+  toggleDockBadge.addEventListener('click', () => {
+    state.notify.dockBadge = !state.notify.dockBadge;
+    saveState();
+    syncNotifyUI();
+    updateAppBadge();
+    if (!supportsAppBadge && state.notify.dockBadge) {
+      flashNotifyToast('Hinweis: Dock-Badge benötigt installierte Web-App');
+    }
+  });
+
+  toggleBannerNotify.addEventListener('click', async () => {
+    if (!state.notify.enabled) {
+      const perm = getNotificationPermission();
+      if (perm === 'default') {
+        const res = await requestNotificationPermission();
+        if (res !== 'granted') {
+          flashNotifyToast('Berechtigung nicht erteilt');
+          syncNotifyUI();
+          return;
+        }
+      } else if (perm === 'denied') {
+        flashNotifyToast('In macOS Systemeinstellungen → Mitteilungen aktivieren');
+        syncNotifyUI();
+        return;
+      } else if (perm === 'unsupported') {
+        flashNotifyToast('Browser unterstützt keine Desktop-Banner');
+        syncNotifyUI();
+        return;
+      }
+      state.notify.enabled = true;
+      // Reset interval timer start when turning on
+      const log = loadNotifyLog();
+      log.lastIntervalAt = Date.now();
+      saveNotifyLog(log);
+      flashNotifyToast('macOS-Banner aktiviert');
+    } else {
+      state.notify.enabled = false;
+    }
+    saveState();
+    syncNotifyUI();
+  });
+
+  toggleSwAlert.addEventListener('click', async () => {
+    if (!state.notify.stopwatchAlert && getNotificationPermission() === 'default') {
+      await requestNotificationPermission();
+    }
+    state.notify.stopwatchAlert = !state.notify.stopwatchAlert;
+    saveState();
+    syncNotifyUI();
+  });
+
+  notifySwMinSelect.addEventListener('change', () => {
+    state.notify.stopwatchMin = Number(notifySwMinSelect.value) || 60;
+    swAlertCountByBon = {};
+    saveState();
+    syncNotifyUI();
+  });
+
+  toggleIncludeNotes.addEventListener('click', () => {
+    state.notify.includeNotes = !state.notify.includeNotes;
+    saveState();
+    syncNotifyUI();
+    updateAppBadge();
+  });
+
+  modeTimesBtn.addEventListener('click', () => {
+    state.notify.mode = 'times';
+    saveState();
+    syncNotifyUI();
+  });
+
+  modeIntervalBtn.addEventListener('click', () => {
+    state.notify.mode = 'interval';
+    const log = loadNotifyLog();
+    log.lastIntervalAt = Date.now();
+    saveNotifyLog(log);
+    saveState();
+    syncNotifyUI();
+  });
+
+  notifyAddTimeBtn.addEventListener('click', () => {
+    const val = (notifyNewTime.value || '').trim();
+    if (!/^\d{2}:\d{2}$/.test(val)) return;
+    if (!state.notify.times.includes(val)) {
+      state.notify.times.push(val);
+      state.notify.times.sort();
+      saveState();
+      syncNotifyUI();
+      flashNotifyToast(`Erinnerung um ${val} hinzugefügt`);
+    }
+  });
+
+  notifyIntervalRow.querySelectorAll('.notify-int-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.notify.intervalMin = Number(btn.dataset.int) || 120;
+      const log = loadNotifyLog();
+      log.lastIntervalAt = Date.now();
+      saveNotifyLog(log);
+      saveState();
+      syncNotifyUI();
+    });
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) {
+      updateAppBadge();
+      checkScheduledNotifications();
+    }
+  });
+
+  /* =========================================================
      SOUND MUTE & KEYBOARD SHORTCUTS
      ========================================================= */
   function syncMuteUI() {
@@ -4759,6 +5615,7 @@
       closeTrayRail();
       closeArchiveModal();
       closeBackupModal();
+      closeNotifyModal();
     }
   });
 
@@ -4767,10 +5624,13 @@
      ========================================================= */
   loadState();
   syncMuteUI();
+  syncNotifyUI();
   updateClock();
   setInterval(updateClock, 15000);
   setInterval(tickStopwatches, 250);
+  setInterval(checkScheduledNotifications, 15000);
   renderAll();
+  updateAppBadge();
   updateRunningTabTitle();
   initStoredFileHandle();
 
