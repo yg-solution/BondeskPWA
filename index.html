@@ -864,8 +864,18 @@
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    gap: 5px;
+    gap: 6px;
+    min-width: 0;
   }
+
+  .calc-bon-row.stacked {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1px;
+  }
+
+  .calc-bon-row.stacked .c-dots { display: none; }
+  .calc-bon-row.stacked .c-val { align-self: flex-end; max-width: 100%; }
 
   .calc-bon-row.neg { color: var(--stamp-red); }
   .calc-bon-row.muted { font-size: 9.5px; color: var(--paper-muted); }
@@ -876,6 +886,13 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    flex-shrink: 0;
+    max-width: 58%;
+  }
+
+  .calc-bon-row.stacked .c-lbl {
+    max-width: 100%;
+    white-space: normal;
   }
 
   .calc-bon-row.neg .c-lbl { color: rgba(184, 41, 36, 0.8); }
@@ -891,11 +908,22 @@
     font-weight: 700;
     white-space: nowrap;
     text-align: right;
+    min-width: 0;
+  }
+
+  .calc-bon-row .c-val.sz-sm { font-size: 9.5px; }
+  .calc-bon-row .c-val.sz-xs { font-size: 8.5px; letter-spacing: -0.02em; }
+  .calc-bon-row .c-val.sz-xxs {
+    font-size: 8px;
+    letter-spacing: -0.02em;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-all;
   }
 
   .calc-bon-row .c-op {
     display: inline-block;
-    width: 14px;
+    width: 13px;
     text-align: right;
     color: var(--paper-muted);
     font-weight: 800;
@@ -910,9 +938,52 @@
     display: flex;
     justify-content: space-between;
     align-items: baseline;
+    gap: 8px;
+    min-width: 0;
     font-size: 13px;
     font-weight: 900;
     font-variant-numeric: tabular-nums;
+  }
+
+  .calc-bon-total .c-tot-lbl {
+    flex-shrink: 0;
+    font-size: 11.5px;
+    letter-spacing: 0.05em;
+  }
+
+  .calc-bon-total .c-tot-val {
+    margin-left: auto;
+    text-align: right;
+    white-space: nowrap;
+    min-width: 0;
+  }
+
+  .calc-bon-total .c-tot-val.sz-md { font-size: 11px; }
+  .calc-bon-total .c-tot-val.sz-sm { font-size: 9.8px; letter-spacing: -0.01em; }
+  .calc-bon-total .c-tot-val.sz-xs { font-size: 8.8px; letter-spacing: -0.02em; }
+  .calc-bon-total .c-tot-val.sz-xxs {
+    font-size: 8.2px;
+    letter-spacing: -0.02em;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-all;
+  }
+
+  .calc-bon-total.stacked {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+  }
+
+  .calc-bon-total.stacked .c-tot-lbl {
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+    opacity: 0.72;
+  }
+
+  .calc-bon-total.stacked .c-tot-val {
+    width: 100%;
+    margin-left: 0;
   }
 
   .calc-bon-total.neg { color: var(--stamp-red); }
@@ -1385,6 +1456,7 @@
     font-weight: 800;
     line-height: 1.3;
     word-break: break-word;
+    overflow-wrap: anywhere;
     margin-bottom: 8px;
     color: #16171a;
   }
@@ -1876,6 +1948,30 @@
 
   .bon-puncture.pierced { transform: translate(-50%, -50%) scale(1); }
 
+  .bon-puncture-ring {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.35);
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 9;
+  }
+
+  .bon-puncture-ring.flash {
+    animation: punctureFlash 0.32s cubic-bezier(.16, 1, .3, 1) forwards;
+  }
+
+  @keyframes punctureFlash {
+    0%   { opacity: 0.95; transform: translate(-50%, -50%) scale(0.22); }
+    100% { opacity: 0;    transform: translate(-50%, -50%) scale(1.65); }
+  }
+
   /* =========================================================
      TAGESFAZIT SPECIAL RECEIPT STYLING
      ========================================================= */
@@ -1936,17 +2032,20 @@
   .sum-entry-head {
     display: flex;
     align-items: baseline;
-    gap: 3px;
+    justify-content: space-between;
+    gap: 5px;
     font-size: 10.5px;
     font-weight: 800;
     color: #281d0c;
   }
 
   .sum-entry-name {
-    max-width: 122px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    flex: 1;
+    min-width: 0;
+    line-height: 1.28;
+    white-space: normal;
+    word-break: break-word;
+    overflow-wrap: anywhere;
   }
 
   .sum-entry-dots {
@@ -2058,12 +2157,14 @@
   }
 
   .wire-tray.drop-bounce {
-    animation: trayBounce 0.34s cubic-bezier(.22, 1.4, .36, 1);
+    animation: trayBounce 0.44s cubic-bezier(.22, 1, .36, 1);
   }
 
   @keyframes trayBounce {
     0%   { transform: translateY(0) scale(1); }
-    40%  { transform: translateY(4px) scale(0.985); }
+    24%  { transform: translateY(6px) scale(0.975, 0.96); }
+    56%  { transform: translateY(-2.5px) scale(1.015, 1.02); }
+    80%  { transform: translateY(1px) scale(0.996, 0.995); }
     100% { transform: translateY(0) scale(1); }
   }
 
@@ -2314,7 +2415,20 @@
     transition: transform 0.18s cubic-bezier(.22,1,.36,1);
   }
 
-  #spike-zone.drop-hover { transform: scale(1.06); }
+  #spike-zone.drop-hover { transform: scale(1.055); }
+
+  #spike-zone.pile-impact #spike-layer-papers {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: spikePileImpact 0.36s cubic-bezier(.22, 1, .36, 1);
+  }
+
+  @keyframes spikePileImpact {
+    0%   { transform: translateY(0) scaleY(1); }
+    28%  { transform: translateY(3.5px) scaleY(0.91); }
+    62%  { transform: translateY(-1.2px) scaleY(1.03); }
+    100% { transform: translateY(0) scaleY(1); }
+  }
 
   .spike-svg-scene {
     position: absolute;
@@ -2482,6 +2596,7 @@
   .arch-list {
     flex: 1;
     overflow-y: auto;
+    overflow-x: hidden;
     padding: 12px 16px;
     display: flex;
     flex-direction: column;
@@ -2498,20 +2613,34 @@
     background: rgba(255, 255, 255, 0.045);
     border: 1px solid rgba(255, 255, 255, 0.07);
     font-family: var(--font-mono);
+    max-width: 100%;
   }
 
-  .arch-item-main { min-width: 0; flex: 1; }
+  .arch-item-main {
+    min-width: 0;
+    flex: 1;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
 
   .arch-item-title {
     font-size: 12px;
     font-weight: 700;
+    line-height: 1.38;
     color: #f4f1ea;
-    margin-bottom: 3px;
+    margin-bottom: 4px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
 
   .arch-item-sub {
     font-size: 10px;
-    color: rgba(230, 232, 238, 0.56);
+    line-height: 1.38;
+    color: rgba(230, 232, 238, 0.58);
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
 
   .arch-item-right {
@@ -2520,13 +2649,18 @@
     align-items: flex-end;
     gap: 5px;
     flex-shrink: 0;
+    max-width: 126px;
   }
 
   .arch-item-time {
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 800;
     color: #e9c275;
-    white-space: nowrap;
+    text-align: right;
+    max-width: 124px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.25;
   }
 
   .arch-restore-btn {
@@ -4847,6 +4981,7 @@
         <path d="M12,5 L14,10 L19,11 L14.5,14 L15.5,19 L12,15.5 L8,18.5 L9.5,13.5 L5,11.5 L10,10 Z" fill="#181613" opacity="0.88"/>
         <circle cx="12" cy="12" r="2.2" fill="#09090a"/>
       </svg>
+      <div class="bon-puncture-ring"></div>
     `;
   }
 
@@ -4986,21 +5121,69 @@
     const storeHead = `<div class="bon-store-head">TASK PRINT-O-MAT</div>`;
     const tseFooter = buildTseFooterHTML(bon, interactive);
 
+    function buildCalcRowHTML(lbl, valText, opText = '', extraCls = '', extraStyle = '', useDots = false) {
+      const fullValLen = String(valText || '').length + (opText ? 2 : 0);
+      const lblLen = String(lbl || '').length;
+      const combined = lblLen + fullValLen;
+      let valSizeCls = '';
+      let stacked = false;
+
+      if (lblLen > 0 && combined > 26) {
+        stacked = true;
+        if (fullValLen > 27) valSizeCls = 'sz-xxs';
+        else if (fullValLen > 22) valSizeCls = 'sz-xs';
+        else if (fullValLen > 18) valSizeCls = 'sz-sm';
+      } else {
+        if (fullValLen > 26) valSizeCls = 'sz-xxs';
+        else if (fullValLen > 21 || combined > 23) valSizeCls = 'sz-xs';
+        else if (fullValLen > 16 || combined > 20) valSizeCls = 'sz-sm';
+      }
+
+      const opSpan = opText ? `<span class="c-op">${escHtml(opText)}</span>` : '';
+      const dotsSpan = (useDots && !stacked) ? '<span class="c-dots"></span>' : '';
+      return `
+        <div class="calc-bon-row ${extraCls} ${stacked ? 'stacked' : ''}" ${extraStyle ? `style="${extraStyle}"` : ''}>
+          <span class="c-lbl">${escHtml(lbl || '')}</span>${dotsSpan}<span class="c-val ${valSizeCls}">${escHtml(valText)}${opSpan}</span>
+        </div>
+      `;
+    }
+
+    function buildCalcTotalHTML(lbl, valText, isNeg) {
+      const valLen = String(valText || '').length;
+      const combined = String(lbl || '').length + valLen;
+      let stacked = false;
+      let sizeCls = '';
+
+      if (combined >= 21 || valLen >= 16) {
+        stacked = true;
+        if (valLen > 27) sizeCls = 'sz-xxs';
+        else if (valLen > 21) sizeCls = 'sz-xs';
+        else if (valLen > 17) sizeCls = 'sz-sm';
+        else if (valLen > 14) sizeCls = 'sz-md';
+      } else if (combined >= 18) {
+        sizeCls = 'sz-sm';
+      } else if (combined >= 15) {
+        sizeCls = 'sz-md';
+      }
+
+      return `
+        <div class="calc-bon-total ${isNeg ? 'neg' : ''} ${stacked ? 'stacked' : ''}">
+          <span class="c-tot-lbl">${escHtml(lbl)}</span>
+          <span class="c-tot-val ${sizeCls}">${escHtml(valText)}</span>
+        </div>
+      `;
+    }
+
     if (bon.type === 'calc' && bon.calcData) {
       const cd = bon.calcData;
       if (cd.mode === 'kalk') {
         const isNegDb = cd.dbUnit < 0;
+        const negCls = isNegDb ? 'neg' : '';
         const qtyLine = cd.qty > 1 ? `
           <hr class="bon-divider" />
-          <div class="calc-bon-row">
-            <span class="c-lbl">MENGE</span><span class="c-dots"></span><span class="c-val">${cd.qty} Stk</span>
-          </div>
-          <div class="calc-bon-row">
-            <span class="c-lbl">GESAMT-VK</span><span class="c-dots"></span><span class="c-val">${formatDECurrency(cd.totalVk)} €</span>
-          </div>
-          <div class="calc-bon-row ${isNegDb ? 'neg' : ''}">
-            <span class="c-lbl">GESAMT-DB</span><span class="c-dots"></span><span class="c-val">${formatDECurrency(cd.totalDb)} €</span>
-          </div>
+          ${buildCalcRowHTML('MENGE', `${cd.qty} Stk`, '', '', '', true)}
+          ${buildCalcRowHTML('GESAMT-VK', `${formatDECurrency(cd.totalVk)} €`, '', '', '', true)}
+          ${buildCalcRowHTML('GESAMT-DB', `${formatDECurrency(cd.totalDb)} €`, '', negCls, '', true)}
         ` : '';
 
         return `
@@ -5015,31 +5198,16 @@
             <div class="bon-title">${escHtml(bon.title)}</div>
             <hr class="bon-divider" />
             <div class="calc-bon-rows">
-              <div class="calc-bon-row">
-                <span class="c-lbl">EP (NETTO)</span><span class="c-dots"></span><span class="c-val">${formatDECurrency(cd.ep)} €</span>
-              </div>
-              <div class="calc-bon-row">
-                <span class="c-lbl">VK (NETTO)</span><span class="c-dots"></span><span class="c-val">${formatDECurrency(cd.vk)} €</span>
-              </div>
-              <div class="calc-bon-row muted">
-                <span class="c-lbl">VK BRUTTO (+19%)</span><span class="c-dots"></span><span class="c-val">${formatDECurrency(cd.vk * 1.19)} €</span>
-              </div>
+              ${buildCalcRowHTML('EP (NETTO)', `${formatDECurrency(cd.ep)} €`, '', '', '', true)}
+              ${buildCalcRowHTML('VK (NETTO)', `${formatDECurrency(cd.vk)} €`, '', '', '', true)}
+              ${buildCalcRowHTML('VK BRUTTO (+19%)', `${formatDECurrency(cd.vk * 1.19)} €`, '', 'muted', '', true)}
               <hr class="bon-divider" />
-              <div class="calc-bon-row ${isNegDb ? 'neg' : ''}">
-                <span class="c-lbl">DB / STÜCK</span><span class="c-dots"></span><span class="c-val">${formatDECurrency(cd.dbUnit)} €</span>
-              </div>
-              <div class="calc-bon-row ${isNegDb ? 'neg' : ''}">
-                <span class="c-lbl">MARGE (SPANNE)</span><span class="c-dots"></span><span class="c-val">${formatDECurrency(cd.marge, 1)} %</span>
-              </div>
-              <div class="calc-bon-row ${isNegDb ? 'neg' : ''}">
-                <span class="c-lbl">AUFSCHLAG</span><span class="c-dots"></span><span class="c-val">${Number.isFinite(cd.aufschlag) ? formatDECurrency(cd.aufschlag, 1) + ' %' : '—'}</span>
-              </div>
+              ${buildCalcRowHTML('DB / STÜCK', `${formatDECurrency(cd.dbUnit)} €`, '', negCls, '', true)}
+              ${buildCalcRowHTML('MARGE (SPANNE)', `${formatDECurrency(cd.marge, 1)} %`, '', negCls, '', true)}
+              ${buildCalcRowHTML('AUFSCHLAG', Number.isFinite(cd.aufschlag) ? `${formatDECurrency(cd.aufschlag, 1)} %` : '—', '', negCls, '', true)}
               ${qtyLine}
             </div>
-            <div class="calc-bon-total ${isNegDb ? 'neg' : ''}">
-              <span>${cd.qty > 1 ? 'GESAMT-DB' : 'DB / STÜCK'}</span>
-              <span>${formatDECurrency(cd.qty > 1 ? cd.totalDb : cd.dbUnit)} €</span>
-            </div>
+            ${buildCalcTotalHTML(cd.qty > 1 ? 'GESAMT-DB' : 'DB / STÜCK', `${formatDECurrency(cd.qty > 1 ? cd.totalDb : cd.dbUnit)} €`, isNegDb)}
             ${tseFooter}
           </div>
         `;
@@ -5049,12 +5217,7 @@
       const rowsHtml = (cd.lines || []).map(l => {
         const negCls = l.isNeg ? 'neg' : '';
         const subStyle = l.isSub ? 'border-top:1px dashed rgba(30,31,34,0.28); padding-top:2px; margin-top:2px;' : '';
-        return `
-          <div class="calc-bon-row ${negCls}" style="${subStyle}">
-            <span class="c-lbl">${escHtml(l.note || '')}</span>
-            <span class="c-val">${escHtml(l.valText)}<span class="c-op">${escHtml(l.op || '')}</span></span>
-          </div>
-        `;
+        return buildCalcRowHTML(l.note || '', l.valText, l.op || '', negCls, subStyle, false);
       }).join('');
 
       const totalNeg = cd.total < 0;
@@ -5070,10 +5233,7 @@
           <div class="bon-title">${escHtml(bon.title)}</div>
           <hr class="bon-divider" />
           <div class="calc-bon-rows">${rowsHtml}</div>
-          <div class="calc-bon-total ${totalNeg ? 'neg' : ''}">
-            <span>SUMME</span>
-            <span>${formatDECurrency(cd.total)}</span>
-          </div>
+          ${buildCalcTotalHTML('SUMME', formatDECurrency(cd.total), totalNeg)}
           ${tseFooter}
         </div>
       `;
@@ -5718,6 +5878,7 @@
       rotZVel: 0,
       tiltX: 0,
       tiltY: 0,
+      curScale: 1.035,
       flutterPhase: 0,
       hoverTray: null,
       hoverSpike: false,
@@ -5796,19 +5957,20 @@
     const heightScale = clamp(240 / Math.max(240, bonH), 0.38, 1);
 
     if (d.hoverSpike) {
-      targetTiltX = 44;
-      targetTiltY = clamp(-dx * 0.14, -8, 8);
-      scale = clamp(0.74 * Math.pow(heightScale, 0.65), 0.42, 0.74);
+      targetTiltX = 36;
+      targetTiltY = clamp(-dx * 0.10, -6, 6);
+      scale = clamp(175 / Math.max(210, bonH), 0.36, 0.72);
     } else if (d.hoverTray) {
-      targetTiltX = 28;
-      scale = clamp(0.82 * Math.pow(heightScale, 0.45), 0.56, 0.82);
+      targetTiltX = 24;
+      scale = clamp(0.84 * Math.pow(heightScale, 0.42), 0.58, 0.84);
     } else {
       // Dampen pitch on tall receipts so bottom edge stays well-behaved
       targetTiltX *= clamp(0.45 + 0.55 * heightScale, 0.52, 1);
     }
 
-    d.tiltX += (targetTiltX - d.tiltX) * 0.22;
-    d.tiltY += (targetTiltY - d.tiltY) * 0.22;
+    d.tiltX += (targetTiltX - d.tiltX) * 0.20;
+    d.tiltY += (targetTiltY - d.tiltY) * 0.20;
+    d.curScale += (scale - d.curScale) * 0.22;
 
     d.wrapEl.style.left = d.curX.toFixed(1) + 'px';
     d.wrapEl.style.top = d.curY.toFixed(1) + 'px';
@@ -5817,7 +5979,7 @@
     if (d.cardEl) {
       d.cardEl.style.transformOrigin = (d.hoverSpike || d.hoverTray) ? '50% 50%' : '50% 8%';
       const skewX = clamp(-dx * 0.14, -5, 5);
-      d.cardEl.style.transform = `scale(${scale.toFixed(3)}) rotateZ(${d.rotZ.toFixed(2)}deg) rotateX(${d.tiltX.toFixed(2)}deg) rotateY(${d.tiltY.toFixed(2)}deg) skewX(${skewX.toFixed(2)}deg)`;
+      d.cardEl.style.transform = `scale(${d.curScale.toFixed(3)}) rotateZ(${d.rotZ.toFixed(2)}deg) rotateX(${d.tiltX.toFixed(2)}deg) rotateY(${d.tiltY.toFixed(2)}deg) skewX(${skewX.toFixed(2)}deg)`;
       const shX = clamp(-dx * 0.6, -22, 22);
       const shY = clamp(24 + Math.abs(dy) * 0.4, 18, 42);
       d.cardEl.style.boxShadow = `${shX.toFixed(1)}px ${shY.toFixed(1)}px 38px -4px rgba(0,0,0,0.68), 0 6px 14px rgba(0,0,0,0.38)`;
@@ -5852,15 +6014,24 @@
     ['wip', 'todo', 'note'].forEach(k => trayEls[k].classList.remove('drop-hover'));
     spikeZone.classList.remove('drop-hover');
 
+    const dragSnap = {
+      x: d.curX,
+      y: d.curY,
+      rotZ: d.rotZ,
+      tiltX: d.tiltX,
+      tiltY: d.tiltY,
+      scale: d.curScale
+    };
+
     if (commitDrop && d.hoverSpike) {
-      animateImpaleOntoSpike(d.bon, d.wrapEl);
+      animateImpaleOntoSpike(d.bon, d.wrapEl, dragSnap);
       return;
     }
 
     spikeNeedleFront.classList.remove('active');
 
     if (commitDrop && d.hoverTray) {
-      animateSlideIntoTray(d.bon, d.wrapEl, d.hoverTray);
+      animateSlideIntoTray(d.bon, d.wrapEl, d.hoverTray, dragSnap);
       return;
     }
 
@@ -5897,51 +6068,147 @@
   }
 
   /* =========================================================
-     SLIDE-BEHIND-WIRE-MESH TRAY ANIMATION (SILENT)
+     MACOS GENIE FUNNEL ("TRICHTER") TRAY DROP ANIMATION (60FPS)
      ========================================================= */
-  function animateSlideIntoTray(bon, wrapEl, trayKey) {
+  function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+  function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function easeInCubic(t) { return t * t * t; }
+  function easeInQuad(t) { return t * t; }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+
+  function buildGenieFunnelPolygon(pinchAmt, travelAmt, bendPct) {
+    // 11-sample S-curve left & right walls creating an authentic macOS Dock Genie funnel
+    const steps = 10;
+    const leftPts = [];
+    const rightPts = [];
+    const topClipY = clamp(travelAmt * 22, 0, 22);
+    const botClipY = clamp(100 - Math.max(0, travelAmt - 0.55) * 45, 76, 100);
+
+    for (let i = 0; i <= steps; i++) {
+      const u = i / steps; // 0 = top edge, 1 = bottom spout
+      const yPct = lerp(topClipY, botClipY, u);
+      // Smooth S-curve profile: wider at top, pulled smoothly into a narrow spout at bottom
+      const sCurve = 0.5 - 0.5 * Math.cos(Math.PI * u);
+      // Wave travels upward from bottom toward top as the receipt is sucked in
+      const localPinch = clamp(pinchAmt * (0.14 + 0.92 * sCurve) + travelAmt * (0.58 + 0.42 * sCurve), 0, 0.93);
+      const halfWidth = 50 * (1 - localPinch * 0.88);
+      // Center shifts along S-curve toward the tray opening
+      const cx = clamp(50 + bendPct * sCurve * (0.35 + 0.65 * pinchAmt), 14, 86);
+      const lx = clamp(cx - halfWidth, 0, 100);
+      const rx = clamp(cx + halfWidth, 0, 100);
+      leftPts.push(`${lx.toFixed(1)}% ${yPct.toFixed(1)}%`);
+      rightPts.unshift(`${rx.toFixed(1)}% ${yPct.toFixed(1)}%`);
+    }
+    return `polygon(${leftPts.join(', ')}, ${rightPts.join(', ')})`;
+  }
+
+  function animateSlideIntoTray(bon, wrapEl, trayKey, snap) {
     const trayEl = trayEls[trayKey];
     const tr = trayEl.getBoundingClientRect();
     const cardEl = wrapEl.querySelector('.bon-card');
+    const sheenEl = wrapEl.querySelector('.bon-flutter-sheen');
 
     bon.location = trayKey;
     saveState();
 
     wrapEl.style.pointerEvents = 'none';
-    wrapEl.style.zIndex = '39';
-    wrapEl.style.transition = 'left 0.34s cubic-bezier(.22,.95,.32,1), top 0.34s cubic-bezier(.22,.95,.32,1), opacity 0.28s ease 0.14s';
+    wrapEl.style.transition = '';
+    wrapEl.style.zIndex = '9400';
+
+    const bonW = wrapEl.offsetWidth || 212;
+    const bonH = wrapEl.offsetHeight || 220;
+    const startX = snap ? snap.x : (parseFloat(wrapEl.style.left) || 0);
+    const startY = snap ? snap.y : (parseFloat(wrapEl.style.top) || 0);
+    const startRotZ = snap ? snap.rotZ : 0;
+    const startTiltX = snap ? snap.tiltX : 18;
+    const startTiltY = snap ? snap.tiltY : 0;
+    const startScale = snap ? snap.scale : 0.82;
+
+    // Target: centered right inside the curved wire tray mouth
+    const mouthX = tr.left + tr.width * 0.5;
+    const mouthY = tr.top + 32;
+    const endX = mouthX - bonW * 0.5;
+    const endY = mouthY - bonH * 0.34;
+
+    // Horizontal curve bend in % of card width so the spout aims straight at the tray
+    const dxToMouth = mouthX - (startX + bonW * 0.5);
+    const bendPct = clamp((dxToMouth / Math.max(120, bonW)) * 34, -30, 30);
+
     if (cardEl) {
-      cardEl.style.transition = 'transform 0.34s cubic-bezier(.22,.95,.32,1)';
-      cardEl.style.transform = 'scale(0.62) rotateX(62deg) rotateZ(-2deg)';
+      cardEl.style.transition = '';
+      cardEl.style.transformOrigin = '50% 85%';
+    }
+    if (sheenEl) sheenEl.style.background = '';
+
+    const duration = 450;
+    const t0 = performance.now();
+    let trayTriggered = false;
+
+    function frame(now) {
+      const t = clamp((now - t0) / duration, 0, 1);
+
+      // Phase A: pinch bottom into funnel spout quickly; Phase B: accelerate down into tray
+      const pinchAmt = easeInOutCubic(clamp(t / 0.52, 0, 1));
+      const travelAmt = easeInCubic(clamp((t - 0.08) / 0.92, 0, 1));
+      const arcLift = Math.sin(Math.PI * clamp(t / 0.55, 0, 1)) * -14;
+
+      const cx = lerp(startX, endX, easeInOutCubic(t));
+      const cy = lerp(startY, endY, travelAmt) + arcLift;
+
+      // Subtle liquid-paper vertical suction stretch mid-funnel, then compress into the tray
+      const scaleX = lerp(startScale, 0.34, easeInOutCubic(t));
+      const stretchBump = Math.sin(Math.PI * clamp(t / 0.72, 0, 1)) * 0.16;
+      const scaleY = lerp(startScale, 0.24, travelAmt) + stretchBump;
+      const rotZ = lerp(startRotZ, bendPct * 0.22, easeOutCubic(t));
+      const tiltX = lerp(startTiltX, 46, easeInOutCubic(t));
+      const tiltY = lerp(startTiltY, 0, easeOutCubic(t));
+      const opacity = t < 0.74 ? 1 : clamp(1 - (t - 0.74) / 0.26, 0, 1);
+
+      wrapEl.style.left = cx.toFixed(1) + 'px';
+      wrapEl.style.top = cy.toFixed(1) + 'px';
+      wrapEl.style.opacity = opacity.toFixed(3);
+
+      // Switch z-index behind front wire mesh in the final plunge
+      if (t > 0.62) wrapEl.style.zIndex = '39';
+
+      if (cardEl) {
+        const poly = buildGenieFunnelPolygon(pinchAmt, travelAmt, bendPct);
+        cardEl.style.clipPath = poly;
+        cardEl.style.webkitClipPath = poly;
+        cardEl.style.transform = `scale(${scaleX.toFixed(3)}, ${scaleY.toFixed(3)}) rotateZ(${rotZ.toFixed(2)}deg) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg)`;
+        cardEl.style.boxShadow = `0 ${(18 * (1 - t)).toFixed(1)}px ${(26 * (1 - t)).toFixed(1)}px rgba(0,0,0,${(0.48 * (1 - t)).toFixed(2)})`;
+      }
+
+      if (!trayTriggered && t >= 0.82) {
+        trayTriggered = true;
+        renderWireTrays();
+        trayEl.classList.remove('drop-bounce');
+        void trayEl.offsetWidth;
+        trayEl.classList.add('drop-bounce');
+        setTimeout(() => trayEl.classList.remove('drop-bounce'), 460);
+      }
+
+      if (t < 1) {
+        requestAnimationFrame(frame);
+      } else {
+        wrapEl.remove();
+        if (!trayTriggered) renderWireTrays();
+      }
     }
 
-    const destX = tr.left + (tr.width - wrapEl.offsetWidth) * 0.5;
-    const destY = tr.top - 14;
-
-    requestAnimationFrame(() => {
-      wrapEl.style.left = destX + 'px';
-      wrapEl.style.top = destY + 'px';
-      wrapEl.style.opacity = '0';
-    });
-
-    setTimeout(() => {
-      wrapEl.remove();
-      renderWireTrays();
-      trayEl.classList.add('drop-bounce');
-      setTimeout(() => trayEl.classList.remove('drop-bounce'), 360);
-    }, 340);
+    requestAnimationFrame(frame);
   }
 
   /* =========================================================
-     2-LAYER NEEDLE PIERCING SPIKE ANIMATION (AUTO-STOPS STOPWATCH!)
+     FLUID 60FPS "SLAM & DROP" SPIKE PIERCING ANIMATION
      ========================================================= */
-  function animateImpaleOntoSpike(bon, wrapEl) {
+  function animateImpaleOntoSpike(bon, wrapEl, snap) {
     const sr = spikeZone.getBoundingClientRect();
     const cardEl = wrapEl.querySelector('.bon-card');
     const punctureEl = wrapEl.querySelector('.bon-puncture');
+    const ringEl = wrapEl.querySelector('.bon-puncture-ring');
 
     spikeNeedleFront.classList.add('active');
-    SFX.impale();
 
     if (bon.timerStartedAt) {
       pauseBonTimer(bon);
@@ -5953,50 +6220,132 @@
     saveState();
 
     wrapEl.style.pointerEvents = 'none';
-    // Keep strictly above printer (6000) & below front needle overlay (9550) during impale
+    wrapEl.style.transition = '';
     wrapEl.style.zIndex = '9400';
 
     const bonW = wrapEl.offsetWidth || 212;
     const bonH = wrapEl.offsetHeight || 220;
 
-    // Height-adaptive compact scaling so very tall receipts pierce straight onto the needle
-    const sc1 = clamp(150 / Math.max(210, bonH), 0.26, 0.62);
-    const sc2 = clamp(118 / Math.max(210, bonH), 0.20, 0.46);
+    const startX = snap ? snap.x : (parseFloat(wrapEl.style.left) || 0);
+    const startY = snap ? snap.y : (parseFloat(wrapEl.style.top) || 0);
+    const startRotZ = snap ? snap.rotZ : 0;
+    const startTiltX = snap ? snap.tiltX : 34;
+    const startTiltY = snap ? snap.tiltY : 0;
+    const startScale = snap ? snap.scale : clamp(175 / Math.max(210, bonH), 0.36, 0.72);
 
-    // Center the receipt's exact midpoint (50% / 50%) right onto the needle axis!
+    // Height-adaptive compact scale so even long Tagesfazits pierce cleanly straight onto the needle
+    const scTip = clamp(148 / Math.max(210, bonH), 0.25, 0.58);
+    const scPile = clamp(106 / Math.max(210, bonH), 0.19, 0.43);
+
+    // Exact needle axis & paper stack landing position
+    const spikedCount = state.bons.filter(b => b.location === 'spike').length;
+    const stackLift = Math.min(spikedCount, 14) * 3.1;
+
     const centerLeft = sr.left + sr.width * 0.5 - bonW * 0.5;
-    const tipTop = sr.top + 26 - bonH * 0.5;
-    const pileTop = sr.bottom - 42 - bonH * 0.5;
+    const tipTop = sr.top + 20 - bonH * 0.5;
+    const pressTop = tipTop + 11;
+    const pileTop = sr.bottom - 38 - stackLift - bonH * 0.5;
 
     if (cardEl) {
+      cardEl.style.transition = '';
       cardEl.style.transformOrigin = '50% 50%';
     }
 
-    wrapEl.style.transition = 'left 0.13s ease-out, top 0.13s ease-out';
-    wrapEl.style.left = centerLeft + 'px';
-    wrapEl.style.top = tipTop + 'px';
-    if (cardEl) {
-      cardEl.style.transition = 'transform 0.14s ease-out';
-      cardEl.style.transform = `scale(${sc1.toFixed(3)}) rotateX(50deg) rotateZ(4deg)`;
+    // 3 continuous phases: Aim (0..120ms) -> Pierce Hold (120..185ms) -> Gravity Drop & Settle (185..475ms)
+    const T_AIM = 120;
+    const T_HOLD = 185;
+    const T_TOTAL = 475;
+    const t0 = performance.now();
+
+    let piercedDone = false;
+    let landedDone = false;
+
+    function frame(now) {
+      const elapsed = now - t0;
+      let cx, cy, sc, rX, rY, rZ, opacity = 1;
+
+      if (elapsed <= T_AIM) {
+        const u = easeOutCubic(clamp(elapsed / T_AIM, 0, 1));
+        cx = lerp(startX, centerLeft, u);
+        cy = lerp(startY, tipTop, u);
+        sc = lerp(startScale, scTip, u);
+        rX = lerp(startTiltX, 52, u);
+        rY = lerp(startTiltY, 0, u);
+        rZ = lerp(startRotZ, 4, u);
+      } else if (elapsed <= T_HOLD) {
+        if (!piercedDone) {
+          piercedDone = true;
+          SFX.impale();
+          if (punctureEl) punctureEl.classList.add('pierced');
+          if (ringEl) ringEl.classList.add('flash');
+        }
+        const u = easeOutCubic(clamp((elapsed - T_AIM) / (T_HOLD - T_AIM), 0, 1));
+        cx = centerLeft;
+        cy = lerp(tipTop, pressTop, u);
+        sc = lerp(scTip, scTip * 0.96, u);
+        rX = lerp(52, 56, u);
+        rY = 0;
+        rZ = lerp(4, 2, u);
+      } else {
+        if (!piercedDone) {
+          piercedDone = true;
+          SFX.impale();
+          if (punctureEl) punctureEl.classList.add('pierced');
+          if (ringEl) ringEl.classList.add('flash');
+        }
+        const raw = clamp((elapsed - T_HOLD) / (T_TOTAL - T_HOLD), 0, 1);
+        // Fast gravity drop along the shaft (0..0.72), then tiny elastic settle bounce (0.72..1)
+        let dropU;
+        if (raw < 0.72) {
+          dropU = easeInQuad(raw / 0.72);
+        } else {
+          const bU = (raw - 0.72) / 0.28;
+          dropU = 1 + Math.sin(bU * Math.PI) * 0.045 * (1 - bU);
+        }
+        cx = centerLeft;
+        cy = lerp(pressTop, pileTop, dropU);
+        sc = lerp(scTip * 0.96, scPile, easeOutCubic(clamp(raw / 0.78, 0, 1)));
+        rX = lerp(56, 68, easeOutCubic(clamp(raw / 0.75, 0, 1)));
+        rY = 0;
+        rZ = lerp(2, -10, easeInOutCubic(clamp(raw / 0.8, 0, 1)));
+
+        if (!landedDone && raw >= 0.70) {
+          landedDone = true;
+          renderSpikePile();
+          renderWireTrays();
+          spikeZone.classList.remove('pile-impact');
+          void spikeZone.offsetWidth;
+          spikeZone.classList.add('pile-impact');
+          setTimeout(() => spikeZone.classList.remove('pile-impact'), 380);
+        }
+
+        if (raw > 0.68) {
+          opacity = clamp(1 - (raw - 0.68) / 0.32, 0, 1);
+        }
+      }
+
+      wrapEl.style.left = cx.toFixed(1) + 'px';
+      wrapEl.style.top = cy.toFixed(1) + 'px';
+      wrapEl.style.opacity = opacity.toFixed(3);
+
+      if (cardEl) {
+        cardEl.style.transform = `scale(${sc.toFixed(3)}) rotateZ(${rZ.toFixed(2)}deg) rotateX(${rX.toFixed(2)}deg) rotateY(${rY.toFixed(2)}deg)`;
+        cardEl.style.boxShadow = `0 ${(14 * opacity).toFixed(1)}px ${(22 * opacity).toFixed(1)}px rgba(0,0,0,${(0.45 * opacity).toFixed(2)})`;
+      }
+
+      if (elapsed < T_TOTAL) {
+        requestAnimationFrame(frame);
+      } else {
+        wrapEl.remove();
+        spikeNeedleFront.classList.remove('active');
+        if (!landedDone) {
+          renderSpikePile();
+          renderWireTrays();
+        }
+      }
     }
 
-    setTimeout(() => {
-      if (punctureEl) punctureEl.classList.add('pierced');
-      wrapEl.style.transition = 'top 0.28s cubic-bezier(.45, 0, .55, 1.15), opacity 0.18s ease 0.2s';
-      wrapEl.style.top = pileTop + 'px';
-      if (cardEl) {
-        cardEl.style.transition = 'transform 0.28s cubic-bezier(.45, 0, .55, 1.15)';
-        cardEl.style.transform = `scale(${sc2.toFixed(3)}) rotateX(56deg) rotateZ(-8deg)`;
-      }
-      wrapEl.style.opacity = '0';
-    }, 135);
-
-    setTimeout(() => {
-      wrapEl.remove();
-      spikeNeedleFront.classList.remove('active');
-      renderSpikePile();
-      renderWireTrays();
-    }, 450);
+    requestAnimationFrame(frame);
   }
 
   /* =========================================================
@@ -6886,7 +7235,7 @@
     if (e.target === qrZoomModal) closeQrZoomModal();
   });
 
-  // Pure offline Canvas 2D Receipt Renderer (2x Retina PNG with Oldschool Header, Content, Stopwatch, Real TSE-QR Footer)
+  // Pure offline Canvas 2D Receipt Renderer (2x Retina PNG — zero clipping for long numbers & titles!)
   function renderBonToCanvasBlob(bon) {
     return new Promise((resolve, reject) => {
       const scale = 2;
@@ -6901,16 +7250,35 @@
 
       function wrapText(text, font, maxW) {
         mctx.font = font;
-        const words = String(text || '').split(/\s+/);
+        const words = String(text || '').split(/\s+/).filter(Boolean);
+        if (!words.length) return [''];
         const out = [];
         let cur = '';
+
+        function pushBrokenToken(tok) {
+          let chunk = '';
+          for (const ch of tok) {
+            if (mctx.measureText(chunk + ch).width > maxW && chunk) {
+              out.push(chunk);
+              chunk = ch;
+            } else {
+              chunk += ch;
+            }
+          }
+          return chunk;
+        }
+
         for (const w of words) {
           const test = cur ? cur + ' ' + w : w;
-          if (mctx.measureText(test).width > maxW && cur) {
-            out.push(cur);
-            cur = w;
-          } else {
+          if (mctx.measureText(test).width <= maxW) {
             cur = test;
+          } else {
+            if (cur) out.push(cur);
+            if (mctx.measureText(w).width <= maxW) {
+              cur = w;
+            } else {
+              cur = pushBrokenToken(w);
+            }
           }
         }
         if (cur) out.push(cur);
@@ -6926,6 +7294,90 @@
       const inkMuted = isSummary ? '#7c5c2a' : '#6c6a63';
       const inkRed = '#b82924';
       const ruleCol = isSummary ? 'rgba(140,98,34,0.38)' : 'rgba(30,31,34,0.24)';
+
+      // Smart Left-Right row placer: guarantees clean gap, auto-shrinks long numbers,
+      // and stacks onto 2 lines (adjusting paper height cleanly) if still too wide!
+      function pushLR(left, right, opts) {
+        const {
+          weight = 700,
+          size = 11.5,
+          minSize = 8.5,
+          color = inkMain,
+          rightColor = color,
+          dots = false,
+          lineH = 17,
+          minGap = 10
+        } = opts || {};
+
+        const leftStr = String(left || '');
+        const rightStr = String(right || '');
+
+        const mkFont = (w, sz) => `${w} ${sz.toFixed(1)}px ${fontMono}`;
+
+        // 1. Try single line at nominal size, stepping down cleanly if needed
+        let chosenLeftSz = size;
+        let chosenRightSz = size;
+        let fitsOneLine = false;
+
+        for (let rSz = size; rSz >= minSize - 0.01; rSz -= 0.5) {
+          const lSz = Math.min(size, Math.max(minSize, rSz + 0.5));
+          mctx.font = mkFont(weight, lSz);
+          const lw = leftStr ? mctx.measureText(leftStr).width : 0;
+          mctx.font = mkFont(weight, rSz);
+          const rw = rightStr ? mctx.measureText(rightStr).width : 0;
+          const gapNeeded = (leftStr && rightStr) ? minGap : 0;
+          if (lw + rw + gapNeeded <= innerW) {
+            chosenLeftSz = lSz;
+            chosenRightSz = rSz;
+            fitsOneLine = true;
+            break;
+          }
+        }
+
+        if (fitsOneLine) {
+          ops.push({
+            k: 'lr',
+            y,
+            left: leftStr,
+            right: rightStr,
+            font: mkFont(weight, chosenLeftSz),
+            rightFont: mkFont(weight, chosenRightSz),
+            color,
+            rightColor,
+            dots
+          });
+          y += lineH;
+          return;
+        }
+
+        // 2. Stack onto 2 clean lines: Label on top (wrapped if needed), Value right-aligned below!
+        if (leftStr) {
+          const lblSz = Math.max(9.5, Math.min(size - 1.5, 11.5));
+          const lblFont = mkFont(Math.min(weight, 800), lblSz);
+          const lLines = wrapText(leftStr, lblFont, innerW);
+          lLines.forEach(ll => {
+            ops.push({ k: 'left', y, xOff: 0, text: ll, font: lblFont, color });
+            y += Math.max(13, Math.round(lblSz * 1.32));
+          });
+        }
+
+        if (rightStr) {
+          let rSz = size;
+          let rFont = mkFont(weight, rSz);
+          mctx.font = rFont;
+          while (rSz > 8.2 && mctx.measureText(rightStr).width > innerW) {
+            rSz -= 0.5;
+            rFont = mkFont(weight, rSz);
+            mctx.font = rFont;
+          }
+          const rLines = wrapText(rightStr, rFont, innerW);
+          rLines.forEach(rl => {
+            ops.push({ k: 'right', y, text: rl, font: rFont, color: rightColor });
+            y += Math.max(14, Math.round(rSz * 1.38));
+          });
+        }
+        y += 2;
+      }
 
       // 1) Top centered oldschool store header on EVERY bon
       ops.push({ k: 'center', y, text: 'T A S K   P R I N T - O - M A T', font: `800 9.5px ${fontMono}`, color: isSummary ? '#7a5820' : '#4b4942' });
@@ -6950,8 +7402,9 @@
 
         (sd.entries || []).forEach(e => {
           const eSec = typeof e.durationSec === 'number' ? e.durationSec : (e.durationMin || 0) * 60;
-          ops.push({ k: 'lr', y, left: `• ${e.title.slice(0, 22)}`, right: eSec > 0 ? formatDurationSec(eSec) : '—', font: `800 11.5px ${fontMono}`, color: inkMain, rightColor: '#6b4712', dots: true });
-          y += 17;
+          pushLR(`• ${e.title}`, eSec > 0 ? formatDurationSec(eSec) : '—', {
+            weight: 800, size: 11.5, minSize: 9.5, color: inkMain, rightColor: '#6b4712', dots: true, lineH: 17
+          });
           (e.doneTodos || []).forEach(t => {
             const wLines = wrapText(`✓ ${t}`, `500 10.5px ${fontMono}`, innerW - 14);
             wLines.forEach(wl => {
@@ -6965,16 +7418,19 @@
         if (totalSec > 0) {
           ops.push({ k: 'dashed', y, color: '#8c6222' });
           y += 14;
-          ops.push({ k: 'lr', y, left: 'LÄNGSTER BLOCK:', right: `${(sd.maxBlockTitle || '—').slice(0, 12)} (${formatDurationSec(maxSec)})`, font: `700 10.5px ${fontMono}`, color: '#4b3616' });
-          y += 15;
-          ops.push({ k: 'lr', y, left: 'Ø PRO BON:', right: formatDurationSec(avgSec), font: `700 10.5px ${fontMono}`, color: '#4b3616' });
-          y += 16;
+          pushLR('LÄNGSTER BLOCK:', `${sd.maxBlockTitle || '—'} (${formatDurationSec(maxSec)})`, {
+            weight: 700, size: 10.5, minSize: 9, color: '#4b3616', lineH: 15
+          });
+          pushLR('Ø PRO BON:', formatDurationSec(avgSec), {
+            weight: 700, size: 10.5, minSize: 9, color: '#4b3616', lineH: 16
+          });
           (sd.topBlocks || []).forEach(tb => {
             const tbSec = typeof tb.durationSec === 'number' ? tb.durationSec : (tb.durationMin || 0) * 60;
             const filled = clamp(Math.round((tb.pct / 100) * 10), 1, 10);
             const bar = '█'.repeat(filled) + '░'.repeat(10 - filled);
-            ops.push({ k: 'lr', y, left: tb.title.slice(0, 18), right: formatDurationSec(tbSec), font: `700 10px ${fontMono}`, color: '#4b3616' });
-            y += 13;
+            pushLR(tb.title, formatDurationSec(tbSec), {
+              weight: 700, size: 10, minSize: 8.8, color: '#4b3616', lineH: 13
+            });
             ops.push({ k: 'left', y, xOff: 0, text: `${bar} ${tb.pct}%`, font: `700 10.5px ${fontMono}`, color: '#7c5111' });
             y += 15;
           });
@@ -6998,21 +7454,23 @@
 
         if (cd.mode === 'kalk') {
           const negCol = cd.dbUnit < 0 ? inkRed : inkMain;
-          ops.push({ k: 'lr', y, left: 'EP (NETTO)', right: `${formatDECurrency(cd.ep)} €`, font: `700 11.5px ${fontMono}`, color: inkMuted, rightColor: inkMain, dots: true }); y += 17;
-          ops.push({ k: 'lr', y, left: 'VK (NETTO)', right: `${formatDECurrency(cd.vk)} €`, font: `700 11.5px ${fontMono}`, color: inkMuted, rightColor: inkMain, dots: true }); y += 17;
-          ops.push({ k: 'lr', y, left: 'VK BRUTTO (+19%)', right: `${formatDECurrency(cd.vk * 1.19)} €`, font: `600 10.5px ${fontMono}`, color: inkMuted, rightColor: inkMuted, dots: true }); y += 15;
+          const negLbl = cd.dbUnit < 0 ? inkRed : inkMuted;
+          pushLR('EP (NETTO)', `${formatDECurrency(cd.ep)} €`, { weight: 700, size: 11.5, minSize: 8.8, color: inkMuted, rightColor: inkMain, dots: true, lineH: 17 });
+          pushLR('VK (NETTO)', `${formatDECurrency(cd.vk)} €`, { weight: 700, size: 11.5, minSize: 8.8, color: inkMuted, rightColor: inkMain, dots: true, lineH: 17 });
+          pushLR('VK BRUTTO (+19%)', `${formatDECurrency(cd.vk * 1.19)} €`, { weight: 600, size: 10.5, minSize: 8.5, color: inkMuted, rightColor: inkMuted, dots: true, lineH: 15 });
           ops.push({ k: 'dashed', y, color: ruleCol }); y += 14;
-          ops.push({ k: 'lr', y, left: 'DB / STÜCK', right: `${formatDECurrency(cd.dbUnit)} €`, font: `700 11.5px ${fontMono}`, color: cd.dbUnit < 0 ? inkRed : inkMuted, rightColor: negCol, dots: true }); y += 17;
-          ops.push({ k: 'lr', y, left: 'MARGE (SPANNE)', right: `${formatDECurrency(cd.marge, 1)} %`, font: `700 11.5px ${fontMono}`, color: cd.dbUnit < 0 ? inkRed : inkMuted, rightColor: negCol, dots: true }); y += 17;
-          ops.push({ k: 'lr', y, left: 'AUFSCHLAG', right: Number.isFinite(cd.aufschlag) ? `${formatDECurrency(cd.aufschlag, 1)} %` : '—', font: `700 11.5px ${fontMono}`, color: cd.dbUnit < 0 ? inkRed : inkMuted, rightColor: negCol, dots: true }); y += 16;
+          pushLR('DB / STÜCK', `${formatDECurrency(cd.dbUnit)} €`, { weight: 700, size: 11.5, minSize: 8.8, color: negLbl, rightColor: negCol, dots: true, lineH: 17 });
+          pushLR('MARGE (SPANNE)', `${formatDECurrency(cd.marge, 1)} %`, { weight: 700, size: 11.5, minSize: 8.8, color: negLbl, rightColor: negCol, dots: true, lineH: 17 });
+          pushLR('AUFSCHLAG', Number.isFinite(cd.aufschlag) ? `${formatDECurrency(cd.aufschlag, 1)} %` : '—', { weight: 700, size: 11.5, minSize: 8.8, color: negLbl, rightColor: negCol, dots: true, lineH: 16 });
           if (cd.qty > 1) {
             ops.push({ k: 'dashed', y, color: ruleCol }); y += 14;
-            ops.push({ k: 'lr', y, left: 'MENGE', right: `${cd.qty} Stk`, font: `700 11.5px ${fontMono}`, color: inkMuted, rightColor: inkMain, dots: true }); y += 17;
-            ops.push({ k: 'lr', y, left: 'GESAMT-VK', right: `${formatDECurrency(cd.totalVk)} €`, font: `700 11.5px ${fontMono}`, color: inkMuted, rightColor: inkMain, dots: true }); y += 17;
+            pushLR('MENGE', `${cd.qty} Stk`, { weight: 700, size: 11.5, minSize: 8.8, color: inkMuted, rightColor: inkMain, dots: true, lineH: 17 });
+            pushLR('GESAMT-VK', `${formatDECurrency(cd.totalVk)} €`, { weight: 700, size: 11.5, minSize: 8.8, color: inkMuted, rightColor: inkMain, dots: true, lineH: 17 });
           }
           ops.push({ k: 'doubleRule', y, color: 'rgba(30,31,34,0.55)' }); y += 18;
-          ops.push({ k: 'lr', y, left: cd.qty > 1 ? 'GESAMT-DB' : 'DB / STÜCK', right: `${formatDECurrency(cd.qty > 1 ? cd.totalDb : cd.dbUnit)} €`, font: `900 14.5px ${fontMono}`, color: negCol, rightColor: negCol });
-          y += 14;
+          pushLR(cd.qty > 1 ? 'GESAMT-DB' : 'DB / STÜCK', `${formatDECurrency(cd.qty > 1 ? cd.totalDb : cd.dbUnit)} €`, {
+            weight: 900, size: 14.5, minSize: 10, color: negCol, rightColor: negCol, lineH: 18, minGap: 12
+          });
         } else {
           (cd.lines || []).forEach(l => {
             if (l.isSub) {
@@ -7021,13 +7479,15 @@
             }
             const col = l.isNeg ? inkRed : inkMain;
             const rStr = `${l.valText}${l.op ? ' ' + l.op : ''}`;
-            ops.push({ k: 'lr', y, left: l.note || '', right: rStr, font: `700 11.5px ${fontMono}`, color: l.isNeg ? inkRed : inkMuted, rightColor: col });
-            y += 17;
+            pushLR(l.note || '', rStr, {
+              weight: 700, size: 11.5, minSize: 8.5, color: l.isNeg ? inkRed : inkMuted, rightColor: col, lineH: 17
+            });
           });
           ops.push({ k: 'doubleRule', y, color: 'rgba(30,31,34,0.55)' }); y += 18;
           const tCol = cd.total < 0 ? inkRed : inkMain;
-          ops.push({ k: 'lr', y, left: 'SUMME', right: formatDECurrency(cd.total), font: `900 15px ${fontMono}`, color: tCol, rightColor: tCol });
-          y += 14;
+          pushLR('SUMME', formatDECurrency(cd.total), {
+            weight: 900, size: 15, minSize: 10, color: tCol, rightColor: tCol, lineH: 18, minGap: 12
+          });
         }
       } else {
         // Regular Work Bon: Content -> Stopwatch below
@@ -7038,8 +7498,9 @@
         });
 
         if (bon.durationMin > 0) {
-          ops.push({ k: 'lr', y, left: 'PLAN', right: formatDuration(bon.durationMin), font: `600 10.5px ${fontMono}`, color: inkMuted, rightColor: inkMain, dots: true });
-          y += 15;
+          pushLR('PLAN', formatDuration(bon.durationMin), {
+            weight: 600, size: 10.5, minSize: 9, color: inkMuted, rightColor: inkMain, dots: true, lineH: 15
+          });
         }
 
         const todos = bon.todos || [];
@@ -7058,8 +7519,9 @@
             y += 3;
           });
           y += 4;
-          ops.push({ k: 'lr', y, left: `${doneCount} / ${todos.length} ERLEDIGT`, right: allDone ? 'READY ★' : '', font: `700 10px ${fontMono}`, color: inkMuted });
-          y += 10;
+          pushLR(`${doneCount} / ${todos.length} ERLEDIGT`, allDone ? 'READY ★' : '', {
+            weight: 700, size: 10, minSize: 8.5, color: inkMuted, lineH: 14
+          });
         }
 
         // Stopwatch block underneath content
@@ -7067,8 +7529,9 @@
         y += 6;
         ops.push({ k: 'dashed', y, color: ruleCol });
         y += 15;
-        ops.push({ k: 'lr', y, left: 'ZEIT', right: formatStopwatchHMS(liveMs), font: `800 12px ${fontMono}`, color: inkMuted, rightColor: inkMain, dots: true });
-        y += 10;
+        pushLR('ZEIT', formatStopwatchHMS(liveMs), {
+          weight: 800, size: 12, minSize: 9.5, color: inkMuted, rightColor: inkMain, dots: true, lineH: 14
+        });
 
         if (allDone) {
           ops.push({ k: 'stamp', y: y - 34, text: 'ERLEDIGT', color: inkRed, rot: -0.18, centered: false });
@@ -7144,19 +7607,29 @@
         } else if (op.k === 'left') {
           ctx.font = op.font;
           ctx.fillStyle = op.color;
+          ctx.textAlign = 'left';
           ctx.fillText(op.text, ox + padX + (op.xOff || 0), py);
+        } else if (op.k === 'right') {
+          ctx.font = op.font;
+          ctx.fillStyle = op.color;
+          ctx.textAlign = 'right';
+          ctx.fillText(op.text, ox + paperW - padX, py);
+          ctx.textAlign = 'left';
         } else if (op.k === 'lr') {
           ctx.font = op.font;
           ctx.fillStyle = op.color;
           ctx.textAlign = 'left';
           ctx.fillText(op.left, ox + padX, py);
-          const lw = ctx.measureText(op.left).width;
+          const lw = op.left ? ctx.measureText(op.left).width : 0;
+
+          ctx.font = op.rightFont || op.font;
           ctx.fillStyle = op.rightColor || op.color;
           ctx.textAlign = 'right';
           ctx.fillText(op.right, ox + paperW - padX, py);
-          const rw = ctx.measureText(op.right).width;
+          const rw = op.right ? ctx.measureText(op.right).width : 0;
           ctx.textAlign = 'left';
-          if (op.dots && lw + rw + 14 < innerW) {
+
+          if (op.dots && op.left && op.right && lw + rw + 14 < innerW) {
             ctx.save();
             ctx.strokeStyle = ruleCol;
             ctx.setLineDash([1.5, 3]);
