@@ -91,7 +91,7 @@
   }
 
   /* =========================================================
-     INDUSTRIAL THERMAL PRINTER (TASK PRINT-O-MAT · yg)
+     80s ANGULAR DOT-MATRIX PRINTER (CLASSIC BEIGE · MODEL YG-89)
      ========================================================= */
   #printer-anchor {
     position: fixed;
@@ -100,55 +100,269 @@
     z-index: 6000;
     display: flex;
     align-items: flex-start;
-    gap: 18px;
+    gap: 20px;
     pointer-events: none;
   }
 
   #printer-unit {
     position: relative;
-    width: 252px;
+    width: 264px;
     pointer-events: auto;
     z-index: 6100;
   }
 
   .printer-chassis {
     position: relative;
-    width: 252px;
-    height: 150px;
-    border-radius: 26px;
+    width: 264px;
+    height: 154px;
+    border-radius: 5px 5px 6px 6px;
     background:
-      linear-gradient(170deg, #f6f3eb 0%, #eae5d9 42%, #d8d2c4 88%, #c7c0b0 100%);
+      linear-gradient(176deg, #ebe5d5 0%, #dfd8c5 38%, #cfc6b0 84%, #bdb39b 100%);
+    border: 1px solid rgba(255, 252, 244, 0.55);
     box-shadow:
-      0 26px 46px -8px rgba(0, 0, 0, 0.72),
-      0 8px 18px -4px rgba(0, 0, 0, 0.52),
-      inset 0 2px 2px rgba(255, 255, 255, 0.92),
-      inset 0 -4px 8px rgba(96, 88, 72, 0.34),
-      inset 2px 0 3px rgba(255, 255, 255, 0.45),
-      inset -2px 0 4px rgba(96, 88, 72, 0.22);
+      0 26px 46px -8px rgba(0, 0, 0, 0.78),
+      0 8px 18px -4px rgba(0, 0, 0, 0.58),
+      inset 0 2px 0 rgba(255, 253, 247, 0.88),
+      inset 0 -5px 8px rgba(84, 75, 58, 0.42),
+      inset 2px 0 2px rgba(255, 252, 244, 0.5),
+      inset -2px 0 4px rgba(84, 75, 58, 0.28);
     cursor: pointer;
     transition: transform 0.14s cubic-bezier(.22,1,.36,1), box-shadow 0.2s ease;
     overflow: visible;
   }
 
+  /* Subtle 80s textured ABS plastic grain */
   .printer-chassis::before {
     content: '';
     position: absolute;
     inset: 0;
-    border-radius: 26px;
-    opacity: 0.16;
+    border-radius: 5px;
+    opacity: 0.22;
     pointer-events: none;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.35' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.5'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.55' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.52'/%3E%3C/svg%3E");
   }
 
-  .printer-seam {
+  /* Stepped top hood bevel */
+  .printer-hood {
     position: absolute;
-    left: 10px;
-    right: 10px;
-    top: 73px;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, rgba(84, 78, 66, 0.22) 10%, rgba(84, 78, 66, 0.28) 50%, rgba(84, 78, 66, 0.22) 90%, transparent);
-    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.58);
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 74px;
+    border-radius: 4px 4px 1px 1px;
+    background: linear-gradient(180deg, #efeae0 0%, #e4ddcb 56%, #d6ceba 100%);
+    border-bottom: 1.5px solid rgba(86, 77, 60, 0.36);
+    box-shadow:
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.85),
+      0 2px 3px rgba(68, 60, 46, 0.22),
+      0 3px 0 rgba(255, 252, 245, 0.52);
     pointer-events: none;
+  }
+
+  /* Classic dot-matrix cooling vents across upper-left lid */
+  .printer-vents {
+    position: absolute;
+    top: 9px;
+    left: 14px;
+    width: 146px;
+    display: flex;
+    gap: 5px;
+    pointer-events: none;
+  }
+
+  .printer-vents span {
+    flex: 1;
+    height: 5px;
+    border-radius: 1px;
+    background: linear-gradient(180deg, #524b3e 0%, #7d7463 60%, #9b917e 100%);
+    box-shadow: inset 0 1.5px 2px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(255, 253, 248, 0.72);
+  }
+
+  /* Recessed brushed black-anodized aluminum label badge */
+  .printer-badge {
+    position: absolute;
+    top: 23px;
+    left: 14px;
+    width: 146px;
+    height: 39px;
+    border-radius: 2px;
+    background:
+      repeating-linear-gradient(180deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 2px),
+      linear-gradient(165deg, #2b2e33 0%, #17191d 52%, #111316 100%);
+    border: 1.5px solid #b6afa0;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      inset 0 0 0 1px rgba(215, 220, 228, 0.35),
+      0 1px 0 rgba(255, 253, 248, 0.78),
+      0 2px 4px rgba(0, 0, 0, 0.28);
+    padding: 5px 8px 4px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    pointer-events: none;
+  }
+
+  .printer-badge-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+  .printer-badge-name {
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #f3efe4;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.8);
+    white-space: nowrap;
+  }
+
+  .printer-badge-bar {
+    height: 1px;
+    background: linear-gradient(90deg, rgba(226, 178, 92, 0.85) 0%, rgba(226, 178, 92, 0.3) 65%, transparent 100%);
+  }
+
+  .printer-badge-sub {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 7.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #b7bec9;
+  }
+
+  .printer-badge-model {
+    color: #e6c47e;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+  }
+
+  /* Right-side retro control pod (LED + angular ONLINE/INPUT switch) */
+  .printer-ctrl-pod {
+    position: absolute;
+    top: 16px;
+    right: 14px;
+    width: 78px;
+    height: 46px;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #cfc7b4 0%, #d8d0be 100%);
+    border: 1px solid rgba(90, 81, 63, 0.26);
+    box-shadow: inset 0 1.5px 3px rgba(68, 60, 46, 0.28), 0 1px 0 rgba(255, 253, 248, 0.72);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px;
+  }
+
+  .printer-led-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    pointer-events: none;
+  }
+
+  .printer-led-well {
+    width: 14px;
+    height: 8px;
+    border-radius: 1.5px;
+    background: #232528;
+    padding: 1.5px;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(255, 255, 255, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .printer-led {
+    width: 100%;
+    height: 100%;
+    border-radius: 1px;
+    background: linear-gradient(180deg, #86efac 0%, #22c55e 60%, #15803d 100%);
+    box-shadow: 0 0 8px 1.5px rgba(34, 197, 94, 0.72);
+    transition: all 0.12s ease;
+  }
+
+  .printer-led.blinking {
+    animation: ledPulse 0.14s steps(2) infinite;
+  }
+
+  @keyframes ledPulse {
+    0%   { background: linear-gradient(180deg, #fef08a 0%, #f59e0b 60%, #b45309 100%); box-shadow: 0 0 10px 2px rgba(245, 158, 11, 0.9); }
+    100% { background: linear-gradient(180deg, #86efac 0%, #22c55e 60%, #15803d 100%); box-shadow: 0 0 5px 1px rgba(34, 197, 94, 0.4); }
+  }
+
+  .printer-ctrl-lbl {
+    font-family: var(--font-mono);
+    font-size: 6.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #5b5344;
+  }
+
+  /* Angular beveled retro rocker/push key */
+  .printer-btn {
+    width: 38px;
+    height: 28px;
+    border-radius: 3px;
+    border: 1px solid rgba(72, 65, 52, 0.42);
+    background: linear-gradient(180deg, #f5f1e6 0%, #dfd7c4 65%, #ccc2ac 100%);
+    box-shadow:
+      0 3px 0 #9d947e,
+      0 4px 5px rgba(0, 0, 0, 0.25),
+      inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    color: #3a352c;
+    font-family: var(--font-mono);
+    font-size: 7px;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    transition: transform 0.08s ease, box-shadow 0.08s ease, color 0.14s ease;
+    padding: 0;
+  }
+
+  .printer-btn:hover { color: #151310; }
+
+  .printer-btn.active {
+    transform: translateY(2px);
+    box-shadow:
+      0 1px 0 #9d947e,
+      inset 0 1.5px 3px rgba(0, 0, 0, 0.22);
+    color: #b45309;
+    border-color: rgba(180, 83, 9, 0.55);
+  }
+
+  /* Protruding ribbed platen paper knob on right side */
+  .printer-knob {
+    position: absolute;
+    right: -11px;
+    top: 34px;
+    width: 11px;
+    height: 36px;
+    border-radius: 0 3px 3px 0;
+    background:
+      repeating-linear-gradient(180deg, #565045 0 2px, #aba28e 2px 4px, #d8d0be 4px 5px);
+    border: 1px solid rgba(54, 48, 38, 0.55);
+    border-left: none;
+    box-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5), inset -1px 0 2px rgba(255, 255, 255, 0.35);
+    pointer-events: none;
+  }
+
+  .printer-chassis.vibrating .printer-knob {
+    animation: knobStep 0.16s steps(2) infinite;
+  }
+
+  @keyframes knobStep {
+    0%   { background-position: 0 0; }
+    100% { background-position: 0 3px; }
   }
 
   .printer-chassis:active {
@@ -167,176 +381,27 @@
     100% { transform: translate(0.6px, 0px); }
   }
 
-  .printer-window {
-    position: absolute;
-    top: 20px;
-    left: 18px;
-    width: 56px;
-    height: 24px;
-    border-radius: 9px;
-    background: linear-gradient(180deg, #1b1d20 0%, #2a2d33 48%, #1e2024 100%);
-    box-shadow:
-      inset 0 2px 6px rgba(0, 0, 0, 0.9),
-      0 1px 1px rgba(255, 255, 255, 0.72);
-    padding: 4px 5px;
-    display: flex;
-    align-items: center;
-    overflow: hidden;
-  }
-
-  .printer-window-roll {
-    width: 100%;
-    height: 14px;
-    border-radius: 5px;
-    background: linear-gradient(180deg, #d7d1c5 0%, #f6f3eb 45%, #cbc4b6 100%);
-    box-shadow: inset 0 1px 2px rgba(255,255,255,0.85), 0 1px 3px rgba(0,0,0,0.6);
-    position: relative;
-  }
-
-  .printer-window::after {
-    content: '';
-    position: absolute;
-    inset: 1px;
-    border-radius: 8px;
-    background: linear-gradient(135deg, rgba(255,255,255,0.22) 0%, transparent 45%, rgba(255,255,255,0.06) 100%);
-    pointer-events: none;
-  }
-
-  /* Two-line retro industrial nameplate: TASK / PRINT-O-MAT */
-  .printer-brand {
-    position: absolute;
-    top: 17px;
-    left: 78px;
-    right: 76px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    line-height: 1.15;
-    pointer-events: none;
-    font-family: var(--font-mono);
-  }
-
-  .printer-brand-top {
-    font-size: 7.5px;
-    font-weight: 700;
-    letter-spacing: 0.34em;
-    padding-left: 0.34em;
-    color: rgba(102, 95, 81, 0.68);
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.78);
-  }
-
-  .printer-brand-main {
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    color: rgba(74, 69, 59, 0.84);
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.82);
-    margin-top: 2px;
-    white-space: nowrap;
-  }
-
-  /* Genuine molded industrial deboss for 'yg' in lower-right bezel */
-  .printer-emboss-yg {
-    position: absolute;
-    right: 23px;
-    bottom: 5px;
-    font-family: var(--font-mono);
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 0.14em;
-    line-height: 1;
-    color: rgba(112, 105, 91, 0.44);
-    text-shadow:
-      0 1px 0 rgba(255, 255, 255, 0.68),
-      0 -0.8px 0.6px rgba(56, 51, 41, 0.44);
-    pointer-events: none;
-  }
-
-  .printer-led-well {
-    position: absolute;
-    top: 24px;
-    right: 56px;
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, #d6d1c4, #bfb8a8);
-    box-shadow: inset 0 1px 3px rgba(0,0,0,0.34), 0 1px 0 rgba(255,255,255,0.75);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .printer-led {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 32% 32%, #a6ffbe, #22c55e 58%, #15803d 100%);
-    box-shadow: 0 0 9px 2px rgba(34, 197, 94, 0.72);
-    transition: all 0.12s ease;
-  }
-
-  .printer-led.blinking {
-    animation: ledPulse 0.14s steps(2) infinite;
-  }
-
-  @keyframes ledPulse {
-    0%   { background: radial-gradient(circle at 32% 32%, #fff4c2, #f59e0b 60%, #b45309); box-shadow: 0 0 11px 3px rgba(245, 158, 11, 0.85); }
-    100% { background: radial-gradient(circle at 32% 32%, #a6ffbe, #22c55e 58%, #15803d); box-shadow: 0 0 6px 1px rgba(34, 197, 94, 0.45); }
-  }
-
-  .printer-btn {
-    position: absolute;
-    top: 17px;
-    right: 17px;
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    border: none;
-    background: radial-gradient(circle at 35% 30%, #f5f2ea 0%, #dcd6c8 68%, #c7c0b0 100%);
-    box-shadow:
-      0 2px 4px rgba(0,0,0,0.22),
-      inset 0 1px 1px rgba(255,255,255,0.9),
-      0 0 0 2px rgba(112, 104, 88, 0.16);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #544e44;
-    transition: transform 0.1s ease, box-shadow 0.15s ease, color 0.15s ease;
-    padding: 0;
-  }
-
-  .printer-btn:hover { color: #1f1c18; }
-
-  .printer-btn.active {
-    box-shadow:
-      inset 0 2px 4px rgba(0,0,0,0.26),
-      0 1px 0 rgba(255,255,255,0.85),
-      0 0 0 2px rgba(229, 156, 46, 0.45);
-    color: #b46a0e;
-  }
-
+  /* Lower front fascia & sharp recessed paper chute */
   .printer-slot-recess {
     position: absolute;
-    left: 20px;
-    right: 20px;
+    left: 16px;
+    right: 16px;
     bottom: 24px;
-    height: 28px;
-    border-radius: 10px;
-    background: linear-gradient(180deg, #9a9384 0%, #c8c1b1 35%, #e8e3d7 100%);
-    padding: 3px;
+    height: 32px;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #8b826f 0%, #b7ae99 34%, #ded7c4 100%);
+    padding: 3.5px;
     box-shadow:
-      inset 0 2px 5px rgba(55, 50, 40, 0.55),
-      0 1px 0 rgba(255, 255, 255, 0.72);
+      inset 0 2px 5px rgba(48, 42, 32, 0.62),
+      0 1px 0 rgba(255, 253, 247, 0.78);
   }
 
   .printer-slot-mouth {
     position: relative;
     width: 100%;
     height: 100%;
-    border-radius: 7px;
-    background: linear-gradient(180deg, #090a0c 0%, #15171b 55%, #0c0d10 100%);
+    border-radius: 2px;
+    background: linear-gradient(180deg, #07080a 0%, #14161a 58%, #0a0b0d 100%);
     box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.96);
     overflow: hidden;
   }
@@ -344,12 +409,30 @@
   .printer-tear-bar {
     position: absolute;
     top: 0;
-    left: 4px;
-    right: 4px;
+    left: 3px;
+    right: 3px;
     height: 9px;
     z-index: 3;
     pointer-events: none;
     filter: drop-shadow(0 1px 1px rgba(0,0,0,0.85));
+  }
+
+  /* Subtle stamped bottom chassis trim */
+  .printer-foot-trim {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 7px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: rgba(94, 86, 70, 0.55);
+    text-shadow: 0 1px 0 rgba(255, 253, 248, 0.65);
+    pointer-events: none;
   }
 
   /* =========================================================
@@ -357,7 +440,7 @@
      ========================================================= */
   #print-stage {
     position: absolute;
-    top: 112px;
+    top: 114px;
     left: 50%;
     transform: translateX(-50%);
     width: 224px;
@@ -1572,23 +1655,179 @@
     margin-top: 6px;
   }
 
-  .bon-barcode {
+  /* Oldschool centered receipt store header */
+  .bon-store-head {
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 8.5px;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    padding-left: 0.2em;
+    color: #4b4942;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    border-bottom: 1.5px double rgba(30, 31, 34, 0.34);
+  }
+
+  .bon-card.summary .bon-store-head {
+    color: #7a5820;
+    border-bottom-color: rgba(140, 98, 34, 0.38);
+  }
+
+  .bon-stopwatch-wrap {
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px dashed var(--paper-line);
+  }
+
+  /* Oldschool German TSE QR + Belegdaten Footer */
+  .bon-tse-footer {
     margin-top: 9px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--paper-line);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .bon-card.summary .bon-tse-footer {
+    border-top-color: var(--summary-gold-soft);
+  }
+
+  .bon-qr-box {
+    width: 68px;
+    height: 68px;
+    padding: 3px;
+    background: #ffffff;
+    border: 1px solid rgba(30, 31, 34, 0.18);
+    border-radius: 2px;
+    flex-shrink: 0;
+    cursor: zoom-in;
+    position: relative;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.14s ease, box-shadow 0.14s ease;
+  }
+
+  .bon-qr-box:hover {
+    transform: scale(1.04);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+  }
+
+  .bon-qr-box svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    shape-rendering: crispEdges;
+  }
+
+  .bon-tse-meta {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5px;
+    font-family: var(--font-mono);
+    font-size: 8px;
+    line-height: 1.28;
+    color: var(--paper-muted);
+    letter-spacing: 0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bon-card.summary .bon-tse-meta {
+    color: #6b4e1e;
+  }
+
+  .bon-tse-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 4px;
+    white-space: nowrap;
+  }
+
+  .bon-tse-row strong {
+    color: #25262a;
+    font-weight: 800;
+  }
+
+  .bon-card.summary .bon-tse-row strong {
+    color: #3b280c;
+  }
+
+  .bon-tse-sig {
+    margin-top: 2px;
+    padding-top: 2.5px;
+    border-top: 1px dotted rgba(30, 31, 34, 0.22);
+    font-size: 7.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #4f4d46;
+  }
+
+  .bon-card.summary .bon-tse-sig {
+    border-top-color: var(--summary-gold-soft);
+    color: #7c5820;
+  }
+
+  /* QR Zoom Modal */
+  .qr-zoom-panel {
+    width: 100%;
+    max-width: 310px;
+    background: linear-gradient(175deg, #24272d 0%, #17191e 100%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 16px;
+    box-shadow: 0 32px 64px rgba(0, 0, 0, 0.82);
+    padding: 16px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    opacity: 0.84;
+    gap: 12px;
+    font-family: var(--font-mono);
   }
 
-  .bon-barcode svg {
+  .qr-zoom-frame {
+    width: 244px;
+    height: 244px;
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+  }
+
+  .qr-zoom-frame svg {
     width: 100%;
-    height: 22px;
+    height: 100%;
+    display: block;
+    shape-rendering: crispEdges;
+  }
+
+  .qr-zoom-title {
+    font-size: 11px;
+    font-weight: 800;
+    color: #f4f1e8;
+    text-align: center;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .qr-zoom-sub {
+    font-size: 9.5px;
+    color: rgba(230, 232, 238, 0.55);
+    text-align: center;
   }
 
   .bon-stamp {
     position: absolute;
     right: 10px;
-    bottom: 34px;
+    bottom: 92px;
     padding: 3px 8px;
     border: 2.2px solid var(--stamp-red);
     border-radius: 3px;
@@ -2873,26 +3112,28 @@
       max-width: 310px;
     }
 
-    #printer-unit { width: 226px; }
+    #printer-unit { width: 238px; }
 
     .printer-chassis {
-      width: 226px;
-      height: 136px;
-      border-radius: 22px;
+      width: 238px;
+      height: 140px;
+      border-radius: 5px;
     }
 
-    .printer-seam { top: 65px; }
-    .printer-window { width: 50px; height: 22px; top: 18px; left: 15px; }
-    .printer-brand { top: 16px; left: 68px; right: 68px; }
-    .printer-brand-top { font-size: 6.5px; letter-spacing: 0.3em; padding-left: 0.3em; }
-    .printer-brand-main { font-size: 8.8px; letter-spacing: 0.06em; }
-    .printer-emboss-yg { right: 19px; bottom: 4px; font-size: 8px; }
-    .printer-led-well { top: 21px; right: 50px; width: 15px; height: 15px; }
-    .printer-btn { top: 15px; right: 14px; width: 28px; height: 28px; }
-    .printer-slot-recess { left: 16px; right: 16px; bottom: 20px; height: 26px; }
+    .printer-hood { height: 68px; }
+    .printer-vents { top: 8px; left: 12px; width: 130px; gap: 4px; }
+    .printer-vents span { height: 4px; }
+    .printer-badge { top: 20px; left: 12px; width: 130px; height: 36px; padding: 4px 6px; }
+    .printer-badge-name { font-size: 8.4px; }
+    .printer-badge-sub { font-size: 6.8px; }
+    .printer-ctrl-pod { top: 14px; right: 11px; width: 72px; height: 42px; padding: 0 6px; }
+    .printer-btn { width: 35px; height: 25px; font-size: 6.5px; }
+    .printer-knob { right: -9px; top: 30px; width: 9px; height: 32px; }
+    .printer-slot-recess { left: 13px; right: 13px; bottom: 21px; height: 28px; }
+    .printer-foot-trim { left: 13px; right: 13px; bottom: 6px; font-size: 6.5px; }
 
     #print-stage {
-      top: 100px;
+      top: 104px;
       width: 206px;
     }
 
@@ -2997,21 +3238,37 @@
   <div id="printer-anchor">
     <div id="printer-unit">
       <div class="printer-chassis" id="printer-chassis" title="Eingabe öffnen / schließen">
-        <div class="printer-window">
-          <div class="printer-window-roll"></div>
+        <div class="printer-hood"></div>
+        <div class="printer-vents" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
         </div>
-        <div class="printer-brand">
-          <span class="printer-brand-top">TASK</span>
-          <span class="printer-brand-main">PRINT-O-MAT</span>
+
+        <!-- Recessed dark-anodized aluminum label badge -->
+        <div class="printer-badge">
+          <div class="printer-badge-top">
+            <span class="printer-badge-name">TASK PRINT-O-MAT</span>
+          </div>
+          <div class="printer-badge-bar"></div>
+          <div class="printer-badge-sub">
+            <span>MATRIX POS</span>
+            <span class="printer-badge-model">MODEL YG-89</span>
+          </div>
         </div>
-        <div class="printer-led-well"><div class="printer-led" id="printer-led"></div></div>
-        <button class="printer-btn" id="printer-power-btn" aria-label="Eingabe umschalten">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-            <path d="M12 3v9"></path>
-            <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
-          </svg>
-        </button>
-        <div class="printer-seam"></div>
+
+        <!-- Angular 80s status LED + tactile switch -->
+        <div class="printer-ctrl-pod">
+          <div class="printer-led-col">
+            <div class="printer-led-well"><div class="printer-led" id="printer-led"></div></div>
+            <span class="printer-ctrl-lbl">RDY</span>
+          </div>
+          <button type="button" class="printer-btn" id="printer-power-btn" aria-label="Eingabe umschalten">
+            <span>FEED</span>
+          </button>
+        </div>
+
+        <!-- Ribbed platen paper-advance knob -->
+        <div class="printer-knob" aria-hidden="true"></div>
+
         <div class="printer-slot-recess">
           <div class="printer-slot-mouth">
             <svg class="printer-tear-bar" viewBox="0 0 200 10" preserveAspectRatio="none">
@@ -3026,8 +3283,11 @@
             </svg>
           </div>
         </div>
-        <!-- Molded industrial deboss signature -->
-        <div class="printer-emboss-yg">yg</div>
+
+        <div class="printer-foot-trim">
+          <span>THERMO / 80MM</span>
+          <span>TSE-READY</span>
+        </div>
       </div>
 
       <!-- PRINT STAGE: Always highest z-index, zero bottom clipping -->
@@ -3428,6 +3688,19 @@
     </div>
   </div>
 
+  <!-- QR CODE SCAN ZOOM MODAL -->
+  <div id="qr-zoom-modal" class="modal-backdrop">
+    <div class="qr-zoom-panel">
+      <div style="width:100%; display:flex; align-items:center; justify-content:space-between; gap:8px;">
+        <div class="tray-rail-title" style="font-size:10.5px;">TSE-QR SCANNEN</div>
+        <button type="button" class="tray-rail-close" id="qr-zoom-close" aria-label="Schließen">×</button>
+      </div>
+      <div class="qr-zoom-frame" id="qr-zoom-frame"></div>
+      <div class="qr-zoom-title" id="qr-zoom-title"></div>
+      <div class="qr-zoom-sub">Handy-Kamera draufhalten — kompletter Bon als Text</div>
+    </div>
+  </div>
+
   <!-- FLOATING SINGLE-BON EXPORT MENU -->
   <div id="bon-export-menu" role="menu">
     <div class="export-menu-head" id="export-menu-head">BON EXPORTIEREN</div>
@@ -3588,6 +3861,10 @@
   const expSaveImgBtn = document.getElementById('exp-save-img');
   const expCopyTxtBtn = document.getElementById('exp-copy-txt');
   const globalToastEl = document.getElementById('global-toast');
+  const qrZoomModal = document.getElementById('qr-zoom-modal');
+  const qrZoomClose = document.getElementById('qr-zoom-close');
+  const qrZoomFrame = document.getElementById('qr-zoom-frame');
+  const qrZoomTitle = document.getElementById('qr-zoom-title');
 
   const trayEls = {
     wip:  document.getElementById('tray-wip'),
@@ -3679,6 +3956,11 @@
     if (!iso) return '';
     const [y, m, d] = iso.split('-');
     return `${d}.${m}.${y}`;
+  }
+
+  function formatDateShortDE(ts) {
+    const d = new Date(ts || Date.now());
+    return `${pad2(d.getDate())}.${pad2(d.getMonth() + 1)}.${String(d.getFullYear()).slice(-2)}`;
   }
 
   function formatTimeHM(ts) {
@@ -4103,7 +4385,7 @@
     }
 
     saveState();
-    changedIds.forEach(id => syncStopwatchDomForBon(id));
+    changedIds.forEach(id => { syncStopwatchDomForBon(id); syncBonQrDom(id); });
     if (affectedTray) renderWireTrays();
     updateRunningTabTitle();
   }
@@ -4115,6 +4397,7 @@
     target.timerStartedAt = null;
     saveState();
     syncStopwatchDomForBon(bonId);
+    syncBonQrDom(bonId);
     renderWireTrays();
     updateRunningTabTitle();
   }
@@ -4163,21 +4446,362 @@
   /* =========================================================
      SVG GENERATORS (BARCODE, 3D WIRE TRAYS, PUNCTURE HOLE)
      ========================================================= */
-  function generateBarcodeSVG(seedNum) {
-    let bars = '';
-    let x = 4;
-    let s = (seedNum * 9301 + 49297) % 233280;
-    while (x < 176) {
-      s = (s * 9301 + 49297) % 233280;
-      const w = (s % 3) + 1;
-      const gap = ((s >> 3) % 3) + 1.4;
-      if (x + w < 178) {
-        bars += `<rect x="${x.toFixed(1)}" y="0" width="${w}" height="22" fill="currentColor"/>`;
+  /* =========================================================
+     REAL OFFLINE QR CODE ENCODER (ISO/IEC 18004, EC-L, UTF-8, V1–V14)
+     ========================================================= */
+  const QR = (() => {
+    // [totalDataCodewords, ecPerBlock, blocksG1, dataG1, blocksG2, dataG2]
+    const SPECS = [
+      null,
+      [19,   7, 1,  19, 0,   0],
+      [34,  10, 1,  34, 0,   0],
+      [55,  15, 1,  55, 0,   0],
+      [80,  20, 1,  80, 0,   0],
+      [108, 26, 1, 108, 0,   0],
+      [136, 18, 2,  68, 0,   0],
+      [156, 20, 2,  78, 0,   0],
+      [194, 24, 2,  97, 0,   0],
+      [232, 30, 2, 116, 0,   0],
+      [274, 18, 2,  68, 2,  69],
+      [324, 20, 4,  81, 0,   0],
+      [370, 24, 2,  92, 2,  93],
+      [428, 26, 4, 107, 0,   0],
+      [461, 30, 3, 115, 1, 116]
+    ];
+
+    const ALIGN = [
+      [], [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34],
+      [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50],
+      [6, 30, 54], [6, 32, 58], [6, 34, 62], [6, 26, 46, 66]
+    ];
+
+    const GF_EXP = new Uint8Array(512);
+    const GF_LOG = new Uint8Array(256);
+    {
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        GF_EXP[i] = x;
+        GF_LOG[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11D;
       }
-      x += w + gap;
+      for (let i = 255; i < 512; i++) GF_EXP[i] = GF_EXP[i - 255];
     }
-    return `<svg viewBox="0 0 182 22" preserveAspectRatio="none">${bars}</svg>`;
-  }
+
+    function gfMul(a, b) {
+      return (a === 0 || b === 0) ? 0 : GF_EXP[GF_LOG[a] + GF_LOG[b]];
+    }
+
+    function rsRemainder(data, ecLen) {
+      let gen = [1];
+      for (let i = 0; i < ecLen; i++) {
+        const nxt = new Array(gen.length + 1).fill(0);
+        const root = GF_EXP[i];
+        for (let j = 0; j < gen.length; j++) {
+          nxt[j] ^= gen[j];
+          nxt[j + 1] ^= gfMul(gen[j], root);
+        }
+        gen = nxt;
+      }
+      const rem = data.concat(new Array(ecLen).fill(0));
+      for (let i = 0; i < data.length; i++) {
+        const coef = rem[i];
+        if (coef !== 0) {
+          for (let j = 1; j < gen.length; j++) {
+            rem[i + j] ^= gfMul(gen[j], coef);
+          }
+        }
+      }
+      return rem.slice(data.length);
+    }
+
+    function utf8Bytes(str) {
+      if (typeof TextEncoder === 'function') {
+        return Array.from(new TextEncoder().encode(str));
+      }
+      const out = [];
+      const encoded = unescape(encodeURIComponent(str));
+      for (let i = 0; i < encoded.length; i++) out.push(encoded.charCodeAt(i));
+      return out;
+    }
+
+    function encodeMatrix(text) {
+      let raw = utf8Bytes(String(text || 'TASK PRINT-O-MAT'));
+      let ver = 0;
+      for (let v = 1; v <= 14; v++) {
+        const cap = SPECS[v][0];
+        const hdrBits = 4 + (v <= 9 ? 8 : 16);
+        const maxB = Math.floor((cap * 8 - hdrBits) / 8);
+        if (raw.length <= maxB) {
+          ver = v;
+          break;
+        }
+      }
+      if (!ver) {
+        ver = 14;
+        const maxB = Math.floor((SPECS[14][0] * 8 - 20) / 8) - 3;
+        raw = raw.slice(0, maxB);
+        // Strip incomplete trailing UTF-8 continuation bytes
+        while (raw.length > 0 && (raw[raw.length - 1] & 0xC0) === 0x80) raw.pop();
+        if (raw.length > 0 && (raw[raw.length - 1] & 0x80)) raw.pop();
+        raw.push(46, 46, 46);
+      }
+
+      const [totalData, ecLen, g1Blocks, g1Data, g2Blocks, g2Data] = SPECS[ver];
+
+      const bits = [];
+      const pushBits = (val, len) => {
+        for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+      };
+
+      pushBits(0b0100, 4);
+      pushBits(raw.length, ver <= 9 ? 8 : 16);
+      for (let i = 0; i < raw.length; i++) pushBits(raw[i], 8);
+
+      const totalBits = totalData * 8;
+      pushBits(0, Math.min(4, totalBits - bits.length));
+      while (bits.length % 8 !== 0) bits.push(0);
+
+      const dataCw = [];
+      for (let i = 0; i < bits.length; i += 8) {
+        let v = 0;
+        for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j];
+        dataCw.push(v);
+      }
+      let pi = 0;
+      while (dataCw.length < totalData) {
+        dataCw.push((pi & 1) ? 0x11 : 0xEC);
+        pi++;
+      }
+
+      const dataBlocks = [];
+      const ecBlocks = [];
+      let off = 0;
+      for (let b = 0; b < g1Blocks; b++) {
+        const blk = dataCw.slice(off, off + g1Data);
+        off += g1Data;
+        dataBlocks.push(blk);
+        ecBlocks.push(rsRemainder(blk, ecLen));
+      }
+      for (let b = 0; b < g2Blocks; b++) {
+        const blk = dataCw.slice(off, off + g2Data);
+        off += g2Data;
+        dataBlocks.push(blk);
+        ecBlocks.push(rsRemainder(blk, ecLen));
+      }
+
+      const finalCw = [];
+      const maxD = Math.max(...dataBlocks.map(b => b.length));
+      for (let i = 0; i < maxD; i++) {
+        for (let b = 0; b < dataBlocks.length; b++) {
+          if (i < dataBlocks[b].length) finalCw.push(dataBlocks[b][i]);
+        }
+      }
+      for (let i = 0; i < ecLen; i++) {
+        for (let b = 0; b < ecBlocks.length; b++) {
+          finalCw.push(ecBlocks[b][i]);
+        }
+      }
+
+      const size = ver * 4 + 17;
+      const mat = Array.from({ length: size }, () => new Uint8Array(size));
+      const isFn = Array.from({ length: size }, () => new Uint8Array(size));
+
+      const setFn = (r, c, v) => {
+        if (r >= 0 && r < size && c >= 0 && c < size) {
+          mat[r][c] = v ? 1 : 0;
+          isFn[r][c] = 1;
+        }
+      };
+
+      const drawFinder = (r0, c0) => {
+        for (let dr = -1; dr <= 7; dr++) {
+          for (let dc = -1; dc <= 7; dc++) {
+            const inOuter = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+            const onBorder = dr === 0 || dr === 6 || dc === 0 || dc === 6;
+            const inCore = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+            setFn(r0 + dr, c0 + dc, inOuter && (onBorder || inCore));
+          }
+        }
+      };
+
+      drawFinder(0, 0);
+      drawFinder(0, size - 7);
+      drawFinder(size - 7, 0);
+
+      // Alignment patterns before timing lines, skipping only the 3 finder corners
+      const locs = ALIGN[ver];
+      for (let ir = 0; ir < locs.length; ir++) {
+        for (let ic = 0; ic < locs.length; ic++) {
+          if ((ir === 0 && ic === 0) || (ir === 0 && ic === locs.length - 1) || (ir === locs.length - 1 && ic === 0)) continue;
+          const r0 = locs[ir], c0 = locs[ic];
+          for (let dr = -2; dr <= 2; dr++) {
+            for (let dc = -2; dc <= 2; dc++) {
+              setFn(r0 + dr, c0 + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
+            }
+          }
+        }
+      }
+
+      for (let i = 8; i < size - 8; i++) {
+        if (!isFn[6][i]) setFn(6, i, i % 2 === 0);
+        if (!isFn[i][6]) setFn(i, 6, i % 2 === 0);
+      }
+
+      setFn(size - 8, 8, 1);
+
+      for (let i = 0; i < 9; i++) {
+        if (!isFn[8][i]) isFn[8][i] = 1;
+        if (!isFn[i][8]) isFn[i][8] = 1;
+      }
+      for (let i = 0; i < 8; i++) {
+        isFn[8][size - 1 - i] = 1;
+        isFn[size - 1 - i][8] = 1;
+      }
+
+      if (ver >= 7) {
+        let rem = ver << 12;
+        for (let i = 17; i >= 12; i--) {
+          if (rem & (1 << i)) rem ^= 0x1F25 << (i - 12);
+        }
+        const vbits = (ver << 12) | rem;
+        for (let i = 0; i < 18; i++) {
+          const bit = (vbits >> i) & 1;
+          const a = size - 11 + (i % 3);
+          const b = Math.floor(i / 3);
+          setFn(a, b, bit);
+          setFn(b, a, bit);
+        }
+      }
+
+      let bitIdx = 0;
+      const totalCwBits = finalCw.length * 8;
+      let up = true;
+      for (let col = size - 1; col > 0; col -= 2) {
+        if (col === 6) col--;
+        for (let step = 0; step < size; step++) {
+          const r = up ? (size - 1 - step) : step;
+          for (let dc = 0; dc >= -1; dc--) {
+            const c = col + dc;
+            if (!isFn[r][c]) {
+              let bit = 0;
+              if (bitIdx < totalCwBits) {
+                bit = (finalCw[bitIdx >> 3] >> (7 - (bitIdx & 7))) & 1;
+                bitIdx++;
+              }
+              mat[r][c] = bit;
+            }
+          }
+        }
+        up = !up;
+      }
+
+      const maskCond = (m, r, c) => {
+        if (m === 0) return (r + c) % 2 === 0;
+        if (m === 1) return r % 2 === 0;
+        if (m === 2) return c % 3 === 0;
+        if (m === 3) return (r + c) % 3 === 0;
+        if (m === 4) return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+        if (m === 5) return ((r * c) % 2 + (r * c) % 3) === 0;
+        if (m === 6) return (((r * c) % 2 + (r * c) % 3) % 2) === 0;
+        return (((r + c) % 2 + (r * c) % 3) % 2) === 0;
+      };
+
+      const applyFormat = (grid, m) => {
+        const dataFmt = (0b01 << 3) | m; // EC Level L = 01
+        let rem = dataFmt << 10;
+        for (let i = 14; i >= 10; i--) {
+          if (rem & (1 << i)) rem ^= 0x537 << (i - 10);
+        }
+        const fbits = ((dataFmt << 10) | rem) ^ 0x5412;
+
+        for (let i = 0; i < 6; i++) grid[8][i] = (fbits >> (14 - i)) & 1;
+        grid[8][7] = (fbits >> 8) & 1;
+        grid[8][8] = (fbits >> 7) & 1;
+        grid[7][8] = (fbits >> 6) & 1;
+        for (let i = 0; i < 6; i++) grid[5 - i][8] = (fbits >> (5 - i)) & 1;
+
+        for (let i = 0; i < 7; i++) grid[size - 1 - i][8] = (fbits >> (14 - i)) & 1;
+        for (let i = 0; i < 8; i++) grid[8][size - 8 + i] = (fbits >> (7 - i)) & 1;
+        grid[size - 8][8] = 1;
+      };
+
+      const penalty = grid => {
+        let score = 0, dark = 0;
+        for (let r = 0; r < size; r++) {
+          let run = 1;
+          dark += grid[r][0];
+          for (let c = 1; c < size; c++) {
+            dark += grid[r][c];
+            if (grid[r][c] === grid[r][c - 1]) {
+              run++;
+              if (run === 5) score += 3;
+              else if (run > 5) score += 1;
+            } else run = 1;
+          }
+        }
+        for (let c = 0; c < size; c++) {
+          let run = 1;
+          for (let r = 1; r < size; r++) {
+            if (grid[r][c] === grid[r - 1][c]) {
+              run++;
+              if (run === 5) score += 3;
+              else if (run > 5) score += 1;
+            } else run = 1;
+          }
+        }
+        for (let r = 0; r < size - 1; r++) {
+          for (let c = 0; c < size - 1; c++) {
+            const s = grid[r][c] + grid[r][c + 1] + grid[r + 1][c] + grid[r + 1][c + 1];
+            if (s === 0 || s === 4) score += 3;
+          }
+        }
+        const pct = Math.floor((dark * 100) / (size * size));
+        score += Math.floor(Math.abs(pct - 50) / 5) * 10;
+        return score;
+      };
+
+      let bestGrid = null;
+      let bestScore = Infinity;
+      for (let m = 0; m < 8; m++) {
+        const cand = mat.map(row => row.slice());
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            if (!isFn[r][c] && maskCond(m, r, c)) cand[r][c] ^= 1;
+          }
+        }
+        applyFormat(cand, m);
+        const sc = penalty(cand);
+        if (sc < bestScore) {
+          bestScore = sc;
+          bestGrid = cand;
+        }
+      }
+      return bestGrid;
+    }
+
+    function toSVG(text, quiet = 2, darkColor = '#111214') {
+      const grid = encodeMatrix(text);
+      const sz = grid.length;
+      const total = sz + quiet * 2;
+      let path = '';
+      for (let r = 0; r < sz; r++) {
+        let c = 0;
+        while (c < sz) {
+          if (grid[r][c]) {
+            const start = c;
+            while (c < sz && grid[r][c]) c++;
+            path += `M${start + quiet},${r + quiet}h${c - start}v1h-${c - start}z`;
+          } else {
+            c++;
+          }
+        }
+      }
+      return `<svg viewBox="0 0 ${total} ${total}" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges"><rect width="${total}" height="${total}" fill="#ffffff"/><path d="${path}" fill="${darkColor}"/></svg>`;
+    }
+
+    return { encodeMatrix, toSVG };
+  })();
 
   function punctureHoleSVG() {
     return `
@@ -4289,8 +4913,40 @@
     `;
   }
 
+  function buildTseFooterHTML(bon, interactive) {
+    const qrPayload = formatBonAsPlainText(bon);
+    const qrSvg = QR.toSVG(qrPayload, 2, bon.type === 'summary' ? '#2b1e0c' : '#111214');
+    const numStr = `#${String(bon.num).padStart(4, '0')}`;
+    const dateStr = formatDateShortDE(bon.createdAt);
+    const timeStr = formatTimeHM(bon.createdAt);
+    const zoomAttr = interactive ? `data-qr-zoom="${bon.id}" data-no-drag="1" title="QR-Code vergrößern & scannen"` : '';
+
+    return `
+      <div class="bon-tse-footer">
+        <div class="bon-qr-box" data-bon-qr="${bon.id}" ${zoomAttr}>${qrSvg}</div>
+        <div class="bon-tse-meta">
+          <div class="bon-tse-row"><span>BELEG-NR:</span><strong>${numStr}</strong></div>
+          <div class="bon-tse-row"><span>DATUM:</span><strong>${dateStr}</strong></div>
+          <div class="bon-tse-row"><span>ZEIT:</span><strong>${timeStr}</strong></div>
+          <div class="bon-tse-sig">TSE-SIGN: OK</div>
+        </div>
+      </div>
+    `;
+  }
+
+  function syncBonQrDom(bonId) {
+    const bon = state.bons.find(b => b.id === bonId);
+    if (!bon) return;
+    const svg = QR.toSVG(formatBonAsPlainText(bon), 2, bon.type === 'summary' ? '#2b1e0c' : '#111214');
+    document.querySelectorAll(`[data-bon-qr="${bonId}"]`).forEach(el => {
+      el.innerHTML = svg;
+    });
+  }
+
   function buildBonCardHTML(bon, interactive = true) {
     const expBtn = interactive ? exportTriggerHTML(bon.id) : '';
+    const storeHead = `<div class="bon-store-head">TASK PRINT-O-MAT</div>`;
+    const tseFooter = buildTseFooterHTML(bon, interactive);
 
     if (bon.type === 'calc' && bon.calcData) {
       const cd = bon.calcData;
@@ -4316,10 +4972,7 @@
             <div class="bon-flutter-sheen"></div>
             ${punctureHoleSVG()}
             ${expBtn}
-            <div class="bon-meta">
-              <span>#${String(bon.num).padStart(4, '0')}</span>
-              <span>${formatTimeHM(bon.createdAt)}</span>
-            </div>
+            ${storeHead}
             <div class="calc-bon-badge">PREISKALKULATION</div>
             <div class="bon-title">${escHtml(bon.title)}</div>
             <hr class="bon-divider" />
@@ -4349,7 +5002,7 @@
               <span>${cd.qty > 1 ? 'GESAMT-DB' : 'DB / STÜCK'}</span>
               <span>${formatDECurrency(cd.qty > 1 ? cd.totalDb : cd.dbUnit)} €</span>
             </div>
-            <div class="bon-barcode">${generateBarcodeSVG(bon.num + 300)}</div>
+            ${tseFooter}
           </div>
         `;
       }
@@ -4374,10 +5027,7 @@
           <div class="bon-flutter-sheen"></div>
           ${punctureHoleSVG()}
           ${expBtn}
-          <div class="bon-meta">
-            <span>#${String(bon.num).padStart(4, '0')}</span>
-            <span>${formatTimeHM(bon.createdAt)}</span>
-          </div>
+          ${storeHead}
           <div class="calc-bon-badge">RECHENSTREIFEN</div>
           <div class="bon-title">${escHtml(bon.title)}</div>
           <hr class="bon-divider" />
@@ -4386,7 +5036,7 @@
             <span>SUMME</span>
             <span>${formatDECurrency(cd.total)}</span>
           </div>
-          <div class="bon-barcode">${generateBarcodeSVG(bon.num + 200)}</div>
+          ${tseFooter}
         </div>
       `;
     }
@@ -4450,6 +5100,7 @@
           <div class="bon-flutter-sheen"></div>
           ${punctureHoleSVG()}
           ${expBtn}
+          ${storeHead}
           <div class="sum-header">
             <div class="sum-title">★ TAGESFAZIT ★</div>
             <div class="sum-date">${formatDE(sd.date)}</div>
@@ -4462,30 +5113,15 @@
           <div class="sum-entries">${entriesHtml}</div>
           ${analyticsHtml}
           <div class="sum-seal">TAG ABGESCHLOSSEN</div>
-          <div class="bon-barcode">
-            ${generateBarcodeSVG(bon.num + 500)}
-            <div style="font-size:8.5px; color:#7c5c2a; margin-top:3px; letter-spacing:0.12em;">TAGESBON #${String(bon.num).padStart(4, '0')}</div>
-          </div>
+          ${tseFooter}
         </div>
       `;
     }
 
+    // Regular Work Bon: Store Header -> Content (Title + Plan + To-dos) -> Stopwatch -> TSE-QR Footer
     const todos = bon.todos || [];
     const doneCount = todos.filter(t => t.done).length;
     const allDone = todos.length > 0 && doneCount === todos.length;
-
-    const isRunning = !!bon.timerStartedAt;
-    const liveMs = getLiveElapsedMs(bon);
-    const stopwatchHtml = `
-      <div class="bon-stopwatch-row ${isRunning ? 'running' : ''}" data-sw-row="${bon.id}" data-no-drag="1">
-        <button type="button" class="sw-toggle-btn" data-sw-toggle="${bon.id}" title="Stoppuhr starten / pausieren">${isRunning ? '⏸' : '▶'}</button>
-        <span class="sw-live-dot"></span>
-        <span class="sw-label">ZEIT</span>
-        <span class="sw-dots"></span>
-        <span class="sw-clock" data-sw-clock="1">${formatStopwatchHMS(liveMs)}</span>
-        <button type="button" class="sw-reset-btn" data-sw-reset="${bon.id}" title="Stoppuhr zurücksetzen" style="display:${(!isRunning && liveMs > 0) ? 'inline-block' : 'none'}">↺</button>
-      </div>
-    `;
 
     let planBlockHtml = '';
     if (interactive && editingTimeBonId === bon.id) {
@@ -4533,6 +5169,21 @@
       </div>
     ` : '';
 
+    const isRunning = !!bon.timerStartedAt;
+    const liveMs = getLiveElapsedMs(bon);
+    const stopwatchHtml = `
+      <div class="bon-stopwatch-wrap">
+        <div class="bon-stopwatch-row ${isRunning ? 'running' : ''}" data-sw-row="${bon.id}" data-no-drag="1">
+          <button type="button" class="sw-toggle-btn" data-sw-toggle="${bon.id}" title="Stoppuhr starten / pausieren">${isRunning ? '⏸' : '▶'}</button>
+          <span class="sw-live-dot"></span>
+          <span class="sw-label">ZEIT</span>
+          <span class="sw-dots"></span>
+          <span class="sw-clock" data-sw-clock="1">${formatStopwatchHMS(liveMs)}</span>
+          <button type="button" class="sw-reset-btn" data-sw-reset="${bon.id}" title="Stoppuhr zurücksetzen" style="display:${(!isRunning && liveMs > 0) ? 'inline-block' : 'none'}">↺</button>
+        </div>
+      </div>
+    `;
+
     return `
       <div class="bon-card">
         <div class="bon-edge-top"></div>
@@ -4540,16 +5191,13 @@
         <div class="bon-flutter-sheen"></div>
         ${punctureHoleSVG()}
         ${expBtn}
-        <div class="bon-meta">
-          <span>#${String(bon.num).padStart(4, '0')}</span>
-          <span>${formatTimeHM(bon.createdAt)}</span>
-        </div>
+        ${storeHead}
         <div class="bon-title">${escHtml(bon.title)}</div>
-        ${stopwatchHtml}
         ${planBlockHtml}
         ${todosHtml}
+        ${stopwatchHtml}
         <div class="bon-stamp ${allDone ? 'show' : ''}">ERLEDIGT</div>
-        <div class="bon-barcode">${generateBarcodeSVG(bon.num)}</div>
+        ${tseFooter}
       </div>
     `;
   }
@@ -4693,6 +5341,14 @@
       });
     }
 
+    const qrBtn = containerEl.querySelector('[data-qr-zoom]');
+    if (qrBtn) {
+      qrBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        openQrZoomModal(bon.id);
+      });
+    }
+
     containerEl.addEventListener('contextmenu', e => {
       e.preventDefault();
       e.stopPropagation();
@@ -4734,6 +5390,7 @@
         }
         const stamp = containerEl.querySelector('.bon-stamp');
         if (stamp) stamp.classList.toggle('show', allDoneNow);
+        syncBonQrDom(bon.id);
       });
     });
 
@@ -6104,7 +6761,24 @@
     return lines.join('\n');
   }
 
-  // Pure offline Canvas 2D Receipt Renderer (2x Retina PNG with sawtooth edges, red ink, barcode)
+  function openQrZoomModal(bonId) {
+    const bon = state.bons.find(b => b.id === bonId);
+    if (!bon) return;
+    qrZoomFrame.innerHTML = QR.toSVG(formatBonAsPlainText(bon), 3, '#111214');
+    qrZoomTitle.textContent = `#${String(bon.num).padStart(4, '0')} · ${bon.title}`;
+    qrZoomModal.classList.add('open');
+  }
+
+  function closeQrZoomModal() {
+    qrZoomModal.classList.remove('open');
+  }
+
+  qrZoomClose.addEventListener('click', closeQrZoomModal);
+  qrZoomModal.addEventListener('click', e => {
+    if (e.target === qrZoomModal) closeQrZoomModal();
+  });
+
+  // Pure offline Canvas 2D Receipt Renderer (2x Retina PNG with Oldschool Header, Content, Stopwatch, Real TSE-QR Footer)
   function renderBonToCanvasBlob(bon) {
     return new Promise((resolve, reject) => {
       const scale = 2;
@@ -6135,9 +6809,8 @@
         return out.length ? out : [''];
       }
 
-      // Build drawing instructions list first so exact paper height is known
       const ops = [];
-      let y = 24;
+      let y = 22;
 
       const isSummary = bon.type === 'summary' && bon.summaryData;
       const isCalc = bon.type === 'calc' && bon.calcData;
@@ -6146,16 +6819,22 @@
       const inkRed = '#b82924';
       const ruleCol = isSummary ? 'rgba(140,98,34,0.38)' : 'rgba(30,31,34,0.24)';
 
+      // 1) Top centered oldschool store header on EVERY bon
+      ops.push({ k: 'center', y, text: 'T A S K   P R I N T - O - M A T', font: `800 9.5px ${fontMono}`, color: isSummary ? '#7a5820' : '#4b4942' });
+      y += 9;
+      ops.push({ k: 'doubleRule', y, color: isSummary ? 'rgba(140,98,34,0.42)' : 'rgba(30,31,34,0.34)' });
+      y += 18;
+
       if (isSummary) {
         const sd = bon.summaryData;
         const totalSec = typeof sd.totalSeconds === 'number' ? sd.totalSeconds : (sd.totalMinutes || 0) * 60;
         const avgSec = typeof sd.avgSeconds === 'number' ? sd.avgSeconds : (sd.avgMinutes || 0) * 60;
         const maxSec = typeof sd.maxBlockSec === 'number' ? sd.maxBlockSec : (sd.maxBlockMin || 0) * 60;
 
-        ops.push({ k: 'center', y, text: '★ TAGESFAZIT ★', font: `900 16px ${fontMono}`, color: '#5c3e10' });
-        y += 20;
-        ops.push({ k: 'center', y, text: formatDE(sd.date), font: `700 12px ${fontMono}`, color: '#8c6222' });
-        y += 12;
+        ops.push({ k: 'center', y, text: '★ TAGESFAZIT ★', font: `900 15.5px ${fontMono}`, color: '#5c3e10' });
+        y += 19;
+        ops.push({ k: 'center', y, text: formatDE(sd.date), font: `700 11.5px ${fontMono}`, color: '#8c6222' });
+        y += 11;
         ops.push({ k: 'doubleRule', y, color: '#8c6222' });
         y += 14;
         ops.push({ k: 'kpi', y, items: [['BONS', String(sd.bonCount)], ['TO-DOS', String(sd.doneTodoCount)], ['GESAMTZEIT', formatDurationSec(totalSec)]] });
@@ -6195,11 +6874,9 @@
 
         y += 8;
         ops.push({ k: 'stamp', y, text: 'TAG ABGESCHLOSSEN', color: '#9e3223', rot: -0.05, centered: true });
-        y += 30;
+        y += 26;
       } else if (isCalc) {
         const cd = bon.calcData;
-        ops.push({ k: 'lr', y, left: `#${String(bon.num).padStart(4, '0')}`, right: formatTimeHM(bon.createdAt), font: `600 10.5px ${fontMono}`, color: inkMuted });
-        y += 18;
         ops.push({ k: 'badge', y, text: cd.mode === 'kalk' ? 'PREISKALKULATION' : 'RECHENSTREIFEN' });
         y += 22;
         const titleLines = wrapText(bon.title, `800 15px ${fontMono}`, innerW);
@@ -6227,7 +6904,7 @@
           }
           ops.push({ k: 'doubleRule', y, color: 'rgba(30,31,34,0.55)' }); y += 18;
           ops.push({ k: 'lr', y, left: cd.qty > 1 ? 'GESAMT-DB' : 'DB / STÜCK', right: `${formatDECurrency(cd.qty > 1 ? cd.totalDb : cd.dbUnit)} €`, font: `900 14.5px ${fontMono}`, color: negCol, rightColor: negCol });
-          y += 18;
+          y += 14;
         } else {
           (cd.lines || []).forEach(l => {
             if (l.isSub) {
@@ -6242,24 +6919,16 @@
           ops.push({ k: 'doubleRule', y, color: 'rgba(30,31,34,0.55)' }); y += 18;
           const tCol = cd.total < 0 ? inkRed : inkMain;
           ops.push({ k: 'lr', y, left: 'SUMME', right: formatDECurrency(cd.total), font: `900 15px ${fontMono}`, color: tCol, rightColor: tCol });
-          y += 18;
+          y += 14;
         }
       } else {
-        // Regular Work Bon
-        ops.push({ k: 'lr', y, left: `#${String(bon.num).padStart(4, '0')}`, right: formatTimeHM(bon.createdAt), font: `600 10.5px ${fontMono}`, color: inkMuted });
-        y += 20;
+        // Regular Work Bon: Content -> Stopwatch below
         const titleLines = wrapText(bon.title, `800 15.5px ${fontMono}`, innerW);
         titleLines.forEach(tl => {
           ops.push({ k: 'left', y, xOff: 0, text: tl, font: `800 15.5px ${fontMono}`, color: inkMain });
           y += 20;
         });
 
-        const liveMs = getLiveElapsedMs(bon);
-        if (liveMs >= 1000) {
-          y += 2;
-          ops.push({ k: 'lr', y, left: 'ZEIT', right: formatStopwatchHMS(liveMs), font: `700 11.5px ${fontMono}`, color: inkMuted, rightColor: inkMain, dots: true });
-          y += 16;
-        }
         if (bon.durationMin > 0) {
           ops.push({ k: 'lr', y, left: 'PLAN', right: formatDuration(bon.durationMin), font: `600 10.5px ${fontMono}`, color: inkMuted, rightColor: inkMain, dots: true });
           y += 15;
@@ -6269,7 +6938,7 @@
         const doneCount = todos.filter(t => t.done).length;
         const allDone = todos.length > 0 && doneCount === todos.length;
         if (todos.length) {
-          y += 4;
+          y += 3;
           ops.push({ k: 'dashed', y, color: ruleCol });
           y += 15;
           todos.forEach(t => {
@@ -6282,16 +6951,27 @@
           });
           y += 4;
           ops.push({ k: 'lr', y, left: `${doneCount} / ${todos.length} ERLEDIGT`, right: allDone ? 'READY ★' : '', font: `700 10px ${fontMono}`, color: inkMuted });
-          y += 14;
+          y += 10;
         }
+
+        // Stopwatch block underneath content
+        const liveMs = getLiveElapsedMs(bon);
+        y += 6;
+        ops.push({ k: 'dashed', y, color: ruleCol });
+        y += 15;
+        ops.push({ k: 'lr', y, left: 'ZEIT', right: formatStopwatchHMS(liveMs), font: `800 12px ${fontMono}`, color: inkMuted, rightColor: inkMain, dots: true });
+        y += 10;
+
         if (allDone) {
-          ops.push({ k: 'stamp', y: y - 16, text: 'ERLEDIGT', color: inkRed, rot: -0.18, centered: false });
+          ops.push({ k: 'stamp', y: y - 34, text: 'ERLEDIGT', color: inkRed, rot: -0.18, centered: false });
         }
       }
 
-      // Barcode space at bottom
-      const barcodeY = y + 8;
-      const paperH = barcodeY + 38;
+      // 4) Bottom TSE-QR Footer
+      const tseDividerY = y + 6;
+      const qrBoxTopY = tseDividerY + 12;
+      const qrBoxSize = 96;
+      const paperH = qrBoxTopY + qrBoxSize + 14;
       const toothH = 7;
 
       const canvas = document.createElement('canvas');
@@ -6300,7 +6980,6 @@
       const ctx = canvas.getContext('2d');
       ctx.scale(scale, scale);
 
-      // Subtle desk background around the receipt so transparent edges look crisp anywhere
       ctx.fillStyle = '#181a1f';
       ctx.fillRect(0, 0, canvas.width / scale, canvas.height / scale);
 
@@ -6344,7 +7023,7 @@
       ctx.fill();
       ctx.restore();
 
-      // Draw all content ops
+      // Draw content ops
       ctx.textBaseline = 'alphabetic';
       ops.forEach(op => {
         const py = oy + op.y;
@@ -6478,20 +7157,80 @@
         }
       });
 
-      // Deterministic Barcode at bottom
+      // Draw TSE-QR Footer divider
       ctx.save();
-      ctx.fillStyle = isSummary ? '#3b2b14' : '#1e1f22';
-      let bx = ox + padX + 8;
-      const bEnd = ox + paperW - padX - 8;
-      let s = ((bon.num + (isSummary ? 500 : (isCalc ? 200 : 0))) * 9301 + 49297) % 233280;
-      while (bx < bEnd) {
-        s = (s * 9301 + 49297) % 233280;
-        const w = (s % 3) + 1.2;
-        const gap = ((s >> 3) % 3) + 1.8;
-        if (bx + w < bEnd) ctx.fillRect(bx, oy + barcodeY, w, 24);
-        bx += w + gap;
+      ctx.strokeStyle = ruleCol;
+      ctx.setLineDash([4, 3]);
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(ox + padX, oy + tseDividerY);
+      ctx.lineTo(ox + paperW - padX, oy + tseDividerY);
+      ctx.stroke();
+      ctx.restore();
+
+      // Draw real pixel-crisp QR Code on left
+      const qrMatrix = QR.encodeMatrix(formatBonAsPlainText(bon));
+      const qrN = qrMatrix.length;
+      const qrQuiet = 2;
+      const qrPad = 4;
+      const qx = ox + padX;
+      const qy = oy + qrBoxTopY;
+
+      ctx.save();
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(qx, qy, qrBoxSize, qrBoxSize);
+      ctx.strokeStyle = 'rgba(30,31,34,0.22)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(qx, qy, qrBoxSize, qrBoxSize);
+
+      const cell = (qrBoxSize - qrPad * 2) / (qrN + qrQuiet * 2);
+      ctx.fillStyle = isSummary ? '#2b1e0c' : '#111214';
+      for (let r = 0; r < qrN; r++) {
+        for (let c = 0; c < qrN; c++) {
+          if (qrMatrix[r][c]) {
+            const px = qx + qrPad + (c + qrQuiet) * cell;
+            const py = qy + qrPad + (r + qrQuiet) * cell;
+            ctx.fillRect(px, py, Math.ceil(cell * 10) / 10, Math.ceil(cell * 10) / 10);
+          }
+        }
       }
       ctx.restore();
+
+      // Draw Belegdaten on right side next to QR
+      const mx = qx + qrBoxSize + 12;
+      const mr = ox + paperW - padX;
+      let my = qy + 22;
+      const metaRows = [
+        ['BELEG-NR:', `#${String(bon.num).padStart(4, '0')}`],
+        ['DATUM:', formatDateShortDE(bon.createdAt)],
+        ['ZEIT:', formatTimeHM(bon.createdAt)]
+      ];
+      metaRows.forEach(([lbl, val]) => {
+        ctx.font = `600 9.5px ${fontMono}`;
+        ctx.fillStyle = inkMuted;
+        ctx.textAlign = 'left';
+        ctx.fillText(lbl, mx, my);
+        ctx.font = `800 9.5px ${fontMono}`;
+        ctx.fillStyle = inkMain;
+        ctx.textAlign = 'right';
+        ctx.fillText(val, mr, my);
+        my += 18;
+      });
+
+      ctx.save();
+      ctx.strokeStyle = ruleCol;
+      ctx.setLineDash([1.5, 2.5]);
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(mx, my - 6);
+      ctx.lineTo(mr, my - 6);
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.font = `800 9px ${fontMono}`;
+      ctx.fillStyle = isSummary ? '#7c5820' : '#4f4d46';
+      ctx.textAlign = 'left';
+      ctx.fillText('TSE-SIGN: OK', mx, my + 8);
 
       canvas.toBlob(blob => {
         if (blob) resolve(blob);
@@ -7384,6 +8123,7 @@
         closeArchiveModal();
         closeBackupModal();
         closeNotifyModal();
+        closeQrZoomModal();
       }
       return;
     }
