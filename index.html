@@ -4,12 +4,12 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <title>TASK PRINT-O-MAT</title>
-<link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#16181c">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Print-O-Mat">
-<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="manifest" href="./manifest.json" />
+<meta name="theme-color" content="#16181c" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Print-O-Mat" />
+<link rel="apple-touch-icon" href="./icon-192.png" />
 <style>
   :root {
     --desk-bg-1: #23262b;
@@ -1771,6 +1771,127 @@
     border-color: rgba(255,255,255,0.34);
   }
 
+  .arch-item.is-summary {
+    border-color: rgba(223, 184, 107, 0.24);
+    background: rgba(223, 184, 107, 0.06);
+  }
+
+  .arch-summary-tag {
+    display: inline-block;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: #e9c275;
+    border: 1px solid rgba(233, 194, 117, 0.35);
+    border-radius: 3px;
+    padding: 1px 4px;
+    margin-right: 5px;
+    vertical-align: middle;
+  }
+
+  .arch-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .arch-del-btn {
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: transparent;
+    color: rgba(230, 232, 238, 0.56);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1;
+    padding: 3px 6px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+
+  .arch-del-btn:hover {
+    color: #ff8c87;
+    border-color: rgba(239, 68, 68, 0.45);
+    background: rgba(239, 68, 68, 0.12);
+  }
+
+  .arch-del-btn.armed {
+    color: #fff;
+    border-color: #ef4444;
+    background: #b91c1c;
+    font-size: 8.5px;
+    letter-spacing: 0.06em;
+  }
+
+  .arch-cleanup {
+    padding: 10px 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    background: rgba(0, 0, 0, 0.18);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-family: var(--font-mono);
+  }
+
+  .arch-cleanup-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .arch-cleanup-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: rgba(230, 232, 238, 0.46);
+  }
+
+  .arch-toast {
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #fca5a5;
+    min-height: 12px;
+  }
+
+  .arch-cleanup-btns {
+    display: flex;
+    gap: 6px;
+  }
+
+  .arch-clean-btn {
+    flex: 1;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    background: rgba(255, 255, 255, 0.045);
+    color: rgba(235, 237, 242, 0.78);
+    border-radius: 6px;
+    padding: 6px 6px;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: all 0.14s ease;
+    white-space: nowrap;
+  }
+
+  .arch-clean-btn:hover:not(:disabled) {
+    color: #ffb4b0;
+    border-color: rgba(239, 68, 68, 0.42);
+    background: rgba(239, 68, 68, 0.12);
+  }
+
+  .arch-clean-btn.armed {
+    color: #fff !important;
+    border-color: #ef4444 !important;
+    background: #b91c1c !important;
+  }
+
+  .arch-clean-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+
   .arch-footer {
     padding: 14px 16px;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -2330,6 +2451,18 @@
 
       <div class="arch-list" id="arch-list"></div>
 
+      <div class="arch-cleanup">
+        <div class="arch-cleanup-top">
+          <span class="arch-cleanup-label">SPIEß AUFRÄUMEN</span>
+          <span class="arch-toast" id="arch-toast"></span>
+        </div>
+        <div class="arch-cleanup-btns">
+          <button type="button" class="arch-clean-btn" id="arch-clean-7">&gt; 7 TAGE</button>
+          <button type="button" class="arch-clean-btn" id="arch-clean-30">&gt; 30 TAGE</button>
+          <button type="button" class="arch-clean-btn" id="arch-clean-day">TAG LEEREN</button>
+        </div>
+      </div>
+
       <div class="arch-footer">
         <button type="button" class="arch-print-summary-btn" id="arch-print-btn">★ TAGESBON DRUCKEN</button>
       </div>
@@ -2426,7 +2559,7 @@
   };
 
   let state = {
-    nextNum: 101,
+    nextNum: 1,
     muted: false,
     bons: []
   };
@@ -2491,6 +2624,10 @@
   const archStatTime = document.getElementById('arch-stat-time');
   const archList = document.getElementById('arch-list');
   const archPrintBtn = document.getElementById('arch-print-btn');
+  const archClean7Btn = document.getElementById('arch-clean-7');
+  const archClean30Btn = document.getElementById('arch-clean-30');
+  const archCleanDayBtn = document.getElementById('arch-clean-day');
+  const archToast = document.getElementById('arch-toast');
 
   const backupBtn = document.getElementById('backup-btn');
   const backupModal = document.getElementById('backup-modal');
@@ -2845,7 +2982,7 @@
 
   function applyImportedState(parsed, alsoWriteFile = true) {
     state = {
-      nextNum: typeof parsed.nextNum === 'number' ? parsed.nextNum : 101,
+      nextNum: typeof parsed.nextNum === 'number' ? parsed.nextNum : 1,
       muted: !!parsed.muted,
       bons: (parsed.bons || []).map(normalizeBon)
     };
@@ -2872,92 +3009,9 @@
       }
     } catch (_) {}
 
-    const today = toISODate(new Date());
-    const now = Date.now();
-    const deskX = isMobile() ? 22 : Math.min(window.innerWidth - 480, 355);
-    const deskY = isMobile() ? 186 : 196;
-
-    state.bons = [
-      {
-        id: uid(), num: 101, type: 'work',
-        title: 'Preiskalkulation Q1',
-        durationMin: 45,
-        elapsedMs: 0,
-        timerStartedAt: null,
-        todos: [
-          { id: uid(), text: 'DB1 & Frachtkosten prüfen', done: true },
-          { id: uid(), text: 'Staffelpreise finalisieren', done: false },
-          { id: uid(), text: 'Export ans Team senden', done: false }
-        ],
-        location: 'desk',
-        x: deskX, y: deskY, rot: -1.8, z: 205,
-        createdAt: now - 3600000
-      },
-      {
-        id: uid(), num: 102, type: 'work',
-        title: 'Kundenangebot vorbereiten',
-        durationMin: 60,
-        elapsedMs: 0,
-        timerStartedAt: null,
-        todos: [
-          { id: uid(), text: 'Konditionen abstimmen', done: false },
-          { id: uid(), text: 'PDF prüfen', done: false }
-        ],
-        location: 'wip', x: 0, y: 0, rot: 0, z: 201,
-        createdAt: now - 7200000
-      },
-      {
-        id: uid(), num: 103, type: 'work',
-        title: 'Follow-up Vertriebsmeeting',
-        durationMin: 30,
-        elapsedMs: 0,
-        timerStartedAt: null,
-        todos: [
-          { id: uid(), text: 'Offene Punkte notieren', done: false }
-        ],
-        location: 'todo', x: 0, y: 0, rot: 0, z: 202,
-        createdAt: now - 5400000
-      },
-      {
-        id: uid(), num: 104, type: 'work',
-        title: 'Idee: Dashboard-Filter',
-        durationMin: null,
-        elapsedMs: 0,
-        timerStartedAt: null,
-        todos: [],
-        location: 'note', x: 0, y: 0, rot: 0, z: 203,
-        createdAt: now - 9000000
-      },
-      {
-        id: uid(), num: 105, type: 'work',
-        title: 'Morgen-Review & Planung',
-        durationMin: 30,
-        elapsedMs: 28 * 60 * 1000 + 15000,
-        timerStartedAt: null,
-        todos: [
-          { id: uid(), text: 'Prioritäten festlegen', done: true },
-          { id: uid(), text: 'Fokus-Blöcke setzen', done: true }
-        ],
-        location: 'spike', x: 0, y: 0, rot: -8, z: 204,
-        createdAt: now - 14400000,
-        spikedDate: today
-      },
-      {
-        id: uid(), num: 106, type: 'work',
-        title: 'Lieferanten-Abgleich',
-        durationMin: 90,
-        elapsedMs: 84 * 60 * 1000,
-        timerStartedAt: null,
-        todos: [
-          { id: uid(), text: 'Preisanpassung prüfen', done: true },
-          { id: uid(), text: 'Rückmeldung mailen', done: true }
-        ],
-        location: 'spike', x: 0, y: 0, rot: 14, z: 204,
-        createdAt: now - 10800000,
-        spikedDate: today
-      }
-    ];
-    state.nextNum = 107;
+    // Start completely clean with zero example bons
+    state.bons = [];
+    state.nextNum = 1;
     saveState();
   }
 
@@ -4297,6 +4351,25 @@
   /* =========================================================
      SPIKE ARCHIVE & TAGESFAZIT ANALYTICS (EXACT STOPWATCH TIMES)
      ========================================================= */
+  let armedCleanBtn = null;
+  let armedCleanTimer = null;
+
+  function clearArmedCleanup() {
+    if (armedCleanTimer) clearTimeout(armedCleanTimer);
+    armedCleanTimer = null;
+    if (armedCleanBtn) {
+      armedCleanBtn.classList.remove('armed');
+      armedCleanBtn = null;
+    }
+  }
+
+  function flashArchiveToast(msg) {
+    archToast.textContent = msg;
+    setTimeout(() => {
+      if (archToast.textContent === msg) archToast.textContent = '';
+    }, 3000);
+  }
+
   function getWorkBonsForDate(isoDate) {
     return state.bons.filter(b =>
       b.location === 'spike' &&
@@ -4305,18 +4378,64 @@
     );
   }
 
+  function getAllSpikedBonsForDate(isoDate) {
+    return state.bons.filter(b =>
+      b.location === 'spike' &&
+      (b.spikedDate || toISODate(b.createdAt)) === isoDate
+    );
+  }
+
+  function getSpikedOlderThanDays(days) {
+    const cutoff = new Date();
+    cutoff.setHours(0, 0, 0, 0);
+    cutoff.setDate(cutoff.getDate() - days);
+    const cutoffISO = toISODate(cutoff);
+    return state.bons.filter(b =>
+      b.location === 'spike' &&
+      (b.spikedDate || toISODate(b.createdAt)) < cutoffISO
+    );
+  }
+
+  function deleteSpikedBonsByIds(idSet, isoDate, toastLabel) {
+    if (!idSet.size) return;
+    state.bons = state.bons.filter(b => !idSet.has(b.id));
+    saveState();
+    renderAll();
+    renderArchiveForDate(isoDate);
+    if (toastLabel) flashArchiveToast(toastLabel);
+  }
+
+  function updateCleanupButtons(isoDate) {
+    clearArmedCleanup();
+    const older7 = getSpikedOlderThanDays(7).length;
+    const older30 = getSpikedOlderThanDays(30).length;
+    const dayCount = getAllSpikedBonsForDate(isoDate).length;
+
+    archClean7Btn.textContent = older7 > 0 ? `> 7 TAGE (${older7})` : '> 7 TAGE';
+    archClean7Btn.disabled = older7 === 0;
+
+    archClean30Btn.textContent = older30 > 0 ? `> 30 TAGE (${older30})` : '> 30 TAGE';
+    archClean30Btn.disabled = older30 === 0;
+
+    archCleanDayBtn.textContent = dayCount > 0 ? `TAG (${dayCount})` : 'TAG LEEREN';
+    archCleanDayBtn.disabled = dayCount === 0;
+  }
+
   function openArchiveModal(isoDate) {
     archDateInput.value = isoDate || toISODate(new Date());
+    archToast.textContent = '';
     renderArchiveForDate(archDateInput.value);
     archiveModal.classList.add('open');
   }
 
   function closeArchiveModal() {
+    clearArmedCleanup();
     archiveModal.classList.remove('open');
   }
 
   function renderArchiveForDate(isoDate) {
     const workBons = getWorkBonsForDate(isoDate);
+    const allDayBons = getAllSpikedBonsForDate(isoDate);
     let doneTodos = 0;
     let totalSec = 0;
 
@@ -4329,27 +4448,34 @@
     archStatTodos.textContent = doneTodos;
     archStatTime.textContent = formatDurationSec(totalSec);
     archPrintBtn.disabled = workBons.length === 0;
+    updateCleanupButtons(isoDate);
 
-    if (!workBons.length) {
+    if (!allDayBons.length) {
       archList.innerHTML = `<div class="tray-rail-empty" style="text-align:center; padding:26px 0;">KEINE ERLEDIGTEN BONS AM ${formatDE(isoDate)}</div>`;
       return;
     }
 
-    archList.innerHTML = workBons.map(b => {
+    archList.innerHTML = allDayBons.map(b => {
+      const isSummary = b.type === 'summary';
       const doneList = (b.todos || []).filter(t => t.done);
-      const subText = doneList.length
-        ? doneList.map(t => '✓ ' + t.text).join(' · ')
-        : ((b.todos || []).length ? `${b.todos.length} To-dos` : 'Notiz / Aufgabe');
-      const sec = getBonEffectiveSeconds(b);
+      const subText = isSummary
+        ? 'Aufgespießter Tagesbon (zählt nicht ins Fazit)'
+        : (doneList.length
+            ? doneList.map(t => '✓ ' + t.text).join(' · ')
+            : ((b.todos || []).length ? `${b.todos.length} To-dos` : 'Notiz / Aufgabe'));
+      const sec = isSummary ? 0 : getBonEffectiveSeconds(b);
       return `
-        <div class="arch-item">
+        <div class="arch-item ${isSummary ? 'is-summary' : ''}">
           <div class="arch-item-main">
-            <div class="arch-item-title">${escHtml(b.title)}</div>
+            <div class="arch-item-title">${isSummary ? '<span class="arch-summary-tag">FAZIT</span>' : ''}${escHtml(b.title)}</div>
             <div class="arch-item-sub">${escHtml(subText)}</div>
           </div>
           <div class="arch-item-right">
             <span class="arch-item-time">${sec > 0 ? formatDurationSec(sec) : '—'}</span>
-            <button type="button" class="arch-restore-btn" data-restore-id="${b.id}">← DESK</button>
+            <div class="arch-item-actions">
+              <button type="button" class="arch-restore-btn" data-restore-id="${b.id}">← DESK</button>
+              <button type="button" class="arch-del-btn" data-del-id="${b.id}" title="Endgültig löschen">×</button>
+            </div>
           </div>
         </div>
       `;
@@ -4367,6 +4493,24 @@
         saveState();
         renderAll();
         renderArchiveForDate(isoDate);
+      });
+    });
+
+    archList.querySelectorAll('[data-del-id]').forEach(btn => {
+      let disarmTimer = null;
+      btn.addEventListener('click', () => {
+        if (!btn.classList.contains('armed')) {
+          btn.classList.add('armed');
+          btn.textContent = 'SICHER?';
+          clearTimeout(disarmTimer);
+          disarmTimer = setTimeout(() => {
+            btn.classList.remove('armed');
+            btn.textContent = '×';
+          }, 3200);
+          return;
+        }
+        clearTimeout(disarmTimer);
+        deleteSpikedBonsByIds(new Set([btn.dataset.delId]), isoDate, 'Bon gelöscht');
       });
     });
   }
@@ -4448,6 +4592,33 @@
   archNextBtn.addEventListener('click', () => shiftArchiveDate(1));
   archDateInput.addEventListener('change', () => renderArchiveForDate(archDateInput.value));
   archPrintBtn.addEventListener('click', () => printDailySummary(archDateInput.value));
+
+  function bindBulkCleanup(btn, getMatchesFn, labelFn) {
+    btn.addEventListener('click', () => {
+      const isoDate = archDateInput.value || toISODate(new Date());
+      const matches = getMatchesFn(isoDate);
+      if (!matches.length) return;
+
+      if (armedCleanBtn !== btn) {
+        clearArmedCleanup();
+        armedCleanBtn = btn;
+        btn.classList.add('armed');
+        btn.textContent = `${matches.length} LÖSCHEN?`;
+        armedCleanTimer = setTimeout(() => {
+          updateCleanupButtons(archDateInput.value || toISODate(new Date()));
+        }, 3500);
+        return;
+      }
+
+      clearArmedCleanup();
+      const ids = new Set(matches.map(b => b.id));
+      deleteSpikedBonsByIds(ids, isoDate, labelFn(matches.length));
+    });
+  }
+
+  bindBulkCleanup(archClean7Btn, () => getSpikedOlderThanDays(7), n => `${n} Bon${n === 1 ? '' : 's'} (> 7 Tage) gelöscht`);
+  bindBulkCleanup(archClean30Btn, () => getSpikedOlderThanDays(30), n => `${n} Bon${n === 1 ? '' : 's'} (> 30 Tage) gelöscht`);
+  bindBulkCleanup(archCleanDayBtn, d => getAllSpikedBonsForDate(d), n => `${n} Bon${n === 1 ? '' : 's'} vom Tag gelöscht`);
 
   /* =========================================================
      BACKUP MODAL INTERACTIONS (JSON EXPORT/IMPORT + AUTO-SAVE FILE)
@@ -4602,14 +4773,13 @@
   renderAll();
   updateRunningTabTitle();
   initStoredFileHandle();
-})();
-</script>
-<script>
+
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     });
   }
+})();
 </script>
 </body>
 </html>
