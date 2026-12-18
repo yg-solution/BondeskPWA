@@ -463,14 +463,540 @@
     border-bottom: 1px dashed rgba(30, 31, 34, 0.22);
   }
 
-  .comp-badge {
+  .comp-mode-tabs {
+    display: inline-flex;
+    gap: 3px;
+    background: rgba(30, 31, 34, 0.09);
+    padding: 2px;
+    border-radius: 5px;
+  }
+
+  .comp-mode-btn {
+    border: none;
+    background: transparent;
+    color: #5b584f;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    padding: 3.5px 8px;
+    border-radius: 3.5px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+
+  .comp-mode-btn:hover { color: #1b1d21; }
+
+  .comp-mode-btn.active {
     background: #1b1d21;
     color: #f7f4ec;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  }
+
+  /* Calculator Mode inside Composer Card */
+  .calc-sub-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    margin: 8px 0 8px;
+    padding: 2px;
+    background: rgba(30, 31, 34, 0.08);
+    border-radius: 5px;
+  }
+
+  .calc-sub-btn {
+    border: none;
+    background: transparent;
+    color: #5d5a52;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    padding: 5px 4px;
+    border-radius: 3.5px;
+    cursor: pointer;
+    transition: all 0.12s ease;
+  }
+
+  .calc-sub-btn.active {
+    background: #fffdf8;
+    color: #18191c;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  }
+
+  .calc-tape-preview {
+    background: #fcfaf4;
+    border: 1px solid rgba(30, 31, 34, 0.15);
+    border-radius: 4px;
+    padding: 7px 8px;
+    max-height: 92px;
+    overflow-y: auto;
+    margin-bottom: 6px;
+    font-size: 10.5px;
+    line-height: 1.42;
+    box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.07);
+  }
+
+  .calc-tape-empty {
+    color: #a09b91;
     font-size: 10px;
+    text-align: center;
+    padding: 4px 0;
+  }
+
+  .calc-tape-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .calc-tape-line.neg { color: var(--stamp-red); }
+  .calc-tape-line.sub {
+    border-top: 1px dashed rgba(30, 31, 34, 0.25);
+    padding-top: 2px;
+    margin-top: 2px;
+    font-weight: 800;
+  }
+  .calc-tape-line-note {
+    font-size: 9px;
+    color: #7c786f;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .calc-tape-line.neg .calc-tape-line-note { color: rgba(184, 41, 36, 0.78); }
+  .calc-tape-line-val {
     font-weight: 700;
+    white-space: nowrap;
+    margin-left: auto;
+  }
+
+  .calc-lcd {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    background: #1c211e;
+    color: #e6f2d9;
+    border-radius: 5px;
+    padding: 7px 10px;
+    margin-bottom: 7px;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .calc-lcd-op {
+    font-size: 10px;
+    font-weight: 800;
+    color: #93b080;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+
+  .calc-lcd-val {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: right;
+    flex: 1;
+  }
+
+  .calc-keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+  }
+
+  .calc-key {
+    border: 1px solid rgba(30, 31, 34, 0.18);
+    background: linear-gradient(180deg, #ffffff 0%, #eae5d8 100%);
+    color: #1c1e22;
+    border-radius: 5px;
+    padding: 8px 4px;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 2px 0 rgba(30, 31, 34, 0.16);
+    transition: transform 0.06s ease, box-shadow 0.06s ease, background 0.1s ease;
+  }
+
+  .calc-key:active {
+    transform: translateY(1.5px);
+    box-shadow: 0 0 0 rgba(30, 31, 34, 0.16);
+  }
+
+  .calc-key.fn {
+    background: linear-gradient(180deg, #e7e1d3 0%, #d4cdbd 100%);
+    font-size: 10.5px;
+    color: #36342f;
+  }
+
+  .calc-key.op {
+    background: linear-gradient(180deg, #343840 0%, #22252b 100%);
+    color: #f7f4ec;
+    border-color: #1b1d21;
+  }
+
+  .calc-key.eq {
+    background: linear-gradient(180deg, #c9461d 0%, #a43210 100%);
+    color: #fffaf3;
+    border-color: #8f290a;
+  }
+
+  .calc-key.ac {
+    background: linear-gradient(180deg, #ebd6d3 0%, #dfbdbc 100%);
+    color: #8b1e1a;
+    border-color: rgba(184, 41, 36, 0.3);
+    font-size: 10.5px;
+  }
+
+  /* Sales Kalkulation (EP / VK / Marge / Menge) */
+  .kalk-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    margin-bottom: 8px;
+  }
+
+  .kalk-field {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .kalk-field label {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: #6b675e;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .kalk-field input {
+    width: 100%;
+    border: 1px solid rgba(30, 31, 34, 0.2);
+    background: #fffdf8;
+    border-radius: 5px;
+    padding: 6px 8px;
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 700;
+    color: #18191c;
+    outline: none;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .kalk-field input:focus {
+    border-color: #1c1e22;
+    background: #ffffff;
+  }
+
+  .kalk-field input.computed {
+    background: rgba(30, 31, 34, 0.055);
+    color: #3a3934;
+    border-style: dashed;
+  }
+
+  .kalk-result-box {
+    background: #fcfaf4;
+    border: 1px solid rgba(30, 31, 34, 0.16);
+    border-radius: 5px;
+    padding: 8px 9px;
+    font-size: 10.5px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .kalk-res-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .kalk-res-row.strong {
+    border-top: 1px dashed rgba(30, 31, 34, 0.24);
+    padding-top: 4px;
+    margin-top: 2px;
+    font-weight: 800;
+    font-size: 11px;
+  }
+
+  .kalk-res-row.neg strong,
+  .kalk-res-row.neg span:last-child { color: var(--stamp-red); }
+
+  /* Calc Bon Special Styling */
+  .bon-card.calc {
+    background: linear-gradient(178deg, #f8f7f2 0%, #f1efe8 55%, #e8e5dc 100%);
+  }
+
+  .bon-card.calc .bon-edge-top {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7' viewBox='0 0 10 7'%3E%3Cpolygon points='0,7 5,0 10,7' fill='%23f8f7f2'/%3E%3C/svg%3E");
+  }
+
+  .bon-card.calc .bon-edge-bottom {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7' viewBox='0 0 10 7'%3E%3Cpolygon points='0,0 5,7 10,0' fill='%23e8e5dc'/%3E%3C/svg%3E");
+  }
+
+  .calc-bon-badge {
+    display: inline-block;
+    font-size: 8.5px;
+    font-weight: 800;
     letter-spacing: 0.14em;
-    padding: 3px 8px;
+    padding: 2px 5px;
+    border: 1px solid rgba(30, 31, 34, 0.35);
+    border-radius: 2px;
+    color: #3a3934;
+    margin-bottom: 6px;
+  }
+
+  .calc-bon-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    margin: 5px 0;
+  }
+
+  .calc-bon-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 5px;
+  }
+
+  .calc-bon-row.neg { color: var(--stamp-red); }
+  .calc-bon-row.muted { font-size: 9.5px; color: var(--paper-muted); }
+
+  .calc-bon-row .c-lbl {
+    font-size: 9.5px;
+    color: var(--paper-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .calc-bon-row.neg .c-lbl { color: rgba(184, 41, 36, 0.8); }
+
+  .calc-bon-row .c-dots {
+    flex: 1;
+    border-bottom: 1px dotted rgba(30, 31, 34, 0.25);
+    transform: translateY(-2px);
+    min-width: 6px;
+  }
+
+  .calc-bon-row .c-val {
+    font-weight: 700;
+    white-space: nowrap;
+    text-align: right;
+  }
+
+  .calc-bon-row .c-op {
+    display: inline-block;
+    width: 14px;
+    text-align: right;
+    color: var(--paper-muted);
+    font-weight: 800;
+  }
+
+  .calc-bon-row.neg .c-op { color: var(--stamp-red); }
+
+  .calc-bon-total {
+    border-top: 3px double rgba(30, 31, 34, 0.55);
+    padding-top: 6px;
+    margin-top: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 13px;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .calc-bon-total.neg { color: var(--stamp-red); }
+
+  .tray-mini-sheet.is-calc {
+    background: linear-gradient(180deg, #f4f4f0 0%, #dcdad2 100%);
+    color: #25272b;
+  }
+
+  .arch-calc-tag {
+    display: inline-block;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: #93c5fd;
+    border: 1px solid rgba(147, 197, 253, 0.35);
     border-radius: 3px;
+    padding: 1px 4px;
+    margin-right: 5px;
+    vertical-align: middle;
+  }
+
+  /* =========================================================
+     DISCREET SINGLE-BON EXPORT BUTTON & POPOVER MENU
+     ========================================================= */
+  .bon-export-trigger {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 24px;
+    height: 24px;
+    border-radius: 5px;
+    border: 1px solid rgba(30, 31, 34, 0.16);
+    background: rgba(247, 244, 236, 0.9);
+    color: #3d3b36;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 9;
+    padding: 0;
+    opacity: 0;
+    transition: opacity 0.16s ease, background 0.12s ease, color 0.12s ease;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+  }
+
+  .bon-card.summary .bon-export-trigger {
+    background: rgba(246, 236, 212, 0.92);
+    color: #5c3e10;
+    border-color: rgba(140, 98, 34, 0.25);
+  }
+
+  .bon-wrapper:hover .bon-export-trigger,
+  .tray-rail-slot:hover .bon-export-trigger,
+  .bon-export-trigger:focus {
+    opacity: 0.92;
+  }
+
+  .bon-export-trigger:hover {
+    opacity: 1 !important;
+    background: #1c1e22;
+    color: #faf8f2;
+    border-color: #1c1e22;
+  }
+
+  .bon-wrapper.dragging .bon-export-trigger {
+    opacity: 0 !important;
+    pointer-events: none;
+  }
+
+  @media (hover: none) {
+    .bon-export-trigger {
+      opacity: 0.48;
+    }
+  }
+
+  .arch-exp-btn {
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: transparent;
+    color: rgba(230, 232, 238, 0.68);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1;
+    padding: 3px 6px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .arch-exp-btn:hover {
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.36);
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  #bon-export-menu {
+    position: fixed;
+    z-index: 9950;
+    min-width: 196px;
+    background: linear-gradient(175deg, #272a31 0%, #191b20 100%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 11px;
+    padding: 5px;
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.72), 0 4px 12px rgba(0, 0, 0, 0.45);
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+    font-family: var(--font-mono);
+  }
+
+  #bon-export-menu.open {
+    display: flex;
+  }
+
+  .export-menu-head {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: rgba(230, 232, 238, 0.46);
+    padding: 5px 8px 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    margin-bottom: 2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 210px;
+  }
+
+  .export-menu-item {
+    border: none;
+    background: transparent;
+    color: #f0eee8;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 8px 9px;
+    border-radius: 7px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-align: left;
+    transition: background 0.12s ease;
+  }
+
+  .export-menu-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  #global-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 26px;
+    transform: translateX(-50%) translateY(14px);
+    z-index: 9990;
+    background: rgba(22, 25, 30, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #f4f1e8;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 8px 15px;
+    border-radius: 99px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.22s cubic-bezier(.22,1,.36,1);
+    white-space: nowrap;
+  }
+
+  #global-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
   }
 
   .comp-clock {
@@ -2508,38 +3034,119 @@
       <div id="print-stage"></div>
     </div>
 
-    <!-- RECEIPT COMPOSER CARD -->
+    <!-- RECEIPT COMPOSER CARD (BON + VERTRIEBS-RECHNER) -->
     <div id="composer-card" class="collapsed">
       <div class="comp-header">
-        <span class="comp-badge">NEUER BON</span>
+        <div class="comp-mode-tabs">
+          <button type="button" class="comp-mode-btn active" id="mode-bon-btn">BON</button>
+          <button type="button" class="comp-mode-btn" id="mode-calc-btn">RECHNER</button>
+        </div>
         <span class="comp-clock" id="comp-clock">--:--</span>
       </div>
 
-      <input type="text" id="comp-title" class="comp-title-input" placeholder="Notiz oder Aufgabe..." autocomplete="off" />
+      <!-- MODE 1: REGULAR TASK / NOTE BON -->
+      <div id="comp-bon-panel">
+        <input type="text" id="comp-title" class="comp-title-input" placeholder="Notiz oder Aufgabe..." autocomplete="off" />
 
-      <div class="comp-time-row" id="comp-time-row">
-        <button type="button" class="time-chip" data-min="15">15m</button>
-        <button type="button" class="time-chip" data-min="30">30m</button>
-        <button type="button" class="time-chip" data-min="60">1h</button>
-        <button type="button" class="time-chip" data-min="120">2h</button>
-        <button type="button" class="time-chip" data-min="custom">custom</button>
+        <div class="comp-time-row" id="comp-time-row">
+          <button type="button" class="time-chip" data-min="15">15m</button>
+          <button type="button" class="time-chip" data-min="30">30m</button>
+          <button type="button" class="time-chip" data-min="60">1h</button>
+          <button type="button" class="time-chip" data-min="120">2h</button>
+          <button type="button" class="time-chip" data-min="custom">custom</button>
+        </div>
+
+        <div class="comp-custom-time" id="comp-custom-wrap">
+          <span>Minuten:</span>
+          <input type="number" id="comp-custom-min" min="5" max="600" step="5" placeholder="45" />
+        </div>
+
+        <div class="comp-todo-box">
+          <ul class="comp-todo-list" id="comp-todo-list"></ul>
+          <div class="comp-todo-add-row">
+            <input type="text" id="comp-todo-input" class="comp-todo-input" placeholder="+ To-do (Enter)" autocomplete="off" />
+            <button type="button" id="comp-todo-add-btn" class="comp-todo-plus">+</button>
+          </div>
+        </div>
       </div>
 
-      <div class="comp-custom-time" id="comp-custom-wrap">
-        <span>Minuten:</span>
-        <input type="number" id="comp-custom-min" min="5" max="600" step="5" placeholder="45" />
-      </div>
+      <!-- MODE 2: SALES CALCULATOR (STREIFEN + KALK) -->
+      <div id="comp-calc-panel" style="display:none;">
+        <input type="text" id="calc-title" class="comp-title-input" placeholder="Bezeichnung (optional)..." autocomplete="off" />
 
-      <div class="comp-todo-box">
-        <ul class="comp-todo-list" id="comp-todo-list"></ul>
-        <div class="comp-todo-add-row">
-          <input type="text" id="comp-todo-input" class="comp-todo-input" placeholder="+ To-do (Enter)" autocomplete="off" />
-          <button type="button" id="comp-todo-add-btn" class="comp-todo-plus">+</button>
+        <div class="calc-sub-tabs">
+          <button type="button" class="calc-sub-btn active" id="calc-tab-tape">STREIFEN</button>
+          <button type="button" class="calc-sub-btn" id="calc-tab-kalk">KALK (EP/VK)</button>
+        </div>
+
+        <!-- SUB-TAB A: CLASSIC TAPE CALCULATOR -->
+        <div id="calc-tape-view">
+          <div class="calc-tape-preview" id="calc-tape-preview">
+            <div class="calc-tape-empty">Zahlen eingeben (Tastatur oder Tasten)</div>
+          </div>
+
+          <div class="calc-lcd">
+            <span class="calc-lcd-op" id="calc-lcd-op">BEREIT</span>
+            <span class="calc-lcd-val" id="calc-lcd-val">0</span>
+          </div>
+
+          <div class="calc-keypad" id="calc-keypad">
+            <button type="button" class="calc-key ac" data-ck="AC">AC</button>
+            <button type="button" class="calc-key fn" data-ck="VAT_ADD" title="Netto + 19% MwSt">+19%</button>
+            <button type="button" class="calc-key fn" data-ck="VAT_SUB" title="Brutto zu Netto (÷1,19)">÷1,19</button>
+            <button type="button" class="calc-key fn" data-ck="PCT" title="Prozent / Rabatt">%</button>
+
+            <button type="button" class="calc-key" data-ck="7">7</button>
+            <button type="button" class="calc-key" data-ck="8">8</button>
+            <button type="button" class="calc-key" data-ck="9">9</button>
+            <button type="button" class="calc-key op" data-ck="/">÷</button>
+
+            <button type="button" class="calc-key" data-ck="4">4</button>
+            <button type="button" class="calc-key" data-ck="5">5</button>
+            <button type="button" class="calc-key" data-ck="6">6</button>
+            <button type="button" class="calc-key op" data-ck="*">×</button>
+
+            <button type="button" class="calc-key" data-ck="1">1</button>
+            <button type="button" class="calc-key" data-ck="2">2</button>
+            <button type="button" class="calc-key" data-ck="3">3</button>
+            <button type="button" class="calc-key op" data-ck="-">−</button>
+
+            <button type="button" class="calc-key" data-ck="0">0</button>
+            <button type="button" class="calc-key" data-ck=",">,</button>
+            <button type="button" class="calc-key eq" data-ck="=">=</button>
+            <button type="button" class="calc-key op" data-ck="+">+</button>
+          </div>
+        </div>
+
+        <!-- SUB-TAB B: SALES KALKULATION (EP / VK / MARGE / MENGE) -->
+        <div id="calc-kalk-view" style="display:none;">
+          <div class="kalk-grid">
+            <div class="kalk-field">
+              <label for="kalk-ep"><span>EP (€)</span></label>
+              <input type="text" inputmode="decimal" id="kalk-ep" placeholder="0,00" autocomplete="off" />
+            </div>
+            <div class="kalk-field">
+              <label for="kalk-vk"><span>VK (€)</span></label>
+              <input type="text" inputmode="decimal" id="kalk-vk" placeholder="0,00" autocomplete="off" />
+            </div>
+            <div class="kalk-field">
+              <label for="kalk-marge"><span>MARGE (%)</span></label>
+              <input type="text" inputmode="decimal" id="kalk-marge" placeholder="25,0" autocomplete="off" />
+            </div>
+            <div class="kalk-field">
+              <label for="kalk-qty"><span>MENGE</span></label>
+              <input type="text" inputmode="numeric" id="kalk-qty" placeholder="1" value="1" autocomplete="off" />
+            </div>
+          </div>
+
+          <div class="kalk-result-box" id="kalk-result-box">
+            <div class="calc-tape-empty">Zwei Werte aus EP, VK oder Marge % eingeben</div>
+          </div>
         </div>
       </div>
 
       <div class="comp-footer">
-        <span class="comp-key-hint">⌘/Ctrl + ↵</span>
+        <span class="comp-key-hint" id="comp-key-hint">⌘/Ctrl + ↵</span>
         <button type="button" id="comp-print-btn" class="comp-print-btn">PRINT</button>
       </div>
     </div>
@@ -2821,6 +3428,23 @@
     </div>
   </div>
 
+  <!-- FLOATING SINGLE-BON EXPORT MENU -->
+  <div id="bon-export-menu" role="menu">
+    <div class="export-menu-head" id="export-menu-head">BON EXPORTIEREN</div>
+    <button type="button" class="export-menu-item" id="exp-copy-img">
+      <span>🖼</span><span>Als Bild kopieren</span>
+    </button>
+    <button type="button" class="export-menu-item" id="exp-save-img">
+      <span>↓</span><span>Als Bild speichern (.png)</span>
+    </button>
+    <button type="button" class="export-menu-item" id="exp-copy-txt">
+      <span>📋</span><span>Als Text kopieren</span>
+    </button>
+  </div>
+
+  <!-- GLOBAL FLOATING TOAST -->
+  <div id="global-toast"></div>
+
   <!-- MINIMAL CORNER CONTROLS: NOTIFY + BACKUP + MUTE -->
   <div id="corner-controls">
     <button type="button" id="notify-btn" class="corner-icon-btn" aria-label="Mitteilungen & Dock-Badge" title="Mitteilungen & Dock-Badge">
@@ -2930,6 +3554,10 @@
 
   const composerCard = document.getElementById('composer-card');
   const compClock = document.getElementById('comp-clock');
+  const modeBonBtn = document.getElementById('mode-bon-btn');
+  const modeCalcBtn = document.getElementById('mode-calc-btn');
+  const compBonPanel = document.getElementById('comp-bon-panel');
+  const compCalcPanel = document.getElementById('comp-calc-panel');
   const compTitle = document.getElementById('comp-title');
   const compTimeRow = document.getElementById('comp-time-row');
   const compCustomWrap = document.getElementById('comp-custom-wrap');
@@ -2938,6 +3566,28 @@
   const compTodoInput = document.getElementById('comp-todo-input');
   const compTodoAddBtn = document.getElementById('comp-todo-add-btn');
   const compPrintBtn = document.getElementById('comp-print-btn');
+
+  const calcTitleInput = document.getElementById('calc-title');
+  const calcTabTapeBtn = document.getElementById('calc-tab-tape');
+  const calcTabKalkBtn = document.getElementById('calc-tab-kalk');
+  const calcTapeView = document.getElementById('calc-tape-view');
+  const calcKalkView = document.getElementById('calc-kalk-view');
+  const calcTapePreview = document.getElementById('calc-tape-preview');
+  const calcLcdOp = document.getElementById('calc-lcd-op');
+  const calcLcdVal = document.getElementById('calc-lcd-val');
+  const calcKeypad = document.getElementById('calc-keypad');
+  const kalkEpInput = document.getElementById('kalk-ep');
+  const kalkVkInput = document.getElementById('kalk-vk');
+  const kalkMargeInput = document.getElementById('kalk-marge');
+  const kalkQtyInput = document.getElementById('kalk-qty');
+  const kalkResultBox = document.getElementById('kalk-result-box');
+
+  const bonExportMenu = document.getElementById('bon-export-menu');
+  const exportMenuHead = document.getElementById('export-menu-head');
+  const expCopyImgBtn = document.getElementById('exp-copy-img');
+  const expSaveImgBtn = document.getElementById('exp-save-img');
+  const expCopyTxtBtn = document.getElementById('exp-copy-txt');
+  const globalToastEl = document.getElementById('global-toast');
 
   const trayEls = {
     wip:  document.getElementById('tray-wip'),
@@ -3089,6 +3739,45 @@
 
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
   function isMobile() { return window.innerWidth <= 768; }
+
+  function formatDECurrency(num, decimals = 2) {
+    if (typeof num !== 'number' || !Number.isFinite(num)) return '0,00';
+    return num.toLocaleString('de-DE', {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals
+    });
+  }
+
+  function formatDENumber(num) {
+    if (typeof num !== 'number' || !Number.isFinite(num)) return '0';
+    const rounded = Math.round(num * 10000) / 10000;
+    const isInt = Math.abs(rounded - Math.round(rounded)) < 1e-9;
+    return rounded.toLocaleString('de-DE', {
+      minimumFractionDigits: isInt ? 0 : 2,
+      maximumFractionDigits: 2
+    });
+  }
+
+  function parseDEInput(str) {
+    if (str == null) return NaN;
+    const cleaned = String(str).trim().replace(/\s+/g, '').replace(/€/g, '').replace(/%/g, '');
+    if (!cleaned) return NaN;
+    // If both dot and comma exist, assume dot is thousand sep and comma is decimal
+    if (cleaned.includes('.') && cleaned.includes(',')) {
+      return parseFloat(cleaned.replace(/\./g, '').replace(',', '.'));
+    }
+    return parseFloat(cleaned.replace(',', '.'));
+  }
+
+  let globalToastTimer = null;
+  function showGlobalToast(msg) {
+    globalToastEl.textContent = msg;
+    globalToastEl.classList.add('show');
+    clearTimeout(globalToastTimer);
+    globalToastTimer = setTimeout(() => {
+      globalToastEl.classList.remove('show');
+    }, 2400);
+  }
 
   /* =========================================================
      PROCEDURAL WEB AUDIO ENGINE — ONLY 3 CORE SOUNDS:
@@ -3511,7 +4200,7 @@
       const lift = idx * 3.6;
       const rot = (((b.num * 7) % 9) - 4) * 0.9;
       const tilt = 38 - idx * 1.5;
-      const cls = b.type === 'summary' ? 'tray-mini-sheet is-summary' : 'tray-mini-sheet';
+      const cls = b.type === 'summary' ? 'tray-mini-sheet is-summary' : (b.type === 'calc' ? 'tray-mini-sheet is-calc' : 'tray-mini-sheet');
       papersHtml += `
         <div class="${cls}" style="bottom:${2 + lift}px; transform: rotateX(${tilt}deg) rotateZ(${rot}deg) scale(${0.93 + idx * 0.012}); z-index:${idx + 1};">
           ${escHtml(b.title)}
@@ -3588,7 +4277,120 @@
   /* =========================================================
      BON HTML BUILDER (REGULAR WITH STOPWATCH + GOLD-CREAM TAGESFAZIT)
      ========================================================= */
+  function exportTriggerHTML(bonId) {
+    return `
+      <button type="button" class="bon-export-trigger" data-export-bon="${bonId}" data-no-drag="1" title="Bon exportieren / kopieren" aria-label="Bon exportieren">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+          <polyline points="16 6 12 2 8 6"></polyline>
+          <line x1="12" y1="2" x2="12" y2="15"></line>
+        </svg>
+      </button>
+    `;
+  }
+
   function buildBonCardHTML(bon, interactive = true) {
+    const expBtn = interactive ? exportTriggerHTML(bon.id) : '';
+
+    if (bon.type === 'calc' && bon.calcData) {
+      const cd = bon.calcData;
+      if (cd.mode === 'kalk') {
+        const isNegDb = cd.dbUnit < 0;
+        const qtyLine = cd.qty > 1 ? `
+          <hr class="bon-divider" />
+          <div class="calc-bon-row">
+            <span class="c-lbl">MENGE</span><span class="c-dots"></span><span class="c-val">${cd.qty} Stk</span>
+          </div>
+          <div class="calc-bon-row">
+            <span class="c-lbl">GESAMT-VK</span><span class="c-dots"></span><span class="c-val">${formatDECurrency(cd.totalVk)} €</span>
+          </div>
+          <div class="calc-bon-row ${isNegDb ? 'neg' : ''}">
+            <span class="c-lbl">GESAMT-DB</span><span class="c-dots"></span><span class="c-val">${formatDECurrency(cd.totalDb)} €</span>
+          </div>
+        ` : '';
+
+        return `
+          <div class="bon-card calc">
+            <div class="bon-edge-top"></div>
+            <div class="bon-edge-bottom"></div>
+            <div class="bon-flutter-sheen"></div>
+            ${punctureHoleSVG()}
+            ${expBtn}
+            <div class="bon-meta">
+              <span>#${String(bon.num).padStart(4, '0')}</span>
+              <span>${formatTimeHM(bon.createdAt)}</span>
+            </div>
+            <div class="calc-bon-badge">PREISKALKULATION</div>
+            <div class="bon-title">${escHtml(bon.title)}</div>
+            <hr class="bon-divider" />
+            <div class="calc-bon-rows">
+              <div class="calc-bon-row">
+                <span class="c-lbl">EP (NETTO)</span><span class="c-dots"></span><span class="c-val">${formatDECurrency(cd.ep)} €</span>
+              </div>
+              <div class="calc-bon-row">
+                <span class="c-lbl">VK (NETTO)</span><span class="c-dots"></span><span class="c-val">${formatDECurrency(cd.vk)} €</span>
+              </div>
+              <div class="calc-bon-row muted">
+                <span class="c-lbl">VK BRUTTO (+19%)</span><span class="c-dots"></span><span class="c-val">${formatDECurrency(cd.vk * 1.19)} €</span>
+              </div>
+              <hr class="bon-divider" />
+              <div class="calc-bon-row ${isNegDb ? 'neg' : ''}">
+                <span class="c-lbl">DB / STÜCK</span><span class="c-dots"></span><span class="c-val">${formatDECurrency(cd.dbUnit)} €</span>
+              </div>
+              <div class="calc-bon-row ${isNegDb ? 'neg' : ''}">
+                <span class="c-lbl">MARGE (SPANNE)</span><span class="c-dots"></span><span class="c-val">${formatDECurrency(cd.marge, 1)} %</span>
+              </div>
+              <div class="calc-bon-row ${isNegDb ? 'neg' : ''}">
+                <span class="c-lbl">AUFSCHLAG</span><span class="c-dots"></span><span class="c-val">${Number.isFinite(cd.aufschlag) ? formatDECurrency(cd.aufschlag, 1) + ' %' : '—'}</span>
+              </div>
+              ${qtyLine}
+            </div>
+            <div class="calc-bon-total ${isNegDb ? 'neg' : ''}">
+              <span>${cd.qty > 1 ? 'GESAMT-DB' : 'DB / STÜCK'}</span>
+              <span>${formatDECurrency(cd.qty > 1 ? cd.totalDb : cd.dbUnit)} €</span>
+            </div>
+            <div class="bon-barcode">${generateBarcodeSVG(bon.num + 300)}</div>
+          </div>
+        `;
+      }
+
+      // Classic Tape Receipt
+      const rowsHtml = (cd.lines || []).map(l => {
+        const negCls = l.isNeg ? 'neg' : '';
+        const subStyle = l.isSub ? 'border-top:1px dashed rgba(30,31,34,0.28); padding-top:2px; margin-top:2px;' : '';
+        return `
+          <div class="calc-bon-row ${negCls}" style="${subStyle}">
+            <span class="c-lbl">${escHtml(l.note || '')}</span>
+            <span class="c-val">${escHtml(l.valText)}<span class="c-op">${escHtml(l.op || '')}</span></span>
+          </div>
+        `;
+      }).join('');
+
+      const totalNeg = cd.total < 0;
+      return `
+        <div class="bon-card calc">
+          <div class="bon-edge-top"></div>
+          <div class="bon-edge-bottom"></div>
+          <div class="bon-flutter-sheen"></div>
+          ${punctureHoleSVG()}
+          ${expBtn}
+          <div class="bon-meta">
+            <span>#${String(bon.num).padStart(4, '0')}</span>
+            <span>${formatTimeHM(bon.createdAt)}</span>
+          </div>
+          <div class="calc-bon-badge">RECHENSTREIFEN</div>
+          <div class="bon-title">${escHtml(bon.title)}</div>
+          <hr class="bon-divider" />
+          <div class="calc-bon-rows">${rowsHtml}</div>
+          <div class="calc-bon-total ${totalNeg ? 'neg' : ''}">
+            <span>SUMME</span>
+            <span>${formatDECurrency(cd.total)}</span>
+          </div>
+          <div class="bon-barcode">${generateBarcodeSVG(bon.num + 200)}</div>
+        </div>
+      `;
+    }
+
     if (bon.type === 'summary' && bon.summaryData) {
       const sd = bon.summaryData;
       const totalSec = typeof sd.totalSeconds === 'number' ? sd.totalSeconds : (sd.totalMinutes || 0) * 60;
@@ -3647,6 +4449,7 @@
           <div class="bon-edge-bottom"></div>
           <div class="bon-flutter-sheen"></div>
           ${punctureHoleSVG()}
+          ${expBtn}
           <div class="sum-header">
             <div class="sum-title">★ TAGESFAZIT ★</div>
             <div class="sum-date">${formatDE(sd.date)}</div>
@@ -3736,6 +4539,7 @@
         <div class="bon-edge-bottom"></div>
         <div class="bon-flutter-sheen"></div>
         ${punctureHoleSVG()}
+        ${expBtn}
         <div class="bon-meta">
           <span>#${String(bon.num).padStart(4, '0')}</span>
           <span>${formatTimeHM(bon.createdAt)}</span>
@@ -3880,6 +4684,21 @@
      BON INNER CONTROLS (STOPWATCH, STRIKE-THROUGH, PLAN TIME)
      ========================================================= */
   function bindBonInnerControls(containerEl, bon) {
+    const expBtn = containerEl.querySelector('[data-export-bon]');
+    if (expBtn) {
+      expBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        const r = expBtn.getBoundingClientRect();
+        openBonExportMenu(bon.id, r.right, r.bottom + 6);
+      });
+    }
+
+    containerEl.addEventListener('contextmenu', e => {
+      e.preventDefault();
+      e.stopPropagation();
+      openBonExportMenu(bon.id, e.clientX, e.clientY);
+    });
+
     const swToggle = containerEl.querySelector('[data-sw-toggle]');
     if (swToggle) {
       swToggle.addEventListener('click', e => {
@@ -4586,14 +5405,64 @@
   });
 
   /* =========================================================
-     COMPOSER LOGIC (TITLE + OPTIONAL PLAN TIME + MULTIPLE TO-DOS)
+     COMPOSER LOGIC (BON MODE + VERTRIEBS-RECHNER: STREIFEN & KALK)
      ========================================================= */
-  function setComposerOpen(open) {
+  let composerMode = 'bon';   // 'bon' | 'calc'
+  let calcSubMode = 'tape';   // 'tape' | 'kalk'
+
+  // Tape calculator state
+  let tapeLines = [];         // [{ val, valText, op, note, isNeg, isSub }]
+  let calcAcc = null;         // Running accumulator
+  let calcPendingOp = null;   // '+' | '-' | '*' | '/' | null
+  let calcEntry = '0';        // Current typed string (German decimal comma)
+  let calcResetEntry = true;  // Next digit starts fresh number
+
+  // Kalkulation (EP / VK / Marge / Menge) state
+  let kalkEditedOrder = [];   // Tracks last 2 user-edited keys among ['ep','vk','marge']
+  let kalkComputed = null;    // { ep, vk, marge, aufschlag, dbUnit, qty, totalVk, totalDb }
+
+  function setComposerMode(mode) {
+    composerMode = mode === 'calc' ? 'calc' : 'bon';
+    modeBonBtn.classList.toggle('active', composerMode === 'bon');
+    modeCalcBtn.classList.toggle('active', composerMode === 'calc');
+    compBonPanel.style.display = composerMode === 'bon' ? 'block' : 'none';
+    compCalcPanel.style.display = composerMode === 'calc' ? 'block' : 'none';
+
+    if (composerMode === 'bon') {
+      setTimeout(() => compTitle.focus(), 60);
+    } else if (calcSubMode === 'kalk') {
+      setTimeout(() => kalkEpInput.focus(), 60);
+    } else {
+      // Blur any input so global keyboard digits go directly to the tape calculator
+      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    }
+  }
+
+  function setCalcSubMode(sub) {
+    calcSubMode = sub === 'kalk' ? 'kalk' : 'tape';
+    calcTabTapeBtn.classList.toggle('active', calcSubMode === 'tape');
+    calcTabKalkBtn.classList.toggle('active', calcSubMode === 'kalk');
+    calcTapeView.style.display = calcSubMode === 'tape' ? 'block' : 'none';
+    calcKalkView.style.display = calcSubMode === 'kalk' ? 'block' : 'none';
+    if (calcSubMode === 'kalk') {
+      setTimeout(() => kalkEpInput.focus(), 50);
+    } else if (document.activeElement && document.activeElement.blur) {
+      document.activeElement.blur();
+    }
+  }
+
+  modeBonBtn.addEventListener('click', () => setComposerMode('bon'));
+  modeCalcBtn.addEventListener('click', () => setComposerMode('calc'));
+  calcTabTapeBtn.addEventListener('click', () => setCalcSubMode('tape'));
+  calcTabKalkBtn.addEventListener('click', () => setCalcSubMode('kalk'));
+
+  function setComposerOpen(open, forceMode = null) {
     composerCard.classList.toggle('collapsed', !open);
     printerPowerBtn.classList.toggle('active', open);
     if (open) {
       updateClock();
-      setTimeout(() => compTitle.focus(), 120);
+      if (forceMode) setComposerMode(forceMode);
+      else if (composerMode === 'bon') setTimeout(() => compTitle.focus(), 120);
     }
   }
 
@@ -4664,7 +5533,440 @@
     }
   });
 
+  /* ---------- TAPE CALCULATOR ENGINE ---------- */
+  function opSymbol(op) {
+    if (op === '*') return '×';
+    if (op === '/') return '÷';
+    if (op === '-') return '−';
+    return op || '';
+  }
+
+  function getCalcEntryNumber() {
+    const n = parseDEInput(calcEntry);
+    return Number.isFinite(n) ? n : 0;
+  }
+
+  function setCalcEntryFromNumber(num) {
+    if (!Number.isFinite(num)) {
+      calcEntry = '0';
+      return;
+    }
+    const rounded = Math.round(num * 10000) / 10000;
+    calcEntry = String(rounded).replace('.', ',');
+  }
+
+  function resetTapeCalculator() {
+    tapeLines = [];
+    calcAcc = null;
+    calcPendingOp = null;
+    calcEntry = '0';
+    calcResetEntry = true;
+    renderTapeCalculator();
+  }
+
+  function renderTapeCalculator() {
+    const opText = calcPendingOp
+      ? `${formatDENumber(calcAcc || 0)} ${opSymbol(calcPendingOp)}`
+      : (calcAcc !== null ? 'SUMME' : 'BEREIT');
+    calcLcdOp.textContent = opText;
+    calcLcdVal.textContent = calcEntry;
+
+    if (!tapeLines.length) {
+      calcTapePreview.innerHTML = `<div class="calc-tape-empty">Zahlen eingeben (Tastatur oder Tasten)</div>`;
+      return;
+    }
+
+    calcTapePreview.innerHTML = tapeLines.map(l => `
+      <div class="calc-tape-line ${l.isNeg ? 'neg' : ''} ${l.isSub ? 'sub' : ''}">
+        <span class="calc-tape-line-note">${escHtml(l.note || '')}</span>
+        <span class="calc-tape-line-val">${escHtml(l.valText)} ${escHtml(l.op || '')}</span>
+      </div>
+    `).join('');
+    calcTapePreview.scrollTop = calcTapePreview.scrollHeight;
+  }
+
+  function applyBinaryOp(a, op, b) {
+    if (op === '+') return a + b;
+    if (op === '-') return a - b;
+    if (op === '*') return a * b;
+    if (op === '/') return b === 0 ? a : a / b;
+    return b;
+  }
+
+  function handleTapeKey(key) {
+    if (key === 'AC') {
+      resetTapeCalculator();
+      return;
+    }
+
+    if (key === 'BACKSPACE') {
+      if (calcResetEntry) return;
+      calcEntry = calcEntry.length > 1 ? calcEntry.slice(0, -1) : '0';
+      if (calcEntry === '-') calcEntry = '0';
+      renderTapeCalculator();
+      return;
+    }
+
+    // Digit or decimal comma
+    if (/^[0-9]$/.test(key) || key === ',' || key === '.') {
+      const ch = key === '.' ? ',' : key;
+      if (calcResetEntry) {
+        calcEntry = ch === ',' ? '0,' : ch;
+        calcResetEntry = false;
+      } else {
+        if (ch === ',' && calcEntry.includes(',')) return;
+        if (calcEntry === '0' && ch !== ',') calcEntry = ch;
+        else if (calcEntry.length < 14) calcEntry += ch;
+      }
+      renderTapeCalculator();
+      return;
+    }
+
+    // VAT +19% (Netto -> Brutto)
+    if (key === 'VAT_ADD') {
+      const base = (calcPendingOp && !calcResetEntry) ? applyBinaryOp(calcAcc, calcPendingOp, getCalcEntryNumber()) : (calcAcc !== null && calcResetEntry ? calcAcc : getCalcEntryNumber());
+      if (calcAcc === null || !tapeLines.length) {
+        tapeLines.push({ val: base, valText: formatDECurrency(base), op: '', note: 'Netto', isNeg: base < 0, isSub: false });
+      } else if (calcPendingOp && !calcResetEntry) {
+        const rhs = getCalcEntryNumber();
+        tapeLines.push({ val: rhs, valText: formatDECurrency(rhs), op: opSymbol(calcPendingOp), note: '', isNeg: calcPendingOp === '-' || rhs < 0, isSub: false });
+      }
+      const tax = base * 0.19;
+      const brutto = base + tax;
+      tapeLines.push({ val: tax, valText: formatDECurrency(tax), op: '+', note: '+19% MwSt', isNeg: tax < 0, isSub: false });
+      tapeLines.push({ val: brutto, valText: formatDECurrency(brutto), op: '=', note: 'Brutto', isNeg: brutto < 0, isSub: true });
+      calcAcc = brutto;
+      calcPendingOp = null;
+      setCalcEntryFromNumber(brutto);
+      calcResetEntry = true;
+      renderTapeCalculator();
+      return;
+    }
+
+    // VAT ÷1,19 (Brutto -> Netto)
+    if (key === 'VAT_SUB') {
+      const base = (calcPendingOp && !calcResetEntry) ? applyBinaryOp(calcAcc, calcPendingOp, getCalcEntryNumber()) : (calcAcc !== null && calcResetEntry ? calcAcc : getCalcEntryNumber());
+      if (calcAcc === null || !tapeLines.length) {
+        tapeLines.push({ val: base, valText: formatDECurrency(base), op: '', note: 'Brutto', isNeg: base < 0, isSub: false });
+      } else if (calcPendingOp && !calcResetEntry) {
+        const rhs = getCalcEntryNumber();
+        tapeLines.push({ val: rhs, valText: formatDECurrency(rhs), op: opSymbol(calcPendingOp), note: '', isNeg: calcPendingOp === '-' || rhs < 0, isSub: false });
+      }
+      const netto = base / 1.19;
+      const tax = base - netto;
+      tapeLines.push({ val: -tax, valText: `-${formatDECurrency(Math.abs(tax))}`, op: '−', note: '19% enth.', isNeg: true, isSub: false });
+      tapeLines.push({ val: netto, valText: formatDECurrency(netto), op: '=', note: 'Netto', isNeg: netto < 0, isSub: true });
+      calcAcc = netto;
+      calcPendingOp = null;
+      setCalcEntryFromNumber(netto);
+      calcResetEntry = true;
+      renderTapeCalculator();
+      return;
+    }
+
+    // Smart Sales Percentage (e.g. 1200 - 15% - 3%)
+    if (key === 'PCT') {
+      const pctVal = getCalcEntryNumber();
+      if (calcAcc !== null && calcPendingOp) {
+        if (calcPendingOp === '+' || calcPendingOp === '-') {
+          const delta = calcAcc * (pctVal / 100);
+          const signedDelta = calcPendingOp === '-' ? -delta : delta;
+          const next = calcAcc + signedDelta;
+          tapeLines.push({
+            val: signedDelta,
+            valText: (calcPendingOp === '-' ? '-' : '') + formatDECurrency(Math.abs(delta)),
+            op: opSymbol(calcPendingOp),
+            note: `${calcPendingOp === '-' ? '-' : '+'}${formatDENumber(pctVal)}%`,
+            isNeg: calcPendingOp === '-' || signedDelta < 0,
+            isSub: false
+          });
+          tapeLines.push({
+            val: next,
+            valText: formatDECurrency(next),
+            op: '=',
+            note: 'Zwischens.',
+            isNeg: next < 0,
+            isSub: true
+          });
+          calcAcc = next;
+          calcPendingOp = null;
+          setCalcEntryFromNumber(next);
+          calcResetEntry = true;
+        } else {
+          const factor = pctVal / 100;
+          const next = applyBinaryOp(calcAcc, calcPendingOp, factor);
+          tapeLines.push({
+            val: factor,
+            valText: `${formatDENumber(pctVal)}%`,
+            op: opSymbol(calcPendingOp),
+            note: '',
+            isNeg: false,
+            isSub: false
+          });
+          tapeLines.push({
+            val: next,
+            valText: formatDECurrency(next),
+            op: '=',
+            note: '',
+            isNeg: next < 0,
+            isSub: true
+          });
+          calcAcc = next;
+          calcPendingOp = null;
+          setCalcEntryFromNumber(next);
+          calcResetEntry = true;
+        }
+      } else {
+        const v = pctVal / 100;
+        setCalcEntryFromNumber(v);
+        calcResetEntry = true;
+      }
+      renderTapeCalculator();
+      return;
+    }
+
+    // Operators: + - * /
+    if (['+', '-', '*', '/'].includes(key)) {
+      const cur = getCalcEntryNumber();
+      if (calcAcc === null) {
+        calcAcc = cur;
+        tapeLines.push({ val: cur, valText: formatDECurrency(cur), op: '', note: '', isNeg: cur < 0, isSub: false });
+      } else if (calcPendingOp && !calcResetEntry) {
+        const next = applyBinaryOp(calcAcc, calcPendingOp, cur);
+        tapeLines.push({
+          val: calcPendingOp === '-' ? -cur : cur,
+          valText: (calcPendingOp === '-' ? '-' : '') + formatDECurrency(Math.abs(cur)),
+          op: opSymbol(calcPendingOp),
+          note: '',
+          isNeg: calcPendingOp === '-' || cur < 0,
+          isSub: false
+        });
+        calcAcc = next;
+        setCalcEntryFromNumber(next);
+      }
+      calcPendingOp = key;
+      calcResetEntry = true;
+      renderTapeCalculator();
+      return;
+    }
+
+    // Equals / Subtotal
+    if (key === '=') {
+      const cur = getCalcEntryNumber();
+      if (calcAcc !== null && calcPendingOp) {
+        const next = applyBinaryOp(calcAcc, calcPendingOp, cur);
+        tapeLines.push({
+          val: calcPendingOp === '-' ? -cur : cur,
+          valText: (calcPendingOp === '-' ? '-' : '') + formatDECurrency(Math.abs(cur)),
+          op: opSymbol(calcPendingOp),
+          note: '',
+          isNeg: calcPendingOp === '-' || cur < 0,
+          isSub: false
+        });
+        tapeLines.push({
+          val: next,
+          valText: formatDECurrency(next),
+          op: '=',
+          note: 'Zwischens.',
+          isNeg: next < 0,
+          isSub: true
+        });
+        calcAcc = next;
+        calcPendingOp = null;
+        setCalcEntryFromNumber(next);
+        calcResetEntry = true;
+      } else if (calcAcc === null && !calcResetEntry) {
+        calcAcc = cur;
+        tapeLines.push({ val: cur, valText: formatDECurrency(cur), op: '', note: '', isNeg: cur < 0, isSub: false });
+        calcResetEntry = true;
+      }
+      renderTapeCalculator();
+    }
+  }
+
+  calcKeypad.querySelectorAll('.calc-key').forEach(btn => {
+    btn.addEventListener('click', () => handleTapeKey(btn.dataset.ck));
+  });
+
+  /* ---------- SALES KALKULATION (EP / VK / MARGE / MENGE) ---------- */
+  function recalcKalkulation(changedKey) {
+    const inputs = { ep: kalkEpInput, vk: kalkVkInput, marge: kalkMargeInput };
+
+    if (changedKey && ['ep', 'vk', 'marge'].includes(changedKey)) {
+      const hasVal = Number.isFinite(parseDEInput(inputs[changedKey].value));
+      kalkEditedOrder = kalkEditedOrder.filter(k => k !== changedKey);
+      if (hasVal) {
+        kalkEditedOrder.push(changedKey);
+        if (kalkEditedOrder.length > 2) kalkEditedOrder = kalkEditedOrder.slice(-2);
+      }
+    }
+
+    // Keep only keys that actually still have numeric values
+    const validDrivers = kalkEditedOrder.filter(k => Number.isFinite(parseDEInput(inputs[k].value)));
+    const qtyRaw = parseDEInput(kalkQtyInput.value);
+    const qty = (Number.isFinite(qtyRaw) && qtyRaw > 0) ? Math.round(qtyRaw) : 1;
+
+    Object.values(inputs).forEach(inp => inp.classList.remove('computed'));
+
+    if (validDrivers.length < 2) {
+      kalkComputed = null;
+      kalkResultBox.innerHTML = `<div class="calc-tape-empty">Zwei Werte aus EP, VK oder Marge % eingeben</div>`;
+      return;
+    }
+
+    const dSet = new Set(validDrivers);
+    let ep = parseDEInput(kalkEpInput.value);
+    let vk = parseDEInput(kalkVkInput.value);
+    let marge = parseDEInput(kalkMargeInput.value);
+    let computedField = null;
+
+    if (dSet.has('ep') && dSet.has('vk')) {
+      marge = vk !== 0 ? ((vk - ep) / vk) * 100 : 0;
+      kalkMargeInput.value = formatDECurrency(marge, 1);
+      computedField = kalkMargeInput;
+    } else if (dSet.has('ep') && dSet.has('marge')) {
+      if (marge >= 100) {
+        kalkComputed = null;
+        kalkResultBox.innerHTML = `<div class="calc-tape-empty" style="color:var(--stamp-red);">Marge muss unter 100 % liegen</div>`;
+        return;
+      }
+      vk = ep / (1 - marge / 100);
+      kalkVkInput.value = formatDECurrency(vk, 2);
+      computedField = kalkVkInput;
+    } else if (dSet.has('vk') && dSet.has('marge')) {
+      ep = vk * (1 - marge / 100);
+      kalkEpInput.value = formatDECurrency(ep, 2);
+      computedField = kalkEpInput;
+    }
+
+    if (computedField) computedField.classList.add('computed');
+
+    const dbUnit = vk - ep;
+    const aufschlag = ep > 0 ? ((vk - ep) / ep) * 100 : NaN;
+    const totalVk = vk * qty;
+    const totalDb = dbUnit * qty;
+
+    kalkComputed = { ep, vk, marge, aufschlag, dbUnit, qty, totalVk, totalDb };
+    const negCls = dbUnit < 0 ? 'neg' : '';
+
+    const qtyRows = qty > 1 ? `
+      <div class="kalk-res-row strong ${negCls}">
+        <span>GESAMT (${qty}×): VK ${formatDECurrency(totalVk)} €</span>
+        <span>DB ${formatDECurrency(totalDb)} €</span>
+      </div>
+    ` : '';
+
+    kalkResultBox.innerHTML = `
+      <div class="kalk-res-row ${negCls}">
+        <span>DB / STÜCK</span>
+        <strong>${formatDECurrency(dbUnit)} €</strong>
+      </div>
+      <div class="kalk-res-row ${negCls}">
+        <span>AUFSCHLAG</span>
+        <strong>${Number.isFinite(aufschlag) ? formatDECurrency(aufschlag, 1) + ' %' : '—'}</strong>
+      </div>
+      <div class="kalk-res-row">
+        <span>VK BRUTTO (+19%)</span>
+        <span>${formatDECurrency(vk * 1.19)} €</span>
+      </div>
+      ${qtyRows}
+    `;
+  }
+
+  kalkEpInput.addEventListener('input', () => recalcKalkulation('ep'));
+  kalkVkInput.addEventListener('input', () => recalcKalkulation('vk'));
+  kalkMargeInput.addEventListener('input', () => recalcKalkulation('marge'));
+  kalkQtyInput.addEventListener('input', () => recalcKalkulation('qty'));
+
+  function resetKalkulation() {
+    kalkEditedOrder = [];
+    kalkComputed = null;
+    kalkEpInput.value = '';
+    kalkVkInput.value = '';
+    kalkMargeInput.value = '';
+    kalkQtyInput.value = '1';
+    [kalkEpInput, kalkVkInput, kalkMargeInput].forEach(i => i.classList.remove('computed'));
+    kalkResultBox.innerHTML = `<div class="calc-tape-empty">Zwei Werte aus EP, VK oder Marge % eingeben</div>`;
+  }
+
+  /* ---------- UNIFIED PRINT SUBMISSION ---------- */
   function submitComposerPrint() {
+    if (composerMode === 'calc') {
+      if (calcSubMode === 'kalk') {
+        if (!kalkComputed) {
+          showGlobalToast('Bitte zuerst EP, VK oder Marge % eingeben');
+          return;
+        }
+        const title = calcTitleInput.value.trim() || `Kalkulation (${formatDECurrency(kalkComputed.marge, 1)} %)`;
+        const newBon = {
+          id: uid(),
+          num: state.nextNum++,
+          type: 'calc',
+          title,
+          durationMin: null,
+          elapsedMs: 0,
+          timerStartedAt: null,
+          todos: [],
+          calcData: { mode: 'kalk', ...kalkComputed },
+          location: 'printing',
+          x: 0, y: 0, rot: 0,
+          z: ++topZ,
+          createdAt: Date.now()
+        };
+        calcTitleInput.value = '';
+        resetKalkulation();
+        saveState();
+        startPrintingBon(newBon);
+        return;
+      }
+
+      // Tape mode: commit pending operation before printing if user didn't hit '=' yet
+      if (calcPendingOp && !calcResetEntry) {
+        handleTapeKey('=');
+      } else if (tapeLines.length === 0 && !calcResetEntry) {
+        handleTapeKey('=');
+      }
+      if (!tapeLines.length) {
+        showGlobalToast('Rechenstreifen ist noch leer');
+        return;
+      }
+
+      const finalTotal = calcAcc !== null ? calcAcc : getCalcEntryNumber();
+      const title = calcTitleInput.value.trim() || 'Rechenstreifen';
+      // Strip trailing redundant subtotal line so the bon ends cleanly with the bold SUMME footer
+      const cleanLines = tapeLines.slice();
+      if (cleanLines.length > 1 && cleanLines[cleanLines.length - 1].isSub && cleanLines[cleanLines.length - 1].note === 'Zwischens.') {
+        cleanLines.pop();
+      }
+
+      const newBon = {
+        id: uid(),
+        num: state.nextNum++,
+        type: 'calc',
+        title,
+        durationMin: null,
+        elapsedMs: 0,
+        timerStartedAt: null,
+        todos: [],
+        calcData: {
+          mode: 'tape',
+          lines: cleanLines,
+          total: finalTotal
+        },
+        location: 'printing',
+        x: 0, y: 0, rot: 0,
+        z: ++topZ,
+        createdAt: Date.now()
+      };
+
+      calcTitleInput.value = '';
+      resetTapeCalculator();
+      saveState();
+      startPrintingBon(newBon);
+      return;
+    }
+
+    // Regular Work Bon Print
     if (compTodoInput.value.trim()) {
       composerTodos.push(compTodoInput.value.trim());
       compTodoInput.value = '';
@@ -4718,6 +6020,572 @@
   });
 
   /* =========================================================
+     SINGLE-BON EXPORT ENGINE (RETINA CANVAS PNG + PLAIN TEXT)
+     ========================================================= */
+  let exportTargetBonId = null;
+
+  function openBonExportMenu(bonId, clientX, clientY) {
+    const bon = state.bons.find(b => b.id === bonId);
+    if (!bon) return;
+    exportTargetBonId = bonId;
+    exportMenuHead.textContent = `#${String(bon.num).padStart(4, '0')} · ${bon.title}`;
+    bonExportMenu.classList.add('open');
+
+    const mw = bonExportMenu.offsetWidth || 205;
+    const mh = bonExportMenu.offsetHeight || 138;
+    const left = clamp(clientX - mw + 14, 10, window.innerWidth - mw - 10);
+    const top = clamp(clientY, 10, window.innerHeight - mh - 10);
+    bonExportMenu.style.left = left + 'px';
+    bonExportMenu.style.top = top + 'px';
+  }
+
+  function closeBonExportMenu() {
+    exportTargetBonId = null;
+    bonExportMenu.classList.remove('open');
+  }
+
+  function formatBonAsPlainText(bon) {
+    const numStr = `#${String(bon.num).padStart(4, '0')}`;
+    const lines = [];
+
+    if (bon.type === 'calc' && bon.calcData) {
+      const cd = bon.calcData;
+      lines.push(`${cd.mode === 'kalk' ? 'PREISKALKULATION' : 'RECHENSTREIFEN'} ${numStr}`);
+      lines.push(bon.title);
+      lines.push('----------------------------');
+      if (cd.mode === 'kalk') {
+        lines.push(`EP (Netto):       ${formatDECurrency(cd.ep)} €`);
+        lines.push(`VK (Netto):       ${formatDECurrency(cd.vk)} €`);
+        lines.push(`VK (Brutto +19%): ${formatDECurrency(cd.vk * 1.19)} €`);
+        lines.push('----------------------------');
+        lines.push(`DB / Stück:       ${formatDECurrency(cd.dbUnit)} €`);
+        lines.push(`Marge (Spanne):   ${formatDECurrency(cd.marge, 1)} %`);
+        lines.push(`Aufschlag:        ${Number.isFinite(cd.aufschlag) ? formatDECurrency(cd.aufschlag, 1) + ' %' : '—'}`);
+        if (cd.qty > 1) {
+          lines.push('----------------------------');
+          lines.push(`Menge:            ${cd.qty} Stk`);
+          lines.push(`Gesamt-VK:        ${formatDECurrency(cd.totalVk)} €`);
+          lines.push(`Gesamt-DB:        ${formatDECurrency(cd.totalDb)} €`);
+        }
+      } else {
+        (cd.lines || []).forEach(l => {
+          const notePart = l.note ? `${l.note} ` : '';
+          lines.push(`${notePart}${l.valText} ${l.op || ''}`.trim());
+        });
+        lines.push('============================');
+        lines.push(`SUMME: ${formatDECurrency(cd.total)}`);
+      }
+      return lines.join('\n');
+    }
+
+    if (bon.type === 'summary' && bon.summaryData) {
+      const sd = bon.summaryData;
+      const totalSec = typeof sd.totalSeconds === 'number' ? sd.totalSeconds : (sd.totalMinutes || 0) * 60;
+      lines.push(`★ TAGESFAZIT ${formatDE(sd.date)} ★ (${numStr})`);
+      lines.push(`Bons: ${sd.bonCount} | To-dos: ${sd.doneTodoCount} | Gesamtzeit: ${formatDurationSec(totalSec)}`);
+      lines.push('----------------------------');
+      (sd.entries || []).forEach(e => {
+        const eSec = typeof e.durationSec === 'number' ? e.durationSec : (e.durationMin || 0) * 60;
+        lines.push(`• ${e.title}${eSec > 0 ? ' — ' + formatDurationSec(eSec) : ''}`);
+        (e.doneTodos || []).forEach(t => lines.push(`  ✓ ${t}`));
+      });
+      return lines.join('\n');
+    }
+
+    // Work Bon
+    lines.push(`${bon.title} (${numStr} · ${formatTimeHM(bon.createdAt)})`);
+    const liveMs = getLiveElapsedMs(bon);
+    if (liveMs >= 1000) lines.push(`Zeit: ${formatStopwatchHMS(liveMs)}`);
+    if (bon.durationMin > 0) lines.push(`Plan: ${formatDuration(bon.durationMin)}`);
+    if ((bon.todos || []).length) {
+      lines.push('----------------------------');
+      bon.todos.forEach(t => lines.push(`${t.done ? '[x]' : '[ ]'} ${t.text}`));
+    }
+    return lines.join('\n');
+  }
+
+  // Pure offline Canvas 2D Receipt Renderer (2x Retina PNG with sawtooth edges, red ink, barcode)
+  function renderBonToCanvasBlob(bon) {
+    return new Promise((resolve, reject) => {
+      const scale = 2;
+      const padOuter = 20;
+      const paperW = 290;
+      const padX = 20;
+      const innerW = paperW - padX * 2;
+      const fontMono = 'ui-monospace, "SF Mono", Menlo, Consolas, monospace';
+
+      const measureCanvas = document.createElement('canvas');
+      const mctx = measureCanvas.getContext('2d');
+
+      function wrapText(text, font, maxW) {
+        mctx.font = font;
+        const words = String(text || '').split(/\s+/);
+        const out = [];
+        let cur = '';
+        for (const w of words) {
+          const test = cur ? cur + ' ' + w : w;
+          if (mctx.measureText(test).width > maxW && cur) {
+            out.push(cur);
+            cur = w;
+          } else {
+            cur = test;
+          }
+        }
+        if (cur) out.push(cur);
+        return out.length ? out : [''];
+      }
+
+      // Build drawing instructions list first so exact paper height is known
+      const ops = [];
+      let y = 24;
+
+      const isSummary = bon.type === 'summary' && bon.summaryData;
+      const isCalc = bon.type === 'calc' && bon.calcData;
+      const inkMain = isSummary ? '#2b2112' : '#1b1d20';
+      const inkMuted = isSummary ? '#7c5c2a' : '#6c6a63';
+      const inkRed = '#b82924';
+      const ruleCol = isSummary ? 'rgba(140,98,34,0.38)' : 'rgba(30,31,34,0.24)';
+
+      if (isSummary) {
+        const sd = bon.summaryData;
+        const totalSec = typeof sd.totalSeconds === 'number' ? sd.totalSeconds : (sd.totalMinutes || 0) * 60;
+        const avgSec = typeof sd.avgSeconds === 'number' ? sd.avgSeconds : (sd.avgMinutes || 0) * 60;
+        const maxSec = typeof sd.maxBlockSec === 'number' ? sd.maxBlockSec : (sd.maxBlockMin || 0) * 60;
+
+        ops.push({ k: 'center', y, text: '★ TAGESFAZIT ★', font: `900 16px ${fontMono}`, color: '#5c3e10' });
+        y += 20;
+        ops.push({ k: 'center', y, text: formatDE(sd.date), font: `700 12px ${fontMono}`, color: '#8c6222' });
+        y += 12;
+        ops.push({ k: 'doubleRule', y, color: '#8c6222' });
+        y += 14;
+        ops.push({ k: 'kpi', y, items: [['BONS', String(sd.bonCount)], ['TO-DOS', String(sd.doneTodoCount)], ['GESAMTZEIT', formatDurationSec(totalSec)]] });
+        y += 46;
+
+        (sd.entries || []).forEach(e => {
+          const eSec = typeof e.durationSec === 'number' ? e.durationSec : (e.durationMin || 0) * 60;
+          ops.push({ k: 'lr', y, left: `• ${e.title.slice(0, 22)}`, right: eSec > 0 ? formatDurationSec(eSec) : '—', font: `800 11.5px ${fontMono}`, color: inkMain, rightColor: '#6b4712', dots: true });
+          y += 17;
+          (e.doneTodos || []).forEach(t => {
+            const wLines = wrapText(`✓ ${t}`, `500 10.5px ${fontMono}`, innerW - 14);
+            wLines.forEach(wl => {
+              ops.push({ k: 'left', y, xOff: 12, text: wl, font: `500 10.5px ${fontMono}`, color: '#5b4828' });
+              y += 14;
+            });
+          });
+          y += 4;
+        });
+
+        if (totalSec > 0) {
+          ops.push({ k: 'dashed', y, color: '#8c6222' });
+          y += 14;
+          ops.push({ k: 'lr', y, left: 'LÄNGSTER BLOCK:', right: `${(sd.maxBlockTitle || '—').slice(0, 12)} (${formatDurationSec(maxSec)})`, font: `700 10.5px ${fontMono}`, color: '#4b3616' });
+          y += 15;
+          ops.push({ k: 'lr', y, left: 'Ø PRO BON:', right: formatDurationSec(avgSec), font: `700 10.5px ${fontMono}`, color: '#4b3616' });
+          y += 16;
+          (sd.topBlocks || []).forEach(tb => {
+            const tbSec = typeof tb.durationSec === 'number' ? tb.durationSec : (tb.durationMin || 0) * 60;
+            const filled = clamp(Math.round((tb.pct / 100) * 10), 1, 10);
+            const bar = '█'.repeat(filled) + '░'.repeat(10 - filled);
+            ops.push({ k: 'lr', y, left: tb.title.slice(0, 18), right: formatDurationSec(tbSec), font: `700 10px ${fontMono}`, color: '#4b3616' });
+            y += 13;
+            ops.push({ k: 'left', y, xOff: 0, text: `${bar} ${tb.pct}%`, font: `700 10.5px ${fontMono}`, color: '#7c5111' });
+            y += 15;
+          });
+        }
+
+        y += 8;
+        ops.push({ k: 'stamp', y, text: 'TAG ABGESCHLOSSEN', color: '#9e3223', rot: -0.05, centered: true });
+        y += 30;
+      } else if (isCalc) {
+        const cd = bon.calcData;
+        ops.push({ k: 'lr', y, left: `#${String(bon.num).padStart(4, '0')}`, right: formatTimeHM(bon.createdAt), font: `600 10.5px ${fontMono}`, color: inkMuted });
+        y += 18;
+        ops.push({ k: 'badge', y, text: cd.mode === 'kalk' ? 'PREISKALKULATION' : 'RECHENSTREIFEN' });
+        y += 22;
+        const titleLines = wrapText(bon.title, `800 15px ${fontMono}`, innerW);
+        titleLines.forEach(tl => {
+          ops.push({ k: 'left', y, xOff: 0, text: tl, font: `800 15px ${fontMono}`, color: inkMain });
+          y += 19;
+        });
+        y += 2;
+        ops.push({ k: 'dashed', y, color: ruleCol });
+        y += 14;
+
+        if (cd.mode === 'kalk') {
+          const negCol = cd.dbUnit < 0 ? inkRed : inkMain;
+          ops.push({ k: 'lr', y, left: 'EP (NETTO)', right: `${formatDECurrency(cd.ep)} €`, font: `700 11.5px ${fontMono}`, color: inkMuted, rightColor: inkMain, dots: true }); y += 17;
+          ops.push({ k: 'lr', y, left: 'VK (NETTO)', right: `${formatDECurrency(cd.vk)} €`, font: `700 11.5px ${fontMono}`, color: inkMuted, rightColor: inkMain, dots: true }); y += 17;
+          ops.push({ k: 'lr', y, left: 'VK BRUTTO (+19%)', right: `${formatDECurrency(cd.vk * 1.19)} €`, font: `600 10.5px ${fontMono}`, color: inkMuted, rightColor: inkMuted, dots: true }); y += 15;
+          ops.push({ k: 'dashed', y, color: ruleCol }); y += 14;
+          ops.push({ k: 'lr', y, left: 'DB / STÜCK', right: `${formatDECurrency(cd.dbUnit)} €`, font: `700 11.5px ${fontMono}`, color: cd.dbUnit < 0 ? inkRed : inkMuted, rightColor: negCol, dots: true }); y += 17;
+          ops.push({ k: 'lr', y, left: 'MARGE (SPANNE)', right: `${formatDECurrency(cd.marge, 1)} %`, font: `700 11.5px ${fontMono}`, color: cd.dbUnit < 0 ? inkRed : inkMuted, rightColor: negCol, dots: true }); y += 17;
+          ops.push({ k: 'lr', y, left: 'AUFSCHLAG', right: Number.isFinite(cd.aufschlag) ? `${formatDECurrency(cd.aufschlag, 1)} %` : '—', font: `700 11.5px ${fontMono}`, color: cd.dbUnit < 0 ? inkRed : inkMuted, rightColor: negCol, dots: true }); y += 16;
+          if (cd.qty > 1) {
+            ops.push({ k: 'dashed', y, color: ruleCol }); y += 14;
+            ops.push({ k: 'lr', y, left: 'MENGE', right: `${cd.qty} Stk`, font: `700 11.5px ${fontMono}`, color: inkMuted, rightColor: inkMain, dots: true }); y += 17;
+            ops.push({ k: 'lr', y, left: 'GESAMT-VK', right: `${formatDECurrency(cd.totalVk)} €`, font: `700 11.5px ${fontMono}`, color: inkMuted, rightColor: inkMain, dots: true }); y += 17;
+          }
+          ops.push({ k: 'doubleRule', y, color: 'rgba(30,31,34,0.55)' }); y += 18;
+          ops.push({ k: 'lr', y, left: cd.qty > 1 ? 'GESAMT-DB' : 'DB / STÜCK', right: `${formatDECurrency(cd.qty > 1 ? cd.totalDb : cd.dbUnit)} €`, font: `900 14.5px ${fontMono}`, color: negCol, rightColor: negCol });
+          y += 18;
+        } else {
+          (cd.lines || []).forEach(l => {
+            if (l.isSub) {
+              ops.push({ k: 'dashed', y: y - 7, color: ruleCol });
+              y += 3;
+            }
+            const col = l.isNeg ? inkRed : inkMain;
+            const rStr = `${l.valText}${l.op ? ' ' + l.op : ''}`;
+            ops.push({ k: 'lr', y, left: l.note || '', right: rStr, font: `700 11.5px ${fontMono}`, color: l.isNeg ? inkRed : inkMuted, rightColor: col });
+            y += 17;
+          });
+          ops.push({ k: 'doubleRule', y, color: 'rgba(30,31,34,0.55)' }); y += 18;
+          const tCol = cd.total < 0 ? inkRed : inkMain;
+          ops.push({ k: 'lr', y, left: 'SUMME', right: formatDECurrency(cd.total), font: `900 15px ${fontMono}`, color: tCol, rightColor: tCol });
+          y += 18;
+        }
+      } else {
+        // Regular Work Bon
+        ops.push({ k: 'lr', y, left: `#${String(bon.num).padStart(4, '0')}`, right: formatTimeHM(bon.createdAt), font: `600 10.5px ${fontMono}`, color: inkMuted });
+        y += 20;
+        const titleLines = wrapText(bon.title, `800 15.5px ${fontMono}`, innerW);
+        titleLines.forEach(tl => {
+          ops.push({ k: 'left', y, xOff: 0, text: tl, font: `800 15.5px ${fontMono}`, color: inkMain });
+          y += 20;
+        });
+
+        const liveMs = getLiveElapsedMs(bon);
+        if (liveMs >= 1000) {
+          y += 2;
+          ops.push({ k: 'lr', y, left: 'ZEIT', right: formatStopwatchHMS(liveMs), font: `700 11.5px ${fontMono}`, color: inkMuted, rightColor: inkMain, dots: true });
+          y += 16;
+        }
+        if (bon.durationMin > 0) {
+          ops.push({ k: 'lr', y, left: 'PLAN', right: formatDuration(bon.durationMin), font: `600 10.5px ${fontMono}`, color: inkMuted, rightColor: inkMain, dots: true });
+          y += 15;
+        }
+
+        const todos = bon.todos || [];
+        const doneCount = todos.filter(t => t.done).length;
+        const allDone = todos.length > 0 && doneCount === todos.length;
+        if (todos.length) {
+          y += 4;
+          ops.push({ k: 'dashed', y, color: ruleCol });
+          y += 15;
+          todos.forEach(t => {
+            const tLines = wrapText(t.text, `600 12px ${fontMono}`, innerW - 20);
+            tLines.forEach((tl, idx) => {
+              ops.push({ k: 'todo', y, text: tl, done: t.done, showBox: idx === 0, font: `600 12px ${fontMono}` });
+              y += 17;
+            });
+            y += 3;
+          });
+          y += 4;
+          ops.push({ k: 'lr', y, left: `${doneCount} / ${todos.length} ERLEDIGT`, right: allDone ? 'READY ★' : '', font: `700 10px ${fontMono}`, color: inkMuted });
+          y += 14;
+        }
+        if (allDone) {
+          ops.push({ k: 'stamp', y: y - 16, text: 'ERLEDIGT', color: inkRed, rot: -0.18, centered: false });
+        }
+      }
+
+      // Barcode space at bottom
+      const barcodeY = y + 8;
+      const paperH = barcodeY + 38;
+      const toothH = 7;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = (paperW + padOuter * 2) * scale;
+      canvas.height = (paperH + padOuter * 2 + toothH * 2) * scale;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(scale, scale);
+
+      // Subtle desk background around the receipt so transparent edges look crisp anywhere
+      ctx.fillStyle = '#181a1f';
+      ctx.fillRect(0, 0, canvas.width / scale, canvas.height / scale);
+
+      const ox = padOuter;
+      const oy = padOuter + toothH;
+
+      // Sawtooth paper path
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.52)';
+      ctx.shadowBlur = 18;
+      ctx.shadowOffsetY = 8;
+
+      ctx.beginPath();
+      const teeth = 29;
+      const tw = paperW / teeth;
+      ctx.moveTo(ox, oy);
+      for (let i = 0; i < teeth; i++) {
+        ctx.lineTo(ox + (i + 0.5) * tw, oy - toothH);
+        ctx.lineTo(ox + (i + 1) * tw, oy);
+      }
+      ctx.lineTo(ox + paperW, oy + paperH);
+      for (let i = teeth; i > 0; i--) {
+        ctx.lineTo(ox + (i - 0.5) * tw, oy + paperH + toothH);
+        ctx.lineTo(ox + (i - 1) * tw, oy + paperH);
+      }
+      ctx.closePath();
+
+      const grad = ctx.createLinearGradient(0, oy, 0, oy + paperH);
+      if (isSummary) {
+        grad.addColorStop(0, '#faf2df');
+        grad.addColorStop(0.5, '#f6ecd4');
+        grad.addColorStop(1, '#ebd9b4');
+      } else if (isCalc) {
+        grad.addColorStop(0, '#f8f7f2');
+        grad.addColorStop(1, '#e8e5dc');
+      } else {
+        grad.addColorStop(0, '#f7f4ec');
+        grad.addColorStop(1, '#eeeae0');
+      }
+      ctx.fillStyle = grad;
+      ctx.fill();
+      ctx.restore();
+
+      // Draw all content ops
+      ctx.textBaseline = 'alphabetic';
+      ops.forEach(op => {
+        const py = oy + op.y;
+        if (op.k === 'center') {
+          ctx.font = op.font;
+          ctx.fillStyle = op.color;
+          ctx.textAlign = 'center';
+          ctx.fillText(op.text, ox + paperW / 2, py);
+          ctx.textAlign = 'left';
+        } else if (op.k === 'left') {
+          ctx.font = op.font;
+          ctx.fillStyle = op.color;
+          ctx.fillText(op.text, ox + padX + (op.xOff || 0), py);
+        } else if (op.k === 'lr') {
+          ctx.font = op.font;
+          ctx.fillStyle = op.color;
+          ctx.textAlign = 'left';
+          ctx.fillText(op.left, ox + padX, py);
+          const lw = ctx.measureText(op.left).width;
+          ctx.fillStyle = op.rightColor || op.color;
+          ctx.textAlign = 'right';
+          ctx.fillText(op.right, ox + paperW - padX, py);
+          const rw = ctx.measureText(op.right).width;
+          ctx.textAlign = 'left';
+          if (op.dots && lw + rw + 14 < innerW) {
+            ctx.save();
+            ctx.strokeStyle = ruleCol;
+            ctx.setLineDash([1.5, 3]);
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(ox + padX + lw + 5, py - 2);
+            ctx.lineTo(ox + paperW - padX - rw - 5, py - 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+        } else if (op.k === 'dashed') {
+          ctx.save();
+          ctx.strokeStyle = op.color;
+          ctx.setLineDash([4, 3]);
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(ox + padX, py);
+          ctx.lineTo(ox + paperW - padX, py);
+          ctx.stroke();
+          ctx.restore();
+        } else if (op.k === 'doubleRule') {
+          ctx.save();
+          ctx.strokeStyle = op.color;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(ox + padX, py);
+          ctx.lineTo(ox + paperW - padX, py);
+          ctx.moveTo(ox + padX, py + 3.5);
+          ctx.lineTo(ox + paperW - padX, py + 3.5);
+          ctx.stroke();
+          ctx.restore();
+        } else if (op.k === 'badge') {
+          ctx.save();
+          ctx.font = `800 9.5px ${fontMono}`;
+          const bw = ctx.measureText(op.text).width + 12;
+          ctx.strokeStyle = 'rgba(30,31,34,0.38)';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(ox + padX, py - 11, bw, 15);
+          ctx.fillStyle = '#3a3934';
+          ctx.fillText(op.text, ox + padX + 6, py);
+          ctx.restore();
+        } else if (op.k === 'kpi') {
+          ctx.save();
+          ctx.fillStyle = 'rgba(140, 98, 34, 0.09)';
+          ctx.strokeStyle = 'rgba(140, 98, 34, 0.28)';
+          ctx.lineWidth = 1;
+          ctx.fillRect(ox + padX, py - 10, innerW, 38);
+          ctx.strokeRect(ox + padX, py - 10, innerW, 38);
+          const colW = innerW / 3;
+          op.items.forEach(([lbl, val], idx) => {
+            const cx = ox + padX + colW * (idx + 0.5);
+            ctx.textAlign = 'center';
+            ctx.font = `700 8.5px ${fontMono}`;
+            ctx.fillStyle = '#7c5c2a';
+            ctx.fillText(lbl, cx, py + 4);
+            ctx.font = `900 12.5px ${fontMono}`;
+            ctx.fillStyle = idx === 2 ? '#7a4b09' : '#2f210b';
+            ctx.fillText(val, cx, py + 21);
+          });
+          ctx.textAlign = 'left';
+          ctx.restore();
+        } else if (op.k === 'todo') {
+          const bx = ox + padX;
+          if (op.showBox) {
+            ctx.save();
+            ctx.strokeStyle = '#3f3d37';
+            ctx.lineWidth = 1.4;
+            ctx.strokeRect(bx, py - 10, 11, 11);
+            if (op.done) {
+              ctx.fillStyle = 'rgba(30,31,34,0.1)';
+              ctx.fillRect(bx, py - 10, 11, 11);
+              ctx.font = `800 9.5px ${fontMono}`;
+              ctx.fillStyle = '#1c1e22';
+              ctx.fillText('✓', bx + 2, py - 1);
+            }
+            ctx.restore();
+          }
+          ctx.font = op.font;
+          ctx.fillStyle = op.done ? '#7c786f' : inkMain;
+          ctx.fillText(op.text, bx + 18, py);
+          if (op.done) {
+            const twText = ctx.measureText(op.text).width;
+            ctx.save();
+            ctx.strokeStyle = '#222328';
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.moveTo(bx + 16, py - 4);
+            ctx.lineTo(bx + 20 + twText, py - 4.5);
+            ctx.stroke();
+            ctx.restore();
+          }
+        } else if (op.k === 'stamp') {
+          ctx.save();
+          ctx.font = `900 11.5px ${fontMono}`;
+          const sw = ctx.measureText(op.text).width + 18;
+          const cx = op.centered ? (ox + paperW / 2) : (ox + paperW - padX - sw / 2 - 4);
+          ctx.translate(cx, py);
+          ctx.rotate(op.rot);
+          ctx.strokeStyle = op.color;
+          ctx.lineWidth = 2.2;
+          ctx.strokeRect(-sw / 2, -11, sw, 22);
+          ctx.fillStyle = op.color;
+          ctx.textAlign = 'center';
+          ctx.fillText(op.text, 0, 4);
+          ctx.restore();
+        }
+      });
+
+      // Deterministic Barcode at bottom
+      ctx.save();
+      ctx.fillStyle = isSummary ? '#3b2b14' : '#1e1f22';
+      let bx = ox + padX + 8;
+      const bEnd = ox + paperW - padX - 8;
+      let s = ((bon.num + (isSummary ? 500 : (isCalc ? 200 : 0))) * 9301 + 49297) % 233280;
+      while (bx < bEnd) {
+        s = (s * 9301 + 49297) % 233280;
+        const w = (s % 3) + 1.2;
+        const gap = ((s >> 3) % 3) + 1.8;
+        if (bx + w < bEnd) ctx.fillRect(bx, oy + barcodeY, w, 24);
+        bx += w + gap;
+      }
+      ctx.restore();
+
+      canvas.toBlob(blob => {
+        if (blob) resolve(blob);
+        else reject(new Error('PNG export failed'));
+      }, 'image/png');
+    });
+  }
+
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1200);
+  }
+
+  function buildExportFilename(bon) {
+    const slug = (bon.title || 'bon')
+      .toLowerCase()
+      .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '')
+      .slice(0, 28) || 'bon';
+    return `bon-${String(bon.num).padStart(4, '0')}-${slug}.png`;
+  }
+
+  expCopyImgBtn.addEventListener('click', async () => {
+    const bon = state.bons.find(b => b.id === exportTargetBonId);
+    closeBonExportMenu();
+    if (!bon) return;
+    try {
+      const blob = await renderBonToCanvasBlob(bon);
+      if (navigator.clipboard && typeof window.ClipboardItem === 'function') {
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+        showGlobalToast('Bild in Zwischenablage kopiert');
+      } else {
+        downloadBlob(blob, buildExportFilename(bon));
+        showGlobalToast('PNG gespeichert (Zwischenablage nicht unterstützt)');
+      }
+    } catch (_) {
+      try {
+        const blob = await renderBonToCanvasBlob(bon);
+        downloadBlob(blob, buildExportFilename(bon));
+        showGlobalToast('Als PNG gespeichert');
+      } catch (__) {
+        showGlobalToast('Export fehlgeschlagen');
+      }
+    }
+  });
+
+  expSaveImgBtn.addEventListener('click', async () => {
+    const bon = state.bons.find(b => b.id === exportTargetBonId);
+    closeBonExportMenu();
+    if (!bon) return;
+    try {
+      const blob = await renderBonToCanvasBlob(bon);
+      downloadBlob(blob, buildExportFilename(bon));
+      showGlobalToast('PNG heruntergeladen');
+    } catch (_) {
+      showGlobalToast('Export fehlgeschlagen');
+    }
+  });
+
+  expCopyTxtBtn.addEventListener('click', async () => {
+    const bon = state.bons.find(b => b.id === exportTargetBonId);
+    closeBonExportMenu();
+    if (!bon) return;
+    const text = formatBonAsPlainText(bon);
+    try {
+      await navigator.clipboard.writeText(text);
+      showGlobalToast('Text in Zwischenablage kopiert');
+    } catch (_) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (__) {}
+      ta.remove();
+      showGlobalToast('Text kopiert');
+    }
+  });
+
+  window.addEventListener('pointerdown', e => {
+    if (bonExportMenu.classList.contains('open') && !e.target.closest('#bon-export-menu') && !e.target.closest('[data-export-bon]') && !e.target.closest('[data-arch-exp-id]')) {
+      closeBonExportMenu();
+    }
+  });
+
+  /* =========================================================
      SPIKE ARCHIVE & TAGESFAZIT ANALYTICS (EXACT STOPWATCH TIMES)
      ========================================================= */
   let armedCleanBtn = null;
@@ -4743,6 +6611,7 @@
     return state.bons.filter(b =>
       b.location === 'spike' &&
       b.type !== 'summary' &&
+      b.type !== 'calc' &&
       (b.spikedDate || toISODate(b.createdAt)) === isoDate
     );
   }
@@ -4826,22 +6695,43 @@
 
     archList.innerHTML = allDayBons.map(b => {
       const isSummary = b.type === 'summary';
+      const isCalc = b.type === 'calc';
       const doneList = (b.todos || []).filter(t => t.done);
-      const subText = isSummary
-        ? 'Aufgespießter Tagesbon (zählt nicht ins Fazit)'
-        : (doneList.length
-            ? doneList.map(t => '✓ ' + t.text).join(' · ')
-            : ((b.todos || []).length ? `${b.todos.length} To-dos` : 'Notiz / Aufgabe'));
-      const sec = isSummary ? 0 : getBonEffectiveSeconds(b);
+      let subText = '';
+      let rightLabel = '—';
+
+      if (isSummary) {
+        subText = 'Aufgespießter Tagesbon (zählt nicht ins Fazit)';
+      } else if (isCalc && b.calcData) {
+        if (b.calcData.mode === 'kalk') {
+          subText = `EP ${formatDECurrency(b.calcData.ep)} € · VK ${formatDECurrency(b.calcData.vk)} € · Marge ${formatDECurrency(b.calcData.marge, 1)} %`;
+          rightLabel = `${formatDECurrency(b.calcData.qty > 1 ? b.calcData.totalDb : b.calcData.dbUnit)} €`;
+        } else {
+          subText = `Rechenstreifen (${(b.calcData.lines || []).length} Zeilen)`;
+          rightLabel = formatDECurrency(b.calcData.total);
+        }
+      } else {
+        subText = doneList.length
+          ? doneList.map(t => '✓ ' + t.text).join(' · ')
+          : ((b.todos || []).length ? `${b.todos.length} To-dos` : 'Notiz / Aufgabe');
+        const sec = getBonEffectiveSeconds(b);
+        rightLabel = sec > 0 ? formatDurationSec(sec) : '—';
+      }
+
+      const tagHtml = isSummary
+        ? '<span class="arch-summary-tag">FAZIT</span>'
+        : (isCalc ? '<span class="arch-calc-tag">RECHNER</span>' : '');
+
       return `
         <div class="arch-item ${isSummary ? 'is-summary' : ''}">
           <div class="arch-item-main">
-            <div class="arch-item-title">${isSummary ? '<span class="arch-summary-tag">FAZIT</span>' : ''}${escHtml(b.title)}</div>
+            <div class="arch-item-title">${tagHtml}${escHtml(b.title)}</div>
             <div class="arch-item-sub">${escHtml(subText)}</div>
           </div>
           <div class="arch-item-right">
-            <span class="arch-item-time">${sec > 0 ? formatDurationSec(sec) : '—'}</span>
+            <span class="arch-item-time">${rightLabel}</span>
             <div class="arch-item-actions">
+              <button type="button" class="arch-exp-btn" data-arch-exp-id="${b.id}" title="Exportieren">↗</button>
               <button type="button" class="arch-restore-btn" data-restore-id="${b.id}">← DESK</button>
               <button type="button" class="arch-del-btn" data-del-id="${b.id}" title="Endgültig löschen">×</button>
             </div>
@@ -4862,6 +6752,14 @@
         saveState();
         renderAll();
         renderArchiveForDate(isoDate);
+      });
+    });
+
+    archList.querySelectorAll('[data-arch-exp-id]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const r = btn.getBoundingClientRect();
+        openBonExportMenu(btn.dataset.archExpId, r.right, r.bottom + 6);
       });
     });
 
@@ -5117,9 +7015,9 @@
     try { localStorage.setItem(NOTIFY_LOG_KEY, JSON.stringify(log)); } catch (_) {}
   }
 
-  // Strictly only work bons lying directly on the Desk — all trays & spike are ignored
+  // Strictly only work bons lying directly on the Desk — trays, spike, summary & calc bons are ignored
   function getDeskOpenBons() {
-    return state.bons.filter(b => b.location === 'desk' && b.type !== 'summary');
+    return state.bons.filter(b => b.location === 'desk' && b.type !== 'summary' && b.type !== 'calc');
   }
 
   function updateAppBadge() {
@@ -5476,16 +7374,68 @@
 
   window.addEventListener('keydown', e => {
     const tag = (e.target && e.target.tagName) || '';
-    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    const inInput = (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT');
+
+    if (e.key === 'Escape') {
+      closeBonExportMenu();
+      if (!inInput) {
+        setComposerOpen(false);
+        closeTrayRail();
+        closeArchiveModal();
+        closeBackupModal();
+        closeNotifyModal();
+      }
+      return;
+    }
+
+    if (inInput) return;
+
+    // Direct keyboard & numpad support when Tape Calculator is open!
+    const compOpen = !composerCard.classList.contains('collapsed');
+    if (compOpen && composerMode === 'calc' && calcSubMode === 'tape') {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+        e.preventDefault();
+        submitComposerPrint();
+        return;
+      }
+      if (/^[0-9]$/.test(e.key) || e.key === ',' || e.key === '.') {
+        e.preventDefault();
+        handleTapeKey(e.key);
+        return;
+      }
+      if (['+', '-', '*', '/'].includes(e.key)) {
+        e.preventDefault();
+        handleTapeKey(e.key);
+        return;
+      }
+      if (e.key === '%') {
+        e.preventDefault();
+        handleTapeKey('PCT');
+        return;
+      }
+      if (e.key === 'Enter' || e.key === '=') {
+        e.preventDefault();
+        handleTapeKey('=');
+        return;
+      }
+      if (e.key === 'Backspace') {
+        e.preventDefault();
+        handleTapeKey('BACKSPACE');
+        return;
+      }
+      if (e.key === 'Delete') {
+        e.preventDefault();
+        handleTapeKey('AC');
+        return;
+      }
+    }
+
     if (e.key === 'n' || e.key === 'N') {
       e.preventDefault();
-      setComposerOpen(true);
-    } else if (e.key === 'Escape') {
-      setComposerOpen(false);
-      closeTrayRail();
-      closeArchiveModal();
-      closeBackupModal();
-      closeNotifyModal();
+      setComposerOpen(true, 'bon');
+    } else if (e.key === 'c' || e.key === 'C' || e.key === 'r' || e.key === 'R') {
+      e.preventDefault();
+      setComposerOpen(true, 'calc');
     }
   });
 
