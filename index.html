@@ -164,7 +164,7 @@
     position: absolute;
     top: 9px;
     left: 14px;
-    width: 146px;
+    width: 152px;
     display: flex;
     gap: 5px;
     pointer-events: none;
@@ -181,25 +181,26 @@
   /* Recessed brushed black-anodized aluminum label badge */
   .printer-badge {
     position: absolute;
-    top: 23px;
+    top: 22px;
     left: 14px;
-    width: 146px;
-    height: 39px;
+    width: 152px;
+    height: 41px;
     border-radius: 2px;
     background:
       repeating-linear-gradient(180deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 2px),
-      linear-gradient(165deg, #2b2e33 0%, #17191d 52%, #111316 100%);
+      linear-gradient(165deg, #282b30 0%, #15171b 52%, #0f1114 100%);
     border: 1.5px solid #b6afa0;
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.22),
-      inset 0 0 0 1px rgba(215, 220, 228, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.24),
+      inset 0 0 0 1px rgba(215, 220, 228, 0.36),
       0 1px 0 rgba(255, 253, 248, 0.78),
       0 2px 4px rgba(0, 0, 0, 0.28);
-    padding: 5px 8px 4px;
+    padding: 5px 8px 5px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    font-family: var(--font-mono);
+    font-family: var(--font-ui);
+    -webkit-font-smoothing: antialiased;
     pointer-events: none;
   }
 
@@ -211,33 +212,39 @@
   }
 
   .printer-badge-name {
-    font-size: 9.5px;
+    font-family: var(--font-mono);
+    font-size: 10px;
     font-weight: 800;
     letter-spacing: 0.08em;
-    color: #f3efe4;
-    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.8);
+    color: #f6f2e8;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.85);
     white-space: nowrap;
   }
 
   .printer-badge-bar {
     height: 1px;
-    background: linear-gradient(90deg, rgba(226, 178, 92, 0.85) 0%, rgba(226, 178, 92, 0.3) 65%, transparent 100%);
+    background: linear-gradient(90deg, rgba(226, 178, 92, 0.9) 0%, rgba(226, 178, 92, 0.35) 68%, transparent 100%);
   }
 
   .printer-badge-sub {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 7.5px;
+    gap: 6px;
+    font-family: var(--font-ui);
+    font-size: 7.8px;
     font-weight: 700;
-    letter-spacing: 0.14em;
-    color: #b7bec9;
+    letter-spacing: 0.09em;
+    color: #cdd3dc;
+    white-space: nowrap;
   }
 
   .printer-badge-model {
-    color: #e6c47e;
+    font-family: var(--font-mono);
+    font-size: 8px;
+    color: #efd08c;
     font-weight: 800;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.06em;
   }
 
   /* Right-side retro control pod (LED + angular ONLINE/INPUT switch) */
@@ -409,15 +416,17 @@
   .printer-tear-bar {
     position: absolute;
     top: 0;
-    left: 3px;
-    right: 3px;
+    left: 0;
+    right: 0;
+    width: 100%;
     height: 9px;
+    display: block;
     z-index: 3;
     pointer-events: none;
     filter: drop-shadow(0 1px 1px rgba(0,0,0,0.85));
   }
 
-  /* Subtle stamped bottom chassis trim */
+  /* Crisp stamped bottom chassis trim */
   .printer-foot-trim {
     position: absolute;
     left: 16px;
@@ -427,11 +436,11 @@
     justify-content: space-between;
     align-items: center;
     font-family: var(--font-mono);
-    font-size: 7px;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    color: rgba(94, 86, 70, 0.55);
-    text-shadow: 0 1px 0 rgba(255, 253, 248, 0.65);
+    font-size: 7.5px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: rgba(74, 66, 52, 0.78);
+    text-shadow: 0 1px 0 rgba(255, 253, 248, 0.75);
     pointer-events: none;
   }
 
@@ -1288,7 +1297,7 @@
     touch-action: none;
     cursor: grab;
     will-change: transform;
-    perspective: 720px;
+    perspective: 1150px;
   }
 
   .bon-wrapper.dragging {
@@ -3271,15 +3280,15 @@
 
         <div class="printer-slot-recess">
           <div class="printer-slot-mouth">
-            <svg class="printer-tear-bar" viewBox="0 0 200 10" preserveAspectRatio="none">
+            <svg class="printer-tear-bar" width="100%" height="9" viewBox="0 0 240 10" preserveAspectRatio="none">
               <defs>
                 <linearGradient id="steelBlade" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#f2f4f7"/>
-                  <stop offset="55%" stop-color="#a5abb5"/>
+                  <stop offset="0%" stop-color="#f5f7fa"/>
+                  <stop offset="52%" stop-color="#adb3bd"/>
                   <stop offset="100%" stop-color="#5d636e"/>
                 </linearGradient>
               </defs>
-              <path fill="url(#steelBlade)" d="M0,0 L200,0 L200,4 L195,9 L190,4 L185,9 L180,4 L175,9 L170,4 L165,9 L160,4 L155,9 L150,4 L145,9 L140,4 L135,9 L130,4 L125,9 L120,4 L115,9 L110,4 L105,9 L100,4 L95,9 L90,4 L85,9 L80,4 L75,9 L70,4 L65,9 L60,4 L55,9 L50,4 L45,9 L40,4 L35,9 L30,4 L25,9 L20,4 L15,9 L10,4 L5,9 L0,4 Z"/>
+              <path fill="url(#steelBlade)" d="M0,0 L240,0 L240,4 L235,9 L230,4 L225,9 L220,4 L215,9 L210,4 L205,9 L200,4 L195,9 L190,4 L185,9 L180,4 L175,9 L170,4 L165,9 L160,4 L155,9 L150,4 L145,9 L140,4 L135,9 L130,4 L125,9 L120,4 L115,9 L110,4 L105,9 L100,4 L95,9 L90,4 L85,9 L80,4 L75,9 L70,4 L65,9 L60,4 L55,9 L50,4 L45,9 L40,4 L35,9 L30,4 L25,9 L20,4 L15,9 L10,4 L5,9 L0,4 Z"/>
             </svg>
           </div>
         </div>
@@ -4527,10 +4536,15 @@
 
     function encodeMatrix(text) {
       let raw = utf8Bytes(String(text || 'TASK PRINT-O-MAT'));
+      // Emit ECI 26 (UTF-8) header whenever non-ASCII chars (äöüß, €, etc.) are present
+      // so iOS/Android/macOS scanners never misread UTF-8 as ISO-8859-1!
+      const needsEci = raw.some(b => b >= 128);
+      const eciBits = needsEci ? 12 : 0;
+
       let ver = 0;
       for (let v = 1; v <= 14; v++) {
         const cap = SPECS[v][0];
-        const hdrBits = 4 + (v <= 9 ? 8 : 16);
+        const hdrBits = eciBits + 4 + (v <= 9 ? 8 : 16);
         const maxB = Math.floor((cap * 8 - hdrBits) / 8);
         if (raw.length <= maxB) {
           ver = v;
@@ -4539,7 +4553,7 @@
       }
       if (!ver) {
         ver = 14;
-        const maxB = Math.floor((SPECS[14][0] * 8 - 20) / 8) - 3;
+        const maxB = Math.floor((SPECS[14][0] * 8 - (eciBits + 20)) / 8) - 3;
         raw = raw.slice(0, maxB);
         // Strip incomplete trailing UTF-8 continuation bytes
         while (raw.length > 0 && (raw[raw.length - 1] & 0xC0) === 0x80) raw.pop();
@@ -4553,6 +4567,11 @@
       const pushBits = (val, len) => {
         for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
       };
+
+      if (needsEci) {
+        pushBits(0b0111, 4); // ECI Mode Indicator
+        pushBits(26, 8);     // ECI Assignment 26 = UTF-8
+      }
 
       pushBits(0b0100, 4);
       pushBits(raw.length, ver <= 9 ? 8 : 16);
@@ -4756,6 +4775,25 @@
             if (s === 0 || s === 4) score += 3;
           }
         }
+        // Rule 3: penalize false finder-like patterns (10111010000 or 00001011101)
+        const isFPat = (arr, i) => (
+          (arr[i]===1 && arr[i+1]===0 && arr[i+2]===1 && arr[i+3]===1 && arr[i+4]===1 && arr[i+5]===0 && arr[i+6]===1 &&
+           arr[i+7]===0 && arr[i+8]===0 && arr[i+9]===0 && arr[i+10]===0) ||
+          (arr[i]===0 && arr[i+1]===0 && arr[i+2]===0 && arr[i+3]===0 && arr[i+4]===1 && arr[i+5]===0 && arr[i+6]===1 &&
+           arr[i+7]===1 && arr[i+8]===1 && arr[i+9]===0 && arr[i+10]===1)
+        );
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c <= size - 11; c++) {
+            if (isFPat(grid[r], c)) score += 40;
+          }
+        }
+        const colBuf = new Uint8Array(size);
+        for (let c = 0; c < size; c++) {
+          for (let r = 0; r < size; r++) colBuf[r] = grid[r][c];
+          for (let r = 0; r <= size - 11; r++) {
+            if (isFPat(colBuf, r)) score += 40;
+          }
+        }
         const pct = Math.floor((dark * 100) / (size * size));
         score += Math.floor(Math.abs(pct - 50) / 5) * 10;
         return score;
@@ -4914,7 +4952,7 @@
   }
 
   function buildTseFooterHTML(bon, interactive) {
-    const qrPayload = formatBonAsPlainText(bon);
+    const qrPayload = formatBonForQr(bon);
     const qrSvg = QR.toSVG(qrPayload, 2, bon.type === 'summary' ? '#2b1e0c' : '#111214');
     const numStr = `#${String(bon.num).padStart(4, '0')}`;
     const dateStr = formatDateShortDE(bon.createdAt);
@@ -4937,7 +4975,7 @@
   function syncBonQrDom(bonId) {
     const bon = state.bons.find(b => b.id === bonId);
     if (!bon) return;
-    const svg = QR.toSVG(formatBonAsPlainText(bon), 2, bon.type === 'summary' ? '#2b1e0c' : '#111214');
+    const svg = QR.toSVG(formatBonForQr(bon), 2, bon.type === 'summary' ? '#2b1e0c' : '#111214');
     document.querySelectorAll(`[data-bon-qr="${bonId}"]`).forEach(el => {
       el.innerHTML = svg;
     });
@@ -5754,13 +5792,19 @@
     let targetTiltY = clamp(-dx * 0.85, -24, 24);
     let scale = 1.035;
 
+    const bonH = d.wrapEl.offsetHeight || 240;
+    const heightScale = clamp(240 / Math.max(240, bonH), 0.38, 1);
+
     if (d.hoverSpike) {
-      targetTiltX = 56;
-      targetTiltY = clamp(-dx * 0.2, -10, 10);
-      scale = 0.72;
+      targetTiltX = 44;
+      targetTiltY = clamp(-dx * 0.14, -8, 8);
+      scale = clamp(0.74 * Math.pow(heightScale, 0.65), 0.42, 0.74);
     } else if (d.hoverTray) {
-      targetTiltX = 34;
-      scale = 0.82;
+      targetTiltX = 28;
+      scale = clamp(0.82 * Math.pow(heightScale, 0.45), 0.56, 0.82);
+    } else {
+      // Dampen pitch on tall receipts so bottom edge stays well-behaved
+      targetTiltX *= clamp(0.45 + 0.55 * heightScale, 0.52, 1);
     }
 
     d.tiltX += (targetTiltX - d.tiltX) * 0.22;
@@ -5771,7 +5815,8 @@
     d.wrapEl.style.transform = `rotate(0deg)`;
 
     if (d.cardEl) {
-      const skewX = clamp(-dx * 0.18, -6, 6);
+      d.cardEl.style.transformOrigin = (d.hoverSpike || d.hoverTray) ? '50% 50%' : '50% 8%';
+      const skewX = clamp(-dx * 0.14, -5, 5);
       d.cardEl.style.transform = `scale(${scale.toFixed(3)}) rotateZ(${d.rotZ.toFixed(2)}deg) rotateX(${d.tiltX.toFixed(2)}deg) rotateY(${d.tiltY.toFixed(2)}deg) skewX(${skewX.toFixed(2)}deg)`;
       const shX = clamp(-dx * 0.6, -22, 22);
       const shY = clamp(24 + Math.abs(dy) * 0.4, 18, 42);
@@ -5838,6 +5883,7 @@
     d.wrapEl.style.top = finalY + 'px';
     d.wrapEl.style.transform = `rotate(${settleRot.toFixed(1)}deg)`;
     if (d.cardEl) {
+      d.cardEl.style.transformOrigin = '50% 8%';
       d.cardEl.style.transition = 'transform 0.26s cubic-bezier(.22,1,.36,1), box-shadow 0.26s ease';
       d.cardEl.style.transform = 'scale(1) rotateZ(0deg) rotateX(0deg) rotateY(0deg)';
       d.cardEl.style.boxShadow = '';
@@ -5907,38 +5953,50 @@
     saveState();
 
     wrapEl.style.pointerEvents = 'none';
+    // Keep strictly above printer (6000) & below front needle overlay (9550) during impale
+    wrapEl.style.zIndex = '9400';
+
     const bonW = wrapEl.offsetWidth || 212;
     const bonH = wrapEl.offsetHeight || 220;
 
-    const centerLeft = sr.left + sr.width * 0.5 - bonW * 0.5;
-    const tipTop = sr.top + 18 - bonH * 0.45;
-    const pileTop = sr.bottom - 36 - bonH * 0.5;
+    // Height-adaptive compact scaling so very tall receipts pierce straight onto the needle
+    const sc1 = clamp(150 / Math.max(210, bonH), 0.26, 0.62);
+    const sc2 = clamp(118 / Math.max(210, bonH), 0.20, 0.46);
 
-    wrapEl.style.transition = 'left 0.12s ease-out, top 0.12s ease-out';
+    // Center the receipt's exact midpoint (50% / 50%) right onto the needle axis!
+    const centerLeft = sr.left + sr.width * 0.5 - bonW * 0.5;
+    const tipTop = sr.top + 26 - bonH * 0.5;
+    const pileTop = sr.bottom - 42 - bonH * 0.5;
+
+    if (cardEl) {
+      cardEl.style.transformOrigin = '50% 50%';
+    }
+
+    wrapEl.style.transition = 'left 0.13s ease-out, top 0.13s ease-out';
     wrapEl.style.left = centerLeft + 'px';
     wrapEl.style.top = tipTop + 'px';
     if (cardEl) {
       cardEl.style.transition = 'transform 0.14s ease-out';
-      cardEl.style.transform = 'scale(0.62) rotateX(62deg) rotateZ(4deg)';
+      cardEl.style.transform = `scale(${sc1.toFixed(3)}) rotateX(50deg) rotateZ(4deg)`;
     }
 
     setTimeout(() => {
       if (punctureEl) punctureEl.classList.add('pierced');
-      wrapEl.style.transition = 'top 0.28s cubic-bezier(.45, 0, .55, 1.15), opacity 0.18s ease 0.22s';
+      wrapEl.style.transition = 'top 0.28s cubic-bezier(.45, 0, .55, 1.15), opacity 0.18s ease 0.2s';
       wrapEl.style.top = pileTop + 'px';
       if (cardEl) {
         cardEl.style.transition = 'transform 0.28s cubic-bezier(.45, 0, .55, 1.15)';
-        cardEl.style.transform = 'scale(0.48) rotateX(66deg) rotateZ(-9deg)';
+        cardEl.style.transform = `scale(${sc2.toFixed(3)}) rotateX(56deg) rotateZ(-8deg)`;
       }
       wrapEl.style.opacity = '0';
-    }, 125);
+    }, 135);
 
     setTimeout(() => {
       wrapEl.remove();
       spikeNeedleFront.classList.remove('active');
       renderSpikePile();
       renderWireTrays();
-    }, 440);
+    }, 450);
   }
 
   /* =========================================================
@@ -6761,10 +6819,60 @@
     return lines.join('\n');
   }
 
+  // Compact UTF-8 payload for TSE-QR (fewer bytes => larger, easier-to-scan QR modules!)
+  function formatBonForQr(bon) {
+    const numStr = `#${String(bon.num).padStart(4, '0')}`;
+    const lines = [];
+
+    if (bon.type === 'calc' && bon.calcData) {
+      const cd = bon.calcData;
+      lines.push(`${bon.title} (${numStr})`);
+      if (cd.mode === 'kalk') {
+        lines.push(`EP: ${formatDECurrency(cd.ep)} € | VK: ${formatDECurrency(cd.vk)} €`);
+        lines.push(`Brutto: ${formatDECurrency(cd.vk * 1.19)} €`);
+        lines.push(`DB: ${formatDECurrency(cd.dbUnit)} € | Marge: ${formatDECurrency(cd.marge, 1)}%`);
+        if (Number.isFinite(cd.aufschlag)) lines.push(`Aufschlag: ${formatDECurrency(cd.aufschlag, 1)}%`);
+        if (cd.qty > 1) {
+          lines.push(`${cd.qty} Stk: VK ${formatDECurrency(cd.totalVk)} € | DB ${formatDECurrency(cd.totalDb)} €`);
+        }
+      } else {
+        (cd.lines || []).forEach(l => {
+          const n = l.note ? `${l.note} ` : '';
+          lines.push(`${n}${l.valText}${l.op ? ' ' + l.op : ''}`.trim());
+        });
+        lines.push(`SUMME: ${formatDECurrency(cd.total)}`);
+      }
+      return lines.join('\n');
+    }
+
+    if (bon.type === 'summary' && bon.summaryData) {
+      const sd = bon.summaryData;
+      const totalSec = typeof sd.totalSeconds === 'number' ? sd.totalSeconds : (sd.totalMinutes || 0) * 60;
+      lines.push(`TAGESFAZIT ${formatDE(sd.date)} (${numStr})`);
+      lines.push(`${sd.bonCount} Bons | ${sd.doneTodoCount} To-dos | ${formatDurationSec(totalSec)}`);
+      (sd.entries || []).forEach(e => {
+        const eSec = typeof e.durationSec === 'number' ? e.durationSec : (e.durationMin || 0) * 60;
+        lines.push(`- ${e.title}${eSec > 0 ? ' (' + formatDurationSec(eSec) + ')' : ''}`);
+        (e.doneTodos || []).forEach(t => lines.push(`  [x] ${t}`));
+      });
+      return lines.join('\n');
+    }
+
+    // Work Bon
+    lines.push(`${bon.title} (${numStr} ${formatDateShortDE(bon.createdAt)})`);
+    const meta = [];
+    const liveMs = getLiveElapsedMs(bon);
+    if (liveMs >= 1000) meta.push(`Zeit ${formatStopwatchHMS(liveMs)}`);
+    if (bon.durationMin > 0) meta.push(`Plan ${formatDuration(bon.durationMin)}`);
+    if (meta.length) lines.push(meta.join(' | '));
+    (bon.todos || []).forEach(t => lines.push(`${t.done ? '[x]' : '[ ]'} ${t.text}`));
+    return lines.join('\n');
+  }
+
   function openQrZoomModal(bonId) {
     const bon = state.bons.find(b => b.id === bonId);
     if (!bon) return;
-    qrZoomFrame.innerHTML = QR.toSVG(formatBonAsPlainText(bon), 3, '#111214');
+    qrZoomFrame.innerHTML = QR.toSVG(formatBonForQr(bon), 3, '#111214');
     qrZoomTitle.textContent = `#${String(bon.num).padStart(4, '0')} · ${bon.title}`;
     qrZoomModal.classList.add('open');
   }
@@ -7169,7 +7277,7 @@
       ctx.restore();
 
       // Draw real pixel-crisp QR Code on left
-      const qrMatrix = QR.encodeMatrix(formatBonAsPlainText(bon));
+      const qrMatrix = QR.encodeMatrix(formatBonForQr(bon));
       const qrN = qrMatrix.length;
       const qrQuiet = 2;
       const qrPad = 4;
