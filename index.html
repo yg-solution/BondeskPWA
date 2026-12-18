@@ -698,6 +698,18 @@
     flex: 1;
   }
 
+  .calc-keypad-top {
+    display: grid;
+    grid-template-columns: 0.9fr 0.85fr 1.12fr 1.18fr 0.75fr;
+    gap: 4px;
+    margin-bottom: 5px;
+  }
+
+  .calc-keypad-top .calc-key {
+    padding: 7px 2px;
+    font-size: 9.8px;
+  }
+
   .calc-keypad {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -1761,96 +1773,89 @@
     border-top: 1px dashed var(--paper-line);
   }
 
-  /* Oldschool German TSE QR + Belegdaten Footer */
-  .bon-tse-footer {
+  /* Oldschool Code-128 Barcode + Single-Line TSE Footer (Click -> Full QR Modal) */
+  .bon-barcode-footer {
     margin-top: 9px;
-    padding-top: 8px;
+    padding-top: 7px;
     border-top: 1px dashed var(--paper-line);
     display: flex;
-    align-items: center;
-    gap: 8px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
   }
 
-  .bon-card.summary .bon-tse-footer {
+  .bon-card.summary .bon-barcode-footer {
     border-top-color: var(--summary-gold-soft);
   }
 
-  .bon-qr-box {
-    width: 68px;
-    height: 68px;
-    padding: 3px;
-    background: #ffffff;
-    border: 1px solid rgba(30, 31, 34, 0.18);
-    border-radius: 2px;
-    flex-shrink: 0;
-    cursor: zoom-in;
+  .bon-barcode-box {
     position: relative;
-    z-index: 6;
+    width: 100%;
+    height: 30px;
+    padding: 3px 0;
+    background: #ffffff;
+    border: 1px solid rgba(30, 31, 34, 0.14);
+    border-radius: 2px;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: transform 0.14s ease, box-shadow 0.14s ease;
+    cursor: pointer;
+    z-index: 6;
+    transition: border-color 0.14s ease, box-shadow 0.14s ease;
   }
 
-  .bon-qr-box:hover {
-    transform: scale(1.04);
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+  .bon-card.summary .bon-barcode-box {
+    border-color: rgba(140, 98, 34, 0.28);
   }
 
-  .bon-qr-box svg {
+  .bon-barcode-box:hover {
+    border-color: rgba(30, 31, 34, 0.45);
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.16);
+  }
+
+  .bon-barcode-box svg {
     width: 100%;
     height: 100%;
     display: block;
     shape-rendering: crispEdges;
   }
 
-  .bon-tse-meta {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 2.5px;
+  .bon-barcode-qr-pill {
+    position: absolute;
+    right: 3px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(20, 22, 26, 0.9);
+    color: #f6f2e8;
     font-family: var(--font-mono);
-    font-size: 8px;
-    line-height: 1.28;
+    font-size: 7px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    padding: 2px 4.5px;
+    border-radius: 2px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.14s ease;
+  }
+
+  .bon-barcode-box:hover .bon-barcode-qr-pill {
+    opacity: 1;
+  }
+
+  .bon-barcode-meta {
+    font-family: var(--font-mono);
+    font-size: 7.4px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.04em;
     color: var(--paper-muted);
-    letter-spacing: 0.03em;
+    text-align: center;
+    white-space: nowrap;
     font-variant-numeric: tabular-nums;
   }
 
-  .bon-card.summary .bon-tse-meta {
+  .bon-card.summary .bon-barcode-meta {
     color: #6b4e1e;
-  }
-
-  .bon-tse-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 4px;
-    white-space: nowrap;
-  }
-
-  .bon-tse-row strong {
-    color: #25262a;
-    font-weight: 800;
-  }
-
-  .bon-card.summary .bon-tse-row strong {
-    color: #3b280c;
-  }
-
-  .bon-tse-sig {
-    margin-top: 2px;
-    padding-top: 2.5px;
-    border-top: 1px dotted rgba(30, 31, 34, 0.22);
-    font-size: 7.5px;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    color: #4f4d46;
-  }
-
-  .bon-card.summary .bon-tse-sig {
-    border-top-color: var(--summary-gold-soft);
-    color: #7c5820;
   }
 
   /* QR Zoom Modal */
@@ -1908,7 +1913,7 @@
   .bon-stamp {
     position: absolute;
     right: 10px;
-    bottom: 92px;
+    bottom: 58px;
     padding: 3px 8px;
     border: 2.2px solid var(--stamp-red);
     border-radius: 3px;
@@ -2322,18 +2327,121 @@
     pointer-events: none !important;
   }
 
+  .tray-rail-topbar {
+    max-width: 860px;
+    width: calc(100% - 36px);
+    margin: 0 auto 14px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: rgba(26, 29, 35, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
   .tray-rail-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    max-width: 820px;
-    width: calc(100% - 36px);
-    margin: 0 auto 14px;
-    padding: 8px 14px;
-    border-radius: 10px;
-    background: rgba(28, 31, 37, 0.85);
-    border: 1px solid rgba(255, 255, 255, 0.11);
-    box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+    gap: 10px;
+  }
+
+  .tray-rail-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .tray-filter-search-wrap {
+    position: relative;
+    flex: 1 1 160px;
+    min-width: 140px;
+  }
+
+  .tray-filter-search {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.34);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 7px;
+    color: #f4f1e8;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 5.5px 24px 5.5px 9px;
+    outline: none;
+    transition: border-color 0.14s ease;
+  }
+
+  .tray-filter-search:focus {
+    border-color: rgba(255, 255, 255, 0.34);
+  }
+
+  .tray-filter-search::placeholder {
+    color: rgba(230, 232, 238, 0.42);
+  }
+
+  .tray-filter-clear {
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: rgba(230, 232, 238, 0.5);
+    font-size: 13px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 2px 4px;
+    display: none;
+  }
+
+  .tray-filter-clear.show { display: block; }
+  .tray-filter-clear:hover { color: #fff; }
+
+  .tray-chip-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .tray-filter-chip {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.04);
+    color: rgba(230, 232, 238, 0.72);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    padding: 5px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.12s ease;
+    white-space: nowrap;
+  }
+
+  .tray-filter-chip:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.09);
+  }
+
+  .tray-filter-chip.active {
+    background: #ece7db;
+    border-color: #ece7db;
+    color: #181a1f;
+  }
+
+  .tray-filter-count {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 700;
+    color: rgba(230, 232, 238, 0.48);
+    margin-left: 6px;
+    letter-spacing: 0.06em;
   }
 
   .tray-rail-title {
@@ -3493,12 +3601,14 @@
             <span class="calc-lcd-val" id="calc-lcd-val">0</span>
           </div>
 
-          <div class="calc-keypad" id="calc-keypad">
-            <button type="button" class="calc-key ac" data-ck="AC">AC</button>
+          <div class="calc-keypad-top" id="calc-keypad-top">
+            <button type="button" class="calc-key ac" data-ck="AC" title="Alles löschen (2× Delete / Clear)">AC</button>
+            <button type="button" class="calc-key fn" data-ck="BACKSPACE" title="Ziffer oder letzten Schritt zurück (Backspace)">⌫</button>
             <button type="button" class="calc-key fn" data-ck="VAT_ADD" title="Netto + 19% MwSt">+19%</button>
             <button type="button" class="calc-key fn" data-ck="VAT_SUB" title="Brutto zu Netto (÷1,19)">÷1,19</button>
             <button type="button" class="calc-key fn" data-ck="PCT" title="Prozent / Rabatt">%</button>
-
+          </div>
+          <div class="calc-keypad" id="calc-keypad">
             <button type="button" class="calc-key" data-ck="7">7</button>
             <button type="button" class="calc-key" data-ck="8">8</button>
             <button type="button" class="calc-key" data-ck="9">9</button>
@@ -3659,9 +3769,27 @@
 
   <!-- TRAY FAN-OUT RAIL OVERLAY -->
   <div id="tray-rail-backdrop">
-    <div class="tray-rail-header">
-      <div class="tray-rail-title" id="tray-rail-title"></div>
-      <button type="button" class="tray-rail-close" id="tray-rail-close" aria-label="Schließen">×</button>
+    <div class="tray-rail-topbar">
+      <div class="tray-rail-header">
+        <div class="tray-rail-title" id="tray-rail-title"></div>
+        <button type="button" class="tray-rail-close" id="tray-rail-close" aria-label="Schließen">×</button>
+      </div>
+      <div class="tray-rail-controls" id="tray-rail-controls">
+        <div class="tray-filter-search-wrap">
+          <input type="text" id="tray-filter-search" class="tray-filter-search" placeholder="Suchen (Titel oder To-do)..." autocomplete="off" />
+          <button type="button" id="tray-filter-clear" class="tray-filter-clear" aria-label="Suche leeren">×</button>
+        </div>
+        <div class="tray-chip-group" id="tray-type-chips">
+          <button type="button" class="tray-filter-chip active" data-tf-type="all">ALLE</button>
+          <button type="button" class="tray-filter-chip" data-tf-type="work">BON</button>
+          <button type="button" class="tray-filter-chip" data-tf-type="calc">RECHNER</button>
+          <button type="button" class="tray-filter-chip" data-tf-type="summary">FAZIT</button>
+        </div>
+        <div class="tray-chip-group">
+          <button type="button" class="tray-filter-chip" id="tray-filter-open" title="Nur Bons mit offenen To-dos / unerledigt">OFFEN</button>
+          <button type="button" class="tray-filter-chip" id="tray-filter-sort" title="Sortierung umschalten">↓ NEUESTE</button>
+        </div>
+      </div>
     </div>
     <div class="tray-rail-track" id="tray-rail-track"></div>
   </div>
@@ -3856,6 +3984,9 @@
     <button type="button" class="export-menu-item" id="exp-copy-txt">
       <span>📋</span><span>Als Text kopieren</span>
     </button>
+    <button type="button" class="export-menu-item" id="exp-show-qr">
+      <span>▦</span><span>QR-Code anzeigen</span>
+    </button>
   </div>
 
   <!-- GLOBAL FLOATING TOAST -->
@@ -3991,6 +4122,7 @@
   const calcTapePreview = document.getElementById('calc-tape-preview');
   const calcLcdOp = document.getElementById('calc-lcd-op');
   const calcLcdVal = document.getElementById('calc-lcd-val');
+  const calcKeypadTop = document.getElementById('calc-keypad-top');
   const calcKeypad = document.getElementById('calc-keypad');
   const kalkEpInput = document.getElementById('kalk-ep');
   const kalkVkInput = document.getElementById('kalk-vk');
@@ -4003,6 +4135,7 @@
   const expCopyImgBtn = document.getElementById('exp-copy-img');
   const expSaveImgBtn = document.getElementById('exp-save-img');
   const expCopyTxtBtn = document.getElementById('exp-copy-txt');
+  const expShowQrBtn = document.getElementById('exp-show-qr');
   const globalToastEl = document.getElementById('global-toast');
   const qrZoomModal = document.getElementById('qr-zoom-modal');
   const qrZoomClose = document.getElementById('qr-zoom-close');
@@ -4019,6 +4152,11 @@
   const trayRailTitle = document.getElementById('tray-rail-title');
   const trayRailTrack = document.getElementById('tray-rail-track');
   const trayRailClose = document.getElementById('tray-rail-close');
+  const trayFilterSearch = document.getElementById('tray-filter-search');
+  const trayFilterClear = document.getElementById('tray-filter-clear');
+  const trayTypeChips = document.getElementById('tray-type-chips');
+  const trayFilterOpenBtn = document.getElementById('tray-filter-open');
+  const trayFilterSortBtn = document.getElementById('tray-filter-sort');
 
   const spikeZone = document.getElementById('spike-zone');
   const spikeNeedleFront = document.getElementById('spike-needle-front');
@@ -4975,6 +5113,85 @@
     return { encodeMatrix, toSVG };
   })();
 
+  /* =========================================================
+     REAL OFFLINE CODE-128 ENCODER (ISO/IEC 15417, SETS B & C)
+     ========================================================= */
+  const CODE128 = (() => {
+    const PATTERNS = [
+      '212222','222122','222221','121223','121322','131222','122213','122312','132212','221213','221312','231212',
+      '112232','122132','122231','113222','123122','123221','223211','221132','221231','213212','223112','312131',
+      '311222','321122','321221','312212','322112','322211','212123','212321','232121','111323','131123','131321',
+      '112313','132113','132311','211313','231113','231311','112133','112331','132131','113123','113321','133121',
+      '313121','211331','231131','213113','213311','213131','311123','311321','331121','312113','312311','332111',
+      '314111','221411','431111','111224','111422','121124','121421','141122','141221','112214','112412','122114',
+      '122411','142112','142211','241211','221114','413111','241112','134111','111242','121142','121241','114212',
+      '124112','124211','411212','421112','421211','212141','214121','412121','111143','111341','131141','114113',
+      '114311','411113','411311','113141','114131','311141','411131','211412','211214','211232','2331112'
+    ];
+
+    function encodeWidths(text) {
+      const s = String(text || 'TPM-0001');
+      const codes = [104]; // Start Code B
+      let i = 0;
+      let inC = false;
+      while (i < s.length) {
+        let j = i;
+        while (j < s.length && s[j] >= '0' && s[j] <= '9') j++;
+        let digLen = j - i;
+        if (!inC && digLen >= 4) {
+          if (digLen % 2 === 1) {
+            codes.push(s.charCodeAt(i) - 32);
+            i++;
+            digLen--;
+          }
+          codes.push(99); // Switch to Code C
+          inC = true;
+        }
+        if (inC) {
+          if (digLen >= 2) {
+            codes.push(parseInt(s.slice(i, i + 2), 10));
+            i += 2;
+          } else {
+            codes.push(100); // Switch back to Code B
+            inC = false;
+          }
+        } else {
+          let val = s.charCodeAt(i) - 32;
+          if (val < 0 || val > 95) val = 0;
+          codes.push(val);
+          i++;
+        }
+      }
+      let checksum = codes[0];
+      for (let k = 1; k < codes.length; k++) checksum += codes[k] * k;
+      codes.push(checksum % 103);
+      codes.push(106); // Stop
+      return codes.map(c => PATTERNS[c]).join('');
+    }
+
+    function toSVG(text, darkColor = '#111214', quiet = 8) {
+      const widths = encodeWidths(text);
+      let totalMod = quiet * 2;
+      for (let i = 0; i < widths.length; i++) totalMod += Number(widths[i]);
+      let x = quiet;
+      let path = '';
+      for (let i = 0; i < widths.length; i++) {
+        const w = Number(widths[i]);
+        if ((i & 1) === 0) {
+          path += `M${x},0h${w}v24h-${w}z`;
+        }
+        x += w;
+      }
+      return `<svg viewBox="0 0 ${totalMod} 24" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges"><rect width="${totalMod}" height="24" fill="#ffffff"/><path d="${path}" fill="${darkColor}"/></svg>`;
+    }
+
+    return { encodeWidths, toSVG };
+  })();
+
+  function getBonBarcodeText(bon) {
+    return `TPM-${String(bon.num).padStart(4, '0')}`;
+  }
+
   function punctureHoleSVG() {
     return `
       <svg class="bon-puncture" viewBox="0 0 24 24">
@@ -5087,33 +5304,28 @@
   }
 
   function buildTseFooterHTML(bon, interactive) {
-    const qrPayload = formatBonForQr(bon);
-    const qrSvg = QR.toSVG(qrPayload, 2, bon.type === 'summary' ? '#2b1e0c' : '#111214');
+    const codeText = getBonBarcodeText(bon);
+    const barSvg = CODE128.toSVG(codeText, bon.type === 'summary' ? '#2b1e0c' : '#111214', 8);
     const numStr = `#${String(bon.num).padStart(4, '0')}`;
     const dateStr = formatDateShortDE(bon.createdAt);
     const timeStr = formatTimeHM(bon.createdAt);
-    const zoomAttr = interactive ? `data-qr-zoom="${bon.id}" data-no-drag="1" title="QR-Code vergrößern & scannen"` : '';
+    const zoomAttr = interactive ? `data-qr-zoom="${bon.id}" data-no-drag="1" title="Klicken für scanbaren QR-Code"` : '';
+    const pill = interactive ? `<span class="bon-barcode-qr-pill">QR</span>` : '';
 
     return `
-      <div class="bon-tse-footer">
-        <div class="bon-qr-box" data-bon-qr="${bon.id}" ${zoomAttr}>${qrSvg}</div>
-        <div class="bon-tse-meta">
-          <div class="bon-tse-row"><span>BELEG-NR:</span><strong>${numStr}</strong></div>
-          <div class="bon-tse-row"><span>DATUM:</span><strong>${dateStr}</strong></div>
-          <div class="bon-tse-row"><span>ZEIT:</span><strong>${timeStr}</strong></div>
-          <div class="bon-tse-sig">TSE-SIGN: OK</div>
-        </div>
+      <div class="bon-barcode-footer">
+        <div class="bon-barcode-box" ${zoomAttr}>${barSvg}${pill}</div>
+        <div class="bon-barcode-meta">${numStr} · ${dateStr} · ${timeStr} · TSE OK</div>
       </div>
     `;
   }
 
   function syncBonQrDom(bonId) {
-    const bon = state.bons.find(b => b.id === bonId);
-    if (!bon) return;
-    const svg = QR.toSVG(formatBonForQr(bon), 2, bon.type === 'summary' ? '#2b1e0c' : '#111214');
-    document.querySelectorAll(`[data-bon-qr="${bonId}"]`).forEach(el => {
-      el.innerHTML = svg;
-    });
+    // Only refresh the zoomed QR modal if it happens to be open for this exact bon
+    if (qrZoomModal.classList.contains('open') && qrZoomModal.dataset.bonId === bonId) {
+      const bon = state.bons.find(b => b.id === bonId);
+      if (bon) qrZoomFrame.innerHTML = QR.toSVG(formatBonForQr(bon), 3, '#111214');
+    }
   }
 
   function buildBonCardHTML(bon, interactive = true) {
@@ -6351,10 +6563,36 @@
   /* =========================================================
      TRAY FAN-OUT RAIL (SCROLLABLE + BUG-FREE DIRECT PULL-OUT)
      ========================================================= */
+  let trayFilter = { query: '', type: 'all', onlyOpen: false, sortOrder: 'newest' };
+
+  function resetTrayFilter() {
+    trayFilter = { query: '', type: 'all', onlyOpen: false, sortOrder: 'newest' };
+    trayFilterSearch.value = '';
+    trayFilterClear.classList.remove('show');
+    trayTypeChips.querySelectorAll('.tray-filter-chip').forEach(c => {
+      c.classList.toggle('active', c.dataset.tfType === 'all');
+    });
+    trayFilterOpenBtn.classList.remove('active');
+    trayFilterSortBtn.textContent = '↓ NEUESTE';
+    trayFilterSortBtn.classList.remove('active');
+  }
+
+  function isBonOpenInTray(b) {
+    if (b.type === 'summary' || b.type === 'calc') return false;
+    const todos = b.todos || [];
+    if (!todos.length) return true;
+    return todos.some(t => !t.done);
+  }
+
+  function updateTrayRailTitle(trayKey, shownCount, totalCount) {
+    const meta = TRAY_META[trayKey];
+    const countTxt = shownCount === totalCount ? `${totalCount}` : `${shownCount} / ${totalCount}`;
+    trayRailTitle.innerHTML = `<span class="plate-dot" style="background:${meta.color}; width:8px; height:8px;"></span><span>${meta.label}</span><span class="tray-filter-count">${countTxt}</span>`;
+  }
+
   function openTrayRail(trayKey) {
     openTrayKey = trayKey;
-    const meta = TRAY_META[trayKey];
-    trayRailTitle.innerHTML = `<span class="plate-dot" style="background:${meta.color}; width:8px; height:8px;"></span><span>${meta.label}</span>`;
+    resetTrayFilter();
     trayRailBackdrop.classList.remove('closing-for-drag');
     trayRailBackdrop.classList.add('open');
     renderTrayRailContent(trayKey, true);
@@ -6362,15 +6600,50 @@
 
   function closeTrayRail() {
     openTrayKey = null;
+    resetTrayFilter();
     trayRailBackdrop.classList.remove('open', 'closing-for-drag');
   }
 
   function renderTrayRailContent(trayKey, animateStagger) {
-    const items = state.bons.filter(b => b.location === trayKey).slice().reverse();
+    const allItems = state.bons.filter(b => b.location === trayKey);
+    const q = trayFilter.query.trim().toLowerCase();
+
+    // Show/hide type chips cleanly: FAZIT chip only appears when tray has at least one summary bon
+    const hasSummary = allItems.some(b => b.type === 'summary');
+    const summaryChip = trayTypeChips.querySelector('[data-tf-type="summary"]');
+    if (summaryChip) summaryChip.style.display = hasSummary ? '' : 'none';
+
+    let items = allItems.filter(b => {
+      if (trayFilter.type !== 'all' && (b.type || 'work') !== trayFilter.type) return false;
+      if (trayFilter.onlyOpen && !isBonOpenInTray(b)) return false;
+      if (q) {
+        const hayParts = [b.title || '', `#${String(b.num).padStart(4, '0')}`];
+        (b.todos || []).forEach(t => hayParts.push(t.text || ''));
+        if (b.calcData && Array.isArray(b.calcData.lines)) {
+          b.calcData.lines.forEach(l => {
+            if (l.note) hayParts.push(l.note);
+            if (l.valText) hayParts.push(l.valText);
+          });
+        }
+        if (!hayParts.join(' ').toLowerCase().includes(q)) return false;
+      }
+      return true;
+    });
+
+    items = items.slice().sort((a, b) => {
+      const diff = (a.createdAt || 0) - (b.createdAt || 0);
+      return trayFilter.sortOrder === 'oldest' ? diff : -diff;
+    });
+
+    updateTrayRailTitle(trayKey, items.length, allItems.length);
     trayRailTrack.innerHTML = '';
 
-    if (!items.length) {
+    if (!allItems.length) {
       trayRailTrack.innerHTML = `<div class="tray-rail-empty">LEER — ZIEH EINEN BON HIER REIN</div>`;
+      return;
+    }
+    if (!items.length) {
+      trayRailTrack.innerHTML = `<div class="tray-rail-empty">KEINE TREFFER FÜR AKTUELLEN FILTER</div>`;
       return;
     }
 
@@ -6385,10 +6658,60 @@
       if (animateStagger) {
         setTimeout(() => {
           slot.classList.add('revealed');
-        }, 45 + idx * 55);
+        }, 40 + idx * 45);
       }
     });
   }
+
+  trayFilterSearch.addEventListener('input', () => {
+    trayFilter.query = trayFilterSearch.value;
+    trayFilterClear.classList.toggle('show', trayFilter.query.length > 0);
+    if (openTrayKey) renderTrayRailContent(openTrayKey, false);
+  });
+
+  trayFilterSearch.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      if (trayFilterSearch.value) {
+        trayFilterSearch.value = '';
+        trayFilter.query = '';
+        trayFilterClear.classList.remove('show');
+        if (openTrayKey) renderTrayRailContent(openTrayKey, false);
+      } else {
+        trayFilterSearch.blur();
+        closeTrayRail();
+      }
+    }
+  });
+
+  trayFilterClear.addEventListener('click', () => {
+    trayFilterSearch.value = '';
+    trayFilter.query = '';
+    trayFilterClear.classList.remove('show');
+    trayFilterSearch.focus();
+    if (openTrayKey) renderTrayRailContent(openTrayKey, false);
+  });
+
+  trayTypeChips.querySelectorAll('.tray-filter-chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      trayFilter.type = btn.dataset.tfType || 'all';
+      trayTypeChips.querySelectorAll('.tray-filter-chip').forEach(c => c.classList.toggle('active', c === btn));
+      if (openTrayKey) renderTrayRailContent(openTrayKey, false);
+    });
+  });
+
+  trayFilterOpenBtn.addEventListener('click', () => {
+    trayFilter.onlyOpen = !trayFilter.onlyOpen;
+    trayFilterOpenBtn.classList.toggle('active', trayFilter.onlyOpen);
+    if (openTrayKey) renderTrayRailContent(openTrayKey, false);
+  });
+
+  trayFilterSortBtn.addEventListener('click', () => {
+    trayFilter.sortOrder = trayFilter.sortOrder === 'newest' ? 'oldest' : 'newest';
+    trayFilterSortBtn.textContent = trayFilter.sortOrder === 'newest' ? '↓ NEUESTE' : '↑ ÄLTESTE';
+    trayFilterSortBtn.classList.toggle('active', trayFilter.sortOrder === 'oldest');
+    if (openTrayKey) renderTrayRailContent(openTrayKey, false);
+  });
 
   trayRailTrack.addEventListener('wheel', e => {
     if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
@@ -6480,6 +6803,29 @@
   let calcPendingOp = null;   // '+' | '-' | '*' | '/' | null
   let calcEntry = '0';        // Current typed string (German decimal comma)
   let calcResetEntry = true;  // Next digit starts fresh number
+  let tapeUndoStack = [];     // Snapshots for Backspace undo after operators / '='
+  let calcLcdFlash = '';      // Brief status indicator like 'CE' or 'UNDO'
+  let calcLcdFlashTimer = null;
+
+  function pushTapeSnapshot() {
+    tapeUndoStack.push({
+      tapeLines: tapeLines.map(l => ({ ...l })),
+      calcAcc,
+      calcPendingOp,
+      calcEntry,
+      calcResetEntry
+    });
+    if (tapeUndoStack.length > 40) tapeUndoStack.shift();
+  }
+
+  function flashCalcLcdStatus(label) {
+    calcLcdFlash = label;
+    clearTimeout(calcLcdFlashTimer);
+    calcLcdFlashTimer = setTimeout(() => {
+      calcLcdFlash = '';
+      renderTapeCalculator();
+    }, 650);
+  }
 
   // Kalkulation (EP / VK / Marge / Menge) state
   let kalkEditedOrder = [];   // Tracks last 2 user-edited keys among ['ep','vk','marge']
@@ -6625,13 +6971,14 @@
     calcPendingOp = null;
     calcEntry = '0';
     calcResetEntry = true;
+    tapeUndoStack = [];
     renderTapeCalculator();
   }
 
   function renderTapeCalculator() {
-    const opText = calcPendingOp
+    const opText = calcLcdFlash || (calcPendingOp
       ? `${formatDENumber(calcAcc || 0)} ${opSymbol(calcPendingOp)}`
-      : (calcAcc !== null ? 'SUMME' : 'BEREIT');
+      : (calcAcc !== null ? 'SUMME' : 'BEREIT'));
     calcLcdOp.textContent = opText;
     calcLcdVal.textContent = calcEntry;
 
@@ -6663,11 +7010,48 @@
       return;
     }
 
+    if (key === 'CE_OR_AC') {
+      // First press clears current typed entry (CE); second press clears everything (AC)
+      if (!calcResetEntry && calcEntry !== '0') {
+        calcEntry = '0';
+        calcResetEntry = true;
+        flashCalcLcdStatus('CE');
+        renderTapeCalculator();
+      } else {
+        resetTapeCalculator();
+        flashCalcLcdStatus('AC');
+        renderTapeCalculator();
+      }
+      return;
+    }
+
     if (key === 'BACKSPACE') {
-      if (calcResetEntry) return;
-      calcEntry = calcEntry.length > 1 ? calcEntry.slice(0, -1) : '0';
-      if (calcEntry === '-') calcEntry = '0';
-      renderTapeCalculator();
+      // 1. Actively typing digits -> delete digit by digit
+      if (!calcResetEntry && calcEntry !== '0') {
+        calcEntry = calcEntry.length > 1 ? calcEntry.slice(0, -1) : '0';
+        if (calcEntry === '-') calcEntry = '0';
+        if (calcEntry === '0') calcResetEntry = true;
+        renderTapeCalculator();
+        return;
+      }
+      // 2. Right after an operator, '=', '%', or VAT -> undo last committed step cleanly!
+      if (tapeUndoStack.length > 0) {
+        const prev = tapeUndoStack.pop();
+        tapeLines = prev.tapeLines;
+        calcAcc = prev.calcAcc;
+        calcPendingOp = prev.calcPendingOp;
+        calcEntry = prev.calcEntry;
+        calcResetEntry = prev.calcResetEntry;
+        flashCalcLcdStatus('UNDO');
+        renderTapeCalculator();
+        return;
+      }
+      // 3. Fallback: clear pending operator if any
+      if (calcPendingOp) {
+        calcPendingOp = null;
+        flashCalcLcdStatus('UNDO');
+        renderTapeCalculator();
+      }
       return;
     }
 
@@ -6688,6 +7072,7 @@
 
     // VAT +19% (Netto -> Brutto)
     if (key === 'VAT_ADD') {
+      pushTapeSnapshot();
       const base = (calcPendingOp && !calcResetEntry) ? applyBinaryOp(calcAcc, calcPendingOp, getCalcEntryNumber()) : (calcAcc !== null && calcResetEntry ? calcAcc : getCalcEntryNumber());
       if (calcAcc === null || !tapeLines.length) {
         tapeLines.push({ val: base, valText: formatDECurrency(base), op: '', note: 'Netto', isNeg: base < 0, isSub: false });
@@ -6709,6 +7094,7 @@
 
     // VAT ÷1,19 (Brutto -> Netto)
     if (key === 'VAT_SUB') {
+      pushTapeSnapshot();
       const base = (calcPendingOp && !calcResetEntry) ? applyBinaryOp(calcAcc, calcPendingOp, getCalcEntryNumber()) : (calcAcc !== null && calcResetEntry ? calcAcc : getCalcEntryNumber());
       if (calcAcc === null || !tapeLines.length) {
         tapeLines.push({ val: base, valText: formatDECurrency(base), op: '', note: 'Brutto', isNeg: base < 0, isSub: false });
@@ -6730,6 +7116,7 @@
 
     // Smart Sales Percentage (e.g. 1200 - 15% - 3%)
     if (key === 'PCT') {
+      pushTapeSnapshot();
       const pctVal = getCalcEntryNumber();
       if (calcAcc !== null && calcPendingOp) {
         if (calcPendingOp === '+' || calcPendingOp === '-') {
@@ -6791,6 +7178,7 @@
 
     // Operators: + - * /
     if (['+', '-', '*', '/'].includes(key)) {
+      pushTapeSnapshot();
       const cur = getCalcEntryNumber();
       if (calcAcc === null) {
         calcAcc = cur;
@@ -6816,6 +7204,7 @@
 
     // Equals / Subtotal
     if (key === '=') {
+      if ((calcAcc !== null && calcPendingOp) || (calcAcc === null && !calcResetEntry)) pushTapeSnapshot();
       const cur = getCalcEntryNumber();
       if (calcAcc !== null && calcPendingOp) {
         const next = applyBinaryOp(calcAcc, calcPendingOp, cur);
@@ -6848,8 +7237,14 @@
     }
   }
 
-  calcKeypad.querySelectorAll('.calc-key').forEach(btn => {
-    btn.addEventListener('click', () => handleTapeKey(btn.dataset.ck));
+  [calcKeypadTop, calcKeypad].forEach(pad => {
+    if (!pad) return;
+    pad.querySelectorAll('.calc-key').forEach(btn => {
+      btn.addEventListener('click', () => {
+        handleTapeKey(btn.dataset.ck);
+        btn.blur();
+      });
+    });
   });
 
   /* ---------- SALES KALKULATION (EP / VK / MARGE / MENGE) ---------- */
@@ -7221,6 +7616,7 @@
   function openQrZoomModal(bonId) {
     const bon = state.bons.find(b => b.id === bonId);
     if (!bon) return;
+    qrZoomModal.dataset.bonId = bonId;
     qrZoomFrame.innerHTML = QR.toSVG(formatBonForQr(bon), 3, '#111214');
     qrZoomTitle.textContent = `#${String(bon.num).padStart(4, '0')} · ${bon.title}`;
     qrZoomModal.classList.add('open');
@@ -7228,6 +7624,7 @@
 
   function closeQrZoomModal() {
     qrZoomModal.classList.remove('open');
+    delete qrZoomModal.dataset.bonId;
   }
 
   qrZoomClose.addEventListener('click', closeQrZoomModal);
@@ -7538,11 +7935,12 @@
         }
       }
 
-      // 4) Bottom TSE-QR Footer
+      // 4) Bottom Oldschool Code-128 Barcode + Single-Line Footer
       const tseDividerY = y + 6;
-      const qrBoxTopY = tseDividerY + 12;
-      const qrBoxSize = 96;
-      const paperH = qrBoxTopY + qrBoxSize + 14;
+      const bcTopY = tseDividerY + 12;
+      const bcH = 38;
+      const metaY = bcTopY + bcH + 14;
+      const paperH = metaY + 12;
       const toothH = 7;
 
       const canvas = document.createElement('canvas');
@@ -7738,7 +8136,7 @@
         }
       });
 
-      // Draw TSE-QR Footer divider
+      // Draw Oldschool Code-128 Barcode Footer divider
       ctx.save();
       ctx.strokeStyle = ruleCol;
       ctx.setLineDash([4, 3]);
@@ -7749,69 +8147,40 @@
       ctx.stroke();
       ctx.restore();
 
-      // Draw real pixel-crisp QR Code on left
-      const qrMatrix = QR.encodeMatrix(formatBonForQr(bon));
-      const qrN = qrMatrix.length;
-      const qrQuiet = 2;
-      const qrPad = 4;
-      const qx = ox + padX;
-      const qy = oy + qrBoxTopY;
-
+      // White crisp barcode strip with proper quiet zones
+      const bcX = ox + padX;
+      const bcY = oy + bcTopY;
       ctx.save();
       ctx.fillStyle = '#ffffff';
-      ctx.fillRect(qx, qy, qrBoxSize, qrBoxSize);
-      ctx.strokeStyle = 'rgba(30,31,34,0.22)';
+      ctx.fillRect(bcX, bcY, innerW, bcH);
+      ctx.strokeStyle = isSummary ? 'rgba(140,98,34,0.28)' : 'rgba(30,31,34,0.16)';
       ctx.lineWidth = 1;
-      ctx.strokeRect(qx, qy, qrBoxSize, qrBoxSize);
+      ctx.strokeRect(bcX, bcY, innerW, bcH);
 
-      const cell = (qrBoxSize - qrPad * 2) / (qrN + qrQuiet * 2);
+      const bcWidths = CODE128.encodeWidths(getBonBarcodeText(bon));
+      const bcQuiet = 8;
+      let bcTotalMod = bcQuiet * 2;
+      for (let i = 0; i < bcWidths.length; i++) bcTotalMod += Number(bcWidths[i]);
+      const modW = innerW / bcTotalMod;
+      let mxPos = bcX + bcQuiet * modW;
       ctx.fillStyle = isSummary ? '#2b1e0c' : '#111214';
-      for (let r = 0; r < qrN; r++) {
-        for (let c = 0; c < qrN; c++) {
-          if (qrMatrix[r][c]) {
-            const px = qx + qrPad + (c + qrQuiet) * cell;
-            const py = qy + qrPad + (r + qrQuiet) * cell;
-            ctx.fillRect(px, py, Math.ceil(cell * 10) / 10, Math.ceil(cell * 10) / 10);
-          }
+      for (let i = 0; i < bcWidths.length; i++) {
+        const mw = Number(bcWidths[i]) * modW;
+        if ((i & 1) === 0) {
+          ctx.fillRect(mxPos, bcY + 4, Math.max(0.6, mw), bcH - 8);
         }
+        mxPos += mw;
       }
       ctx.restore();
 
-      // Draw Belegdaten on right side next to QR
-      const mx = qx + qrBoxSize + 12;
-      const mr = ox + paperW - padX;
-      let my = qy + 22;
-      const metaRows = [
-        ['BELEG-NR:', `#${String(bon.num).padStart(4, '0')}`],
-        ['DATUM:', formatDateShortDE(bon.createdAt)],
-        ['ZEIT:', formatTimeHM(bon.createdAt)]
-      ];
-      metaRows.forEach(([lbl, val]) => {
-        ctx.font = `600 9.5px ${fontMono}`;
-        ctx.fillStyle = inkMuted;
-        ctx.textAlign = 'left';
-        ctx.fillText(lbl, mx, my);
-        ctx.font = `800 9.5px ${fontMono}`;
-        ctx.fillStyle = inkMain;
-        ctx.textAlign = 'right';
-        ctx.fillText(val, mr, my);
-        my += 18;
-      });
-
+      // Compact single-line oldschool receipt metadata
+      const metaLine = `#${String(bon.num).padStart(4, '0')} · ${formatDateShortDE(bon.createdAt)} · ${formatTimeHM(bon.createdAt)} · TSE OK`;
       ctx.save();
-      ctx.strokeStyle = ruleCol;
-      ctx.setLineDash([1.5, 2.5]);
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(mx, my - 6);
-      ctx.lineTo(mr, my - 6);
-      ctx.stroke();
+      ctx.font = `700 8.8px ${fontMono}`;
+      ctx.fillStyle = isSummary ? '#6b4e1e' : inkMuted;
+      ctx.textAlign = 'center';
+      ctx.fillText(metaLine, ox + paperW / 2, oy + metaY);
       ctx.restore();
-
-      ctx.font = `800 9px ${fontMono}`;
-      ctx.fillStyle = isSummary ? '#7c5820' : '#4f4d46';
-      ctx.textAlign = 'left';
-      ctx.fillText('TSE-SIGN: OK', mx, my + 8);
 
       canvas.toBlob(blob => {
         if (blob) resolve(blob);
@@ -7897,6 +8266,12 @@
       ta.remove();
       showGlobalToast('Text kopiert');
     }
+  });
+
+  expShowQrBtn.addEventListener('click', () => {
+    const id = exportTargetBonId;
+    closeBonExportMenu();
+    if (id) openQrZoomModal(id);
   });
 
   window.addEventListener('pointerdown', e => {
@@ -8734,7 +9109,7 @@
         handleTapeKey('PCT');
         return;
       }
-      if (e.key === 'Enter' || e.key === '=') {
+      if (e.key === 'Enter' || e.code === 'NumpadEnter' || e.key === '=') {
         e.preventDefault();
         handleTapeKey('=');
         return;
@@ -8744,9 +9119,9 @@
         handleTapeKey('BACKSPACE');
         return;
       }
-      if (e.key === 'Delete') {
+      if (e.key === 'Delete' || e.key === 'Clear' || e.code === 'NumLock') {
         e.preventDefault();
-        handleTapeKey('AC');
+        handleTapeKey('CE_OR_AC');
         return;
       }
     }
