@@ -2327,18 +2327,7 @@
     color: #f9e6ba;
   }
 
-  .notify-sw-select {
-    background: rgba(0, 0, 0, 0.35);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 6px;
-    color: #f4f1e8;
-    font-family: var(--font-mono);
-    font-size: 10px;
-    font-weight: 700;
-    padding: 4px 6px;
-    outline: none;
-    color-scheme: dark;
-  }
+
 
   /* =========================================================
      RESPONSIVE MOBILE OPTIMIZATION (COMPACT TRAYS & SPIKE)
@@ -2760,11 +2749,11 @@
     </div>
   </div>
 
-  <!-- MACOS NOTIFICATIONS & DOCK BADGE MODAL -->
+  <!-- MACOS NOTIFICATIONS & DOCK BADGE MODAL (DESK ONLY) -->
   <div id="notify-modal" class="modal-backdrop">
     <div class="archive-panel">
       <div class="arch-top">
-        <div class="tray-rail-title">MITTEILUNGEN &amp; DOCK</div>
+        <div class="tray-rail-title">DESK-MITTEILUNGEN</div>
         <button type="button" class="tray-rail-close" id="notify-close" aria-label="Schließen">×</button>
       </div>
 
@@ -2785,9 +2774,9 @@
             <div class="notify-row-info">
               <div class="notify-row-title">
                 <span>Roter Dock-Badge</span>
-                <span class="notify-pill-badge" id="notify-open-pill">0 offen</span>
+                <span class="notify-pill-badge" id="notify-open-pill">0 auf dem Desk</span>
               </div>
-              <div class="notify-row-sub">Zähler direkt am macOS-Dock-Icon</div>
+              <div class="notify-row-sub">Zählt nur Bons direkt auf dem Desk</div>
             </div>
             <button type="button" class="notify-switch" id="toggle-dock-badge" aria-label="Roter Dock-Badge"></button>
           </div>
@@ -2795,7 +2784,7 @@
           <div class="notify-row">
             <div class="notify-row-info">
               <div class="notify-row-title">macOS-Banner</div>
-              <div class="notify-row-sub">Zeigt offene Tasks per System-Mitteilung</div>
+              <div class="notify-row-sub">Erinnert nur an offene Desk-Bons</div>
             </div>
             <button type="button" class="notify-switch" id="toggle-banner-notify" aria-label="macOS-Banner"></button>
           </div>
@@ -2816,41 +2805,17 @@
 
             <div id="notify-interval-panel" style="display:none;">
               <div class="notify-interval-row" id="notify-interval-row">
-                <button type="button" class="notify-int-btn" data-int="30">30m</button>
                 <button type="button" class="notify-int-btn" data-int="60">1h</button>
                 <button type="button" class="notify-int-btn" data-int="120">2h</button>
                 <button type="button" class="notify-int-btn" data-int="180">3h</button>
+                <button type="button" class="notify-int-btn" data-int="240">4h</button>
               </div>
             </div>
-          </div>
-
-          <div class="notify-row">
-            <div class="notify-row-info">
-              <div class="notify-row-title">Stoppuhr-Stupser</div>
-              <div class="notify-row-sub">Erinnert, falls eine Uhr durchläuft</div>
-            </div>
-            <div style="display:flex; align-items:center; gap:7px;">
-              <select class="notify-sw-select" id="notify-sw-min" aria-label="Stoppuhr-Limit">
-                <option value="30">30m</option>
-                <option value="60">60m</option>
-                <option value="90">90m</option>
-                <option value="120">2h</option>
-              </select>
-              <button type="button" class="notify-switch" id="toggle-sw-alert" aria-label="Stoppuhr-Erinnerung"></button>
-            </div>
-          </div>
-
-          <div class="notify-row">
-            <div class="notify-row-info">
-              <div class="notify-row-title">Notiz-Korb mitzählen</div>
-              <div class="notify-row-sub">Sonst nur Desk, WIP &amp; To-Do</div>
-            </div>
-            <button type="button" class="notify-switch" id="toggle-include-notes" aria-label="Notiz-Korb mitzählen"></button>
           </div>
         </div>
 
         <div class="backup-note">
-          Läuft 100 % lokal solange Print-O-Mat geöffnet ist (auch im Hintergrund oder per ⌘H ausgeblendet). Wenn 0 Tasks offen sind, bleibt es ruhig.
+          Zählt und meldet ausschließlich Bons, die direkt auf dem Desk liegen — alles in den Ablagekörben bleibt außen vor. Ist der Desk frei, bleibt es komplett ruhig.
         </div>
 
         <div class="backup-toast" id="notify-toast"></div>
@@ -2916,12 +2881,9 @@
     return {
       enabled: false,
       dockBadge: true,
-      includeNotes: false,
       mode: 'times',
-      times: ['09:00', '13:00', '16:30'],
-      intervalMin: 120,
-      stopwatchAlert: true,
-      stopwatchMin: 60
+      times: ['09:00', '14:00'],
+      intervalMin: 120
     };
   }
 
@@ -2934,12 +2896,9 @@
     return {
       enabled: !!raw.enabled,
       dockBadge: typeof raw.dockBadge === 'boolean' ? raw.dockBadge : def.dockBadge,
-      includeNotes: !!raw.includeNotes,
       mode: raw.mode === 'interval' ? 'interval' : 'times',
       times: validTimes,
-      intervalMin: [30, 60, 120, 180].includes(Number(raw.intervalMin)) ? Number(raw.intervalMin) : def.intervalMin,
-      stopwatchAlert: typeof raw.stopwatchAlert === 'boolean' ? raw.stopwatchAlert : def.stopwatchAlert,
-      stopwatchMin: [30, 60, 90, 120].includes(Number(raw.stopwatchMin)) ? Number(raw.stopwatchMin) : def.stopwatchMin
+      intervalMin: [60, 120, 180, 240].includes(Number(raw.intervalMin)) ? Number(raw.intervalMin) : def.intervalMin
     };
   }
 
@@ -3049,9 +3008,6 @@
   const notifyNewTime = document.getElementById('notify-new-time');
   const notifyAddTimeBtn = document.getElementById('notify-add-time-btn');
   const notifyIntervalRow = document.getElementById('notify-interval-row');
-  const notifySwMinSelect = document.getElementById('notify-sw-min');
-  const toggleSwAlert = document.getElementById('toggle-sw-alert');
-  const toggleIncludeNotes = document.getElementById('toggle-include-notes');
   const notifyToast = document.getElementById('notify-toast');
 
   const muteBtn = document.getElementById('mute-btn');
@@ -5137,11 +5093,10 @@
   });
 
   /* =========================================================
-     MACOS DESKTOP NOTIFICATIONS & DOCK ICON BADGE ENGINE
+     MACOS DESKTOP NOTIFICATIONS & DOCK ICON BADGE (DESK ONLY)
      ========================================================= */
   const supportsNotifications = typeof window.Notification === 'function';
   const supportsAppBadge = typeof navigator.setAppBadge === 'function';
-  let swAlertCountByBon = {}; // { [bonId]: lastTriggeredMultiplier }
 
   function loadNotifyLog() {
     const today = toISODate(new Date());
@@ -5165,37 +5120,20 @@
     try { localStorage.setItem(NOTIFY_LOG_KEY, JSON.stringify(log)); } catch (_) {}
   }
 
-  function getOpenTaskStats() {
-    const includeNotes = !!(state.notify && state.notify.includeNotes);
-    let desk = 0, wip = 0, todo = 0, note = 0, openSubTodos = 0;
-
-    state.bons.forEach(b => {
-      if (b.type === 'summary' || b.location === 'spike' || b.location === 'printing') return;
-      if (b.location === 'desk') desk++;
-      else if (b.location === 'wip') wip++;
-      else if (b.location === 'todo') todo++;
-      else if (b.location === 'note') {
-        if (!includeNotes) return;
-        note++;
-      } else {
-        return;
-      }
-      openSubTodos += (b.todos || []).filter(t => !t.done).length;
-    });
-
-    const total = desk + wip + todo + note;
-    return { total, desk, wip, todo, note, openSubTodos };
+  // Strictly only work bons lying directly on the Desk — all trays & spike are ignored
+  function getDeskOpenBons() {
+    return state.bons.filter(b => b.location === 'desk' && b.type !== 'summary');
   }
 
   function updateAppBadge() {
-    const stats = getOpenTaskStats();
+    const count = getDeskOpenBons().length;
     if (notifyOpenPill) {
-      notifyOpenPill.textContent = `${stats.total} offen`;
+      notifyOpenPill.textContent = `${count} auf dem Desk`;
     }
     if (!supportsAppBadge) return;
     try {
-      if (state.notify && state.notify.dockBadge && stats.total > 0) {
-        navigator.setAppBadge(stats.total).catch(() => {});
+      if (state.notify && state.notify.dockBadge && count > 0) {
+        navigator.setAppBadge(count).catch(() => {});
       } else if (typeof navigator.clearAppBadge === 'function') {
         navigator.clearAppBadge().catch(() => {});
       } else {
@@ -5206,7 +5144,7 @@
 
   function getNotificationPermission() {
     if (!supportsNotifications) return 'unsupported';
-    return Notification.permission; // 'default' | 'granted' | 'denied'
+    return Notification.permission;
   }
 
   function requestNotificationPermission() {
@@ -5229,7 +5167,7 @@
       body,
       icon: './icon-192.png',
       badge: './icon-192.png',
-      tag: tag || 'printomat-reminder',
+      tag: tag || 'printomat-desk',
       renotify: true
     };
     try {
@@ -5240,7 +5178,6 @@
       };
       return true;
     } catch (_) {
-      // Fallback for mobile Chromium PWAs where Notification constructor requires SW
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.ready
           .then(reg => reg.showNotification(title, opts))
@@ -5251,88 +5188,61 @@
     }
   }
 
-  function buildOpenTasksSummaryMessage() {
-    const s = getOpenTaskStats();
-    if (s.total === 0) {
+  function buildDeskNotificationMessage() {
+    const deskBons = getDeskOpenBons();
+    const count = deskBons.length;
+    if (count === 0) {
       return {
-        title: 'Alles erledigt!',
-        body: 'Keine offenen Tasks auf dem Desk oder in den Körben.'
+        title: 'Desk ist frei',
+        body: 'Aktuell liegen keine offenen Bons auf dem Schreibtisch.'
       };
     }
-    const title = s.total === 1 ? '1 offener Task heute' : `${s.total} offene Tasks heute`;
-    const parts = [];
-    if (s.desk > 0) parts.push(`${s.desk} auf dem Desk`);
-    if (s.wip > 0) parts.push(`${s.wip} in Arbeit`);
-    if (s.todo > 0) parts.push(`${s.todo} im To-Do-Korb`);
-    if (s.note > 0) parts.push(`${s.note} Notiz${s.note === 1 ? '' : 'en'}`);
-    let body = parts.join(' · ');
-    if (s.openSubTodos > 0) {
-      body += ` (${s.openSubTodos} offene${s.openSubTodos === 1 ? 'r Punkt' : ' Punkte'})`;
-    }
-    return { title, body };
+    const title = count === 1 ? '1 offener Bon auf dem Desk' : `${count} offene Bons auf dem Desk`;
+    const preview = deskBons.slice(0, 3).map(b => b.title);
+    if (count > 3) preview.push(`+${count - 3} weitere`);
+    return {
+      title,
+      body: preview.join(' · ')
+    };
   }
 
   function checkScheduledNotifications() {
     const cfg = state.notify;
-    if (!cfg) return;
+    if (!cfg || !cfg.enabled) return;
     if (!supportsNotifications || Notification.permission !== 'granted') return;
+
+    const deskBons = getDeskOpenBons();
+    if (deskBons.length === 0) return;
 
     const now = new Date();
     const nowMs = now.getTime();
-    const stats = getOpenTaskStats();
+    const log = loadNotifyLog();
 
-    // 1. Scheduled open-task reminders
-    if (cfg.enabled && stats.total > 0) {
-      const log = loadNotifyLog();
-
-      if (cfg.mode === 'times') {
-        let changed = false;
-        for (const hhmm of (cfg.times || [])) {
-          if (log.firedTimes.includes(hhmm)) continue;
-          const [hh, mm] = hhmm.split(':').map(Number);
-          const target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hh, mm, 0, 0).getTime();
-          const diff = nowMs - target;
-          // 10-minute grace window handles macOS/Safari background timer throttling cleanly
-          if (diff >= 0 && diff <= 10 * 60 * 1000) {
-            const msg = buildOpenTasksSummaryMessage();
-            dispatchSystemNotification(msg.title, msg.body, `printomat-time-${hhmm}`);
-            log.firedTimes.push(hhmm);
-            changed = true;
-            break;
-          }
-        }
-        if (changed) saveNotifyLog(log);
-      } else if (cfg.mode === 'interval') {
-        const intervalMs = (cfg.intervalMin || 120) * 60 * 1000;
-        if (nowMs - log.lastIntervalAt >= intervalMs) {
-          const msg = buildOpenTasksSummaryMessage();
-          dispatchSystemNotification(msg.title, msg.body, 'printomat-interval');
-          log.lastIntervalAt = nowMs;
-          saveNotifyLog(log);
+    if (cfg.mode === 'times') {
+      let changed = false;
+      for (const hhmm of (cfg.times || [])) {
+        if (log.firedTimes.includes(hhmm)) continue;
+        const [hh, mm] = hhmm.split(':').map(Number);
+        const target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hh, mm, 0, 0).getTime();
+        const diff = nowMs - target;
+        // 10-minute grace window handles macOS/Safari background timer throttling cleanly
+        if (diff >= 0 && diff <= 10 * 60 * 1000) {
+          const msg = buildDeskNotificationMessage();
+          dispatchSystemNotification(msg.title, msg.body, `printomat-time-${hhmm}`);
+          log.firedTimes.push(hhmm);
+          changed = true;
+          break;
         }
       }
-    }
-
-    // 2. Long-running stopwatch reminder
-    if (cfg.stopwatchAlert) {
-      const limitMs = (cfg.stopwatchMin || 60) * 60 * 1000;
-      state.bons.forEach(b => {
-        if (!b.timerStartedAt) {
-          delete swAlertCountByBon[b.id];
-          return;
-        }
-        const runMs = Math.max(0, nowMs - b.timerStartedAt);
-        const mult = Math.floor(runMs / limitMs);
-        if (mult >= 1 && (swAlertCountByBon[b.id] || 0) < mult) {
-          swAlertCountByBon[b.id] = mult;
-          const runMin = Math.round(runMs / 60000);
-          dispatchSystemNotification(
-            `⏱ Stoppuhr läuft seit ${formatDuration(runMin)}`,
-            `„${b.title}“ läuft noch — noch dran oder pausieren?`,
-            `printomat-sw-${b.id}`
-          );
-        }
-      });
+      if (changed) saveNotifyLog(log);
+    } else if (cfg.mode === 'interval') {
+      const intervalMs = (cfg.intervalMin || 120) * 60 * 1000;
+      if (nowMs - log.lastIntervalAt >= intervalMs) {
+        const msg = buildDeskNotificationMessage();
+        dispatchSystemNotification(msg.title, msg.body, 'printomat-interval');
+        log.lastIntervalAt = nowMs;
+        saveNotifyLog(log);
+      }
     }
   }
 
@@ -5346,13 +5256,13 @@
   function syncNotifyUI() {
     const cfg = state.notify || defaultNotifyConfig();
     const perm = getNotificationPermission();
-    const stats = getOpenTaskStats();
+    const count = getDeskOpenBons().length;
 
-    notifyOpenPill.textContent = `${stats.total} offen`;
+    notifyOpenPill.textContent = `${count} auf dem Desk`;
 
     // Corner bell dot indicator
     notifyBtn.classList.remove('notify-active', 'notify-pending');
-    if ((cfg.enabled || cfg.stopwatchAlert) && perm === 'granted') {
+    if (cfg.enabled && perm === 'granted') {
       notifyBtn.classList.add('notify-active');
     } else if (cfg.enabled && perm !== 'granted') {
       notifyBtn.classList.add('notify-pending');
@@ -5369,7 +5279,7 @@
         ? (cfg.mode === 'times'
             ? `Aktiv (${cfg.times.length} Uhrzeit${cfg.times.length === 1 ? '' : 'en'})`
             : `Aktiv (alle ${formatDuration(cfg.intervalMin)})`)
-        : 'Banner pausiert — per Schalter aktivierbar';
+        : 'Banner aus — Dock-Badge läuft weiter';
       notifyActionBtn.textContent = 'TEST';
       notifyActionBtn.style.display = 'inline-block';
     } else if (perm === 'denied') {
@@ -5392,9 +5302,6 @@
     // Switches
     toggleDockBadge.classList.toggle('on', !!cfg.dockBadge);
     toggleBannerNotify.classList.toggle('on', !!cfg.enabled);
-    toggleSwAlert.classList.toggle('on', !!cfg.stopwatchAlert);
-    toggleIncludeNotes.classList.toggle('on', !!cfg.includeNotes);
-    notifySwMinSelect.value = String(cfg.stopwatchMin || 60);
 
     // Schedule box
     notifyScheduleBox.classList.toggle('dimmed', !cfg.enabled);
@@ -5448,7 +5355,7 @@
   notifyActionBtn.addEventListener('click', async () => {
     const perm = getNotificationPermission();
     if (perm === 'granted') {
-      const msg = buildOpenTasksSummaryMessage();
+      const msg = buildDeskNotificationMessage();
       dispatchSystemNotification(msg.title, msg.body, 'printomat-test');
       flashNotifyToast('Test-Mitteilung gesendet');
       return;
@@ -5457,8 +5364,8 @@
     if (res === 'granted') {
       state.notify.enabled = true;
       saveState();
-      const msg = buildOpenTasksSummaryMessage();
-      dispatchSystemNotification('TASK PRINT-O-MAT bereit', msg.title + (msg.body ? ` · ${msg.body}` : ''), 'printomat-ready');
+      const msg = buildDeskNotificationMessage();
+      dispatchSystemNotification(msg.title, msg.body, 'printomat-ready');
       flashNotifyToast('Mitteilungen aktiviert!');
     } else {
       flashNotifyToast('Bitte in den macOS-Einstellungen erlauben');
@@ -5496,7 +5403,6 @@
         return;
       }
       state.notify.enabled = true;
-      // Reset interval timer start when turning on
       const log = loadNotifyLog();
       log.lastIntervalAt = Date.now();
       saveNotifyLog(log);
@@ -5506,29 +5412,6 @@
     }
     saveState();
     syncNotifyUI();
-  });
-
-  toggleSwAlert.addEventListener('click', async () => {
-    if (!state.notify.stopwatchAlert && getNotificationPermission() === 'default') {
-      await requestNotificationPermission();
-    }
-    state.notify.stopwatchAlert = !state.notify.stopwatchAlert;
-    saveState();
-    syncNotifyUI();
-  });
-
-  notifySwMinSelect.addEventListener('change', () => {
-    state.notify.stopwatchMin = Number(notifySwMinSelect.value) || 60;
-    swAlertCountByBon = {};
-    saveState();
-    syncNotifyUI();
-  });
-
-  toggleIncludeNotes.addEventListener('click', () => {
-    state.notify.includeNotes = !state.notify.includeNotes;
-    saveState();
-    syncNotifyUI();
-    updateAppBadge();
   });
 
   modeTimesBtn.addEventListener('click', () => {
