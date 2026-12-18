@@ -423,6 +423,23 @@
     transform: translateY(1px);
   }
 
+  .printer-chassis.calc-drop-hover {
+    box-shadow:
+      0 26px 46px -8px rgba(0, 0, 0, 0.78),
+      0 0 0 2px rgba(235, 190, 102, 0.85),
+      0 0 28px rgba(235, 190, 102, 0.35),
+      inset 0 2px 0 rgba(255, 253, 247, 0.88);
+    transform: scale(1.025);
+  }
+
+  #composer-card.calc-drop-hover {
+    box-shadow:
+      0 28px 56px -10px rgba(0, 0, 0, 0.72),
+      0 0 0 2px rgba(235, 190, 102, 0.9),
+      0 0 26px rgba(235, 190, 102, 0.32),
+      inset 0 1px 0 rgba(255,255,255,0.9);
+  }
+
   .printer-chassis.vibrating {
     animation: printerVibe 0.085s steps(2) infinite;
   }
@@ -1524,6 +1541,89 @@
     color: #16171a;
   }
 
+  .bon-title-edit {
+    width: 100%;
+    border: 1px solid rgba(30, 31, 34, 0.36);
+    background: #fffdf8;
+    border-radius: 3px;
+    padding: 3px 5px;
+    margin-bottom: 7px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 800;
+    color: #16171a;
+    outline: none;
+    position: relative;
+    z-index: 7;
+  }
+
+  .bon-add-todo-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 4px;
+    height: 21px;
+    opacity: 0;
+    transition: opacity 0.16s ease;
+    position: relative;
+    z-index: 6;
+  }
+
+  .bon-wrapper:hover .bon-add-todo-row,
+  .tray-rail-slot:hover .bon-add-todo-row,
+  .bon-add-todo-row:focus-within {
+    opacity: 1;
+  }
+
+  @media (hover: none) {
+    .bon-add-todo-row { opacity: 0.58; }
+  }
+
+  .bon-add-todo-input {
+    flex: 1;
+    min-width: 0;
+    height: 20px;
+    border: none;
+    border-bottom: 1px dashed rgba(30, 31, 34, 0.25);
+    background: transparent;
+    padding: 1px 3px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: #1e1f22;
+    outline: none;
+  }
+
+  .bon-add-todo-input:focus {
+    border-bottom-color: #1e1f22;
+    background: rgba(255, 255, 255, 0.55);
+  }
+
+  .bon-add-todo-input::placeholder {
+    color: #9b978d;
+    font-size: 9.5px;
+  }
+
+  .bon-add-todo-btn {
+    width: 19px;
+    height: 19px;
+    padding: 0;
+    border: 1px solid rgba(30, 31, 34, 0.22);
+    border-radius: 3px;
+    background: rgba(255, 253, 248, 0.8);
+    color: #2b2c30;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .bon-add-todo-btn:hover {
+    background: #1c1e22;
+    color: #faf8f2;
+  }
+
   .bon-divider {
     border: none;
     border-top: 1px dashed var(--paper-line);
@@ -2083,6 +2183,19 @@
 
   .sum-entries { margin: 7px 0; }
   .sum-entry { margin-bottom: 7px; }
+  .sum-day-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 9.5px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    color: #7a5216;
+    border-bottom: 1px solid rgba(140, 98, 34, 0.25);
+    padding-bottom: 2px;
+    margin: 7px 0 4px;
+  }
+  .sum-day-head:first-child { margin-top: 2px; }
 
   .sum-entry-head {
     display: flex;
@@ -2719,12 +2832,12 @@
   .arch-date-nav {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 5px;
   }
 
   .arch-nav-btn {
-    width: 30px;
-    height: 30px;
+    width: 28px;
+    height: 28px;
     border-radius: 7px;
     border: 1px solid rgba(255,255,255,0.12);
     background: rgba(255,255,255,0.05);
@@ -2734,9 +2847,32 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 0;
   }
 
-  .arch-nav-btn:hover { background: rgba(255,255,255,0.11); }
+  .arch-nav-btn:hover:not(:disabled) { background: rgba(255,255,255,0.11); }
+  .arch-nav-btn:disabled { opacity: 0.28; cursor: not-allowed; }
+
+  .arch-search-wrap {
+    position: relative;
+    margin: 10px 16px 0;
+  }
+
+  .arch-date-tag {
+    display: inline-block;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: rgba(230, 232, 238, 0.72);
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 3px;
+    padding: 1px 4px;
+    margin-right: 5px;
+    vertical-align: middle;
+    cursor: pointer;
+  }
+
+  .arch-date-tag:hover { color: #fff; background: rgba(255, 255, 255, 0.16); }
 
   .arch-date-input {
     background: rgba(0, 0, 0, 0.28);
@@ -3014,6 +3150,11 @@
 
   .arch-print-summary-btn:hover { filter: brightness(1.07); }
   .arch-print-summary-btn:active { transform: scale(0.98); }
+
+  .arch-print-summary-btn.week {
+    background: linear-gradient(135deg, #c9c3b4 0%, #9b9482 100%);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+  }
 
   .arch-print-summary-btn:disabled {
     opacity: 0.38;
@@ -3878,11 +4019,18 @@
     <div class="archive-panel">
       <div class="arch-top">
         <div class="arch-date-nav">
-          <button type="button" class="arch-nav-btn" id="arch-prev" aria-label="Vorheriger Tag">‹</button>
+          <button type="button" class="arch-nav-btn" id="arch-jump-prev" title="Vorheriger Tag mit Bons" aria-label="Vorheriger Tag mit Bons">«</button>
+          <button type="button" class="arch-nav-btn" id="arch-prev" title="Vorheriger Tag" aria-label="Vorheriger Tag">‹</button>
           <input type="date" class="arch-date-input" id="arch-date" />
-          <button type="button" class="arch-nav-btn" id="arch-next" aria-label="Nächster Tag">›</button>
+          <button type="button" class="arch-nav-btn" id="arch-next" title="Nächster Tag" aria-label="Nächster Tag">›</button>
+          <button type="button" class="arch-nav-btn" id="arch-jump-next" title="Nächster Tag mit Bons" aria-label="Nächster Tag mit Bons">»</button>
         </div>
         <button type="button" class="tray-rail-close" id="arch-close" aria-label="Schließen">×</button>
+      </div>
+
+      <div class="arch-search-wrap">
+        <input type="text" id="arch-search" class="tray-filter-search" placeholder="Gesamten Spieß suchen (Titel, To-do, #Nr.)..." autocomplete="off" />
+        <button type="button" id="arch-search-clear" class="tray-filter-clear" aria-label="Suche leeren">×</button>
       </div>
 
       <div class="arch-stats">
@@ -3915,7 +4063,8 @@
       </div>
 
       <div class="arch-footer">
-        <button type="button" class="arch-print-summary-btn" id="arch-print-btn">★ TAGESBON DRUCKEN</button>
+        <button type="button" class="arch-print-summary-btn" id="arch-print-btn">★ TAGESBON</button>
+        <button type="button" class="arch-print-summary-btn week" id="arch-print-week-btn">★ WOCHENBON</button>
       </div>
     </div>
   </div>
@@ -4066,6 +4215,9 @@
     <button type="button" class="export-menu-item" id="exp-show-qr">
       <span>▦</span><span>QR-Code anzeigen</span>
     </button>
+    <button type="button" class="export-menu-item" id="exp-load-calc" style="display:none;">
+      <span>↩</span><span>In Rechner laden</span>
+    </button>
   </div>
 
   <!-- GLOBAL FLOATING TOAST -->
@@ -4126,6 +4278,10 @@
   const FS_IDB_STORE = 'handles';
   const FS_IDB_KEY = 'autosave_file';
 
+  const TEX_IDB_NAME = 'bondesk_cache_db';
+  const TEX_IDB_STORE = 'textures';
+  const TEX_CACHE_VERSION = 'v15_relief_1';
+
   const TRAY_META = {
     wip:  { label: 'WORK IN PROGRESS', color: '#e59c2e' },
     todo: { label: 'TO-DO',            color: '#4c8fe3' },
@@ -4182,6 +4338,8 @@
   let activePrint = null;
   let openTrayKey = null;
   let editingTimeBonId = null;
+  let editingTitleBonId = null;
+  let lastTitleTap = { id: null, time: 0 };
 
   const supportsFS = typeof window.showSaveFilePicker === 'function' && typeof window.showOpenFilePicker === 'function';
   let fsFileHandle = null;
@@ -4238,6 +4396,7 @@
   const expSaveImgBtn = document.getElementById('exp-save-img');
   const expCopyTxtBtn = document.getElementById('exp-copy-txt');
   const expShowQrBtn = document.getElementById('exp-show-qr');
+  const expLoadCalcBtn = document.getElementById('exp-load-calc');
   const globalToastEl = document.getElementById('global-toast');
   const qrZoomModal = document.getElementById('qr-zoom-modal');
   const qrZoomClose = document.getElementById('qr-zoom-close');
@@ -4268,14 +4427,19 @@
 
   const archiveModal = document.getElementById('archive-modal');
   const archDateInput = document.getElementById('arch-date');
+  const archJumpPrevBtn = document.getElementById('arch-jump-prev');
   const archPrevBtn = document.getElementById('arch-prev');
   const archNextBtn = document.getElementById('arch-next');
+  const archJumpNextBtn = document.getElementById('arch-jump-next');
+  const archSearchInput = document.getElementById('arch-search');
+  const archSearchClear = document.getElementById('arch-search-clear');
   const archCloseBtn = document.getElementById('arch-close');
   const archStatBons = document.getElementById('arch-stat-bons');
   const archStatTodos = document.getElementById('arch-stat-todos');
   const archStatTime = document.getElementById('arch-stat-time');
   const archList = document.getElementById('arch-list');
   const archPrintBtn = document.getElementById('arch-print-btn');
+  const archPrintWeekBtn = document.getElementById('arch-print-week-btn');
   const archClean7Btn = document.getElementById('arch-clean-7');
   const archClean30Btn = document.getElementById('arch-clean-30');
   const archCleanDayBtn = document.getElementById('arch-clean-day');
@@ -5456,6 +5620,9 @@
     const expBtn = interactive ? exportTriggerHTML(bon.id) : '';
     const storeHead = `<div class="bon-store-head">TASK PRINT-O-MAT</div>`;
     const tseFooter = buildTseFooterHTML(bon, interactive);
+    const titleHtml = (interactive && editingTitleBonId === bon.id)
+      ? `<input type="text" class="bon-title-edit" data-title-edit="${bon.id}" data-no-drag="1" value="${escHtml(bon.title)}" autocomplete="off" />`
+      : `<div class="bon-title" data-bon-title="${bon.id}" title="Doppelklick zum Bearbeiten">${escHtml(bon.title)}</div>`;
 
     function buildCalcRowHTML(lbl, valText, opText = '', extraCls = '', extraStyle = '', useDots = false) {
       const fullValLen = String(valText || '').length + (opText ? 2 : 0);
@@ -5531,7 +5698,7 @@
             ${expBtn}
             ${storeHead}
             <div class="calc-bon-badge">PREISKALKULATION</div>
-            <div class="bon-title">${escHtml(bon.title)}</div>
+            ${titleHtml}
             <hr class="bon-divider" />
             <div class="calc-bon-rows">
               ${buildCalcRowHTML('EP (NETTO)', `${formatDECurrency(cd.ep)} €`, '', '', '', true)}
@@ -5565,7 +5732,7 @@
           ${expBtn}
           ${storeHead}
           <div class="calc-bon-badge">RECHENSTREIFEN</div>
-          <div class="bon-title">${escHtml(bon.title)}</div>
+          ${titleHtml}
           <hr class="bon-divider" />
           <div class="calc-bon-rows">${rowsHtml}</div>
           ${buildCalcTotalHTML('SUMME', formatDECurrency(cd.total), totalNeg)}
@@ -5580,7 +5747,8 @@
       const avgSec = typeof sd.avgSeconds === 'number' ? sd.avgSeconds : (sd.avgMinutes || 0) * 60;
       const maxSec = typeof sd.maxBlockSec === 'number' ? sd.maxBlockSec : (sd.maxBlockMin || 0) * 60;
 
-      const entriesHtml = sd.entries.map(e => {
+      const isWeek = sd.period === 'week';
+      const renderEntryItem = e => {
         const eSec = typeof e.durationSec === 'number' ? e.durationSec : (e.durationMin || 0) * 60;
         return `
           <div class="sum-entry">
@@ -5592,7 +5760,16 @@
             ${(e.doneTodos || []).map(t => `<div class="sum-entry-todo">✓ ${escHtml(t)}</div>`).join('')}
           </div>
         `;
-      }).join('');
+      };
+      const entriesHtml = (isWeek && Array.isArray(sd.dayGroups))
+        ? sd.dayGroups.map(dg => `
+            <div class="sum-day-head">
+              <span>${escHtml(dg.dayLabel)}</span>
+              <span>${dg.totalSec > 0 ? formatDurationSec(dg.totalSec) : '—'}</span>
+            </div>
+            ${(dg.entries || []).map(renderEntryItem).join('')}
+          `).join('')
+        : (sd.entries || []).map(renderEntryItem).join('');
 
       let analyticsHtml = '';
       if (totalSec > 0) {
@@ -5618,13 +5795,18 @@
               <strong>${escHtml((sd.maxBlockTitle || '—').slice(0, 12))} (${formatDurationSec(maxSec)})</strong>
             </div>
             <div class="sum-analytics-row">
-              <span>Ø PRO BON:</span>
-              <strong>${formatDurationSec(avgSec)}</strong>
+              <span>${isWeek ? 'Ø PRO TAG:' : 'Ø PRO BON:'}</span>
+              <strong>${formatDurationSec(isWeek ? (sd.avgPerDaySec || 0) : avgSec)}</strong>
             </div>
             ${barsHtml ? `<div class="sum-bar-block">${barsHtml}</div>` : ''}
           </div>
         `;
       }
+
+      const sumHeading = isWeek ? '★ WOCHENFAZIT ★' : '★ TAGESFAZIT ★';
+      const sumSubDate = isWeek
+        ? `KW ${sd.kw} · ${formatDE(sd.startDate).slice(0, 6)}–${formatDE(sd.endDate)}`
+        : formatDE(sd.date);
 
       return `
         <div class="bon-card summary">
@@ -5635,8 +5817,8 @@
           ${expBtn}
           ${storeHead}
           <div class="sum-header">
-            <div class="sum-title">★ TAGESFAZIT ★</div>
-            <div class="sum-date">${formatDE(sd.date)}</div>
+            <div class="sum-title">${sumHeading}</div>
+            <div class="sum-date">${sumSubDate}</div>
           </div>
           <div class="sum-kpi-grid">
             <div><div class="sum-kpi-label">BONS</div><div class="sum-kpi-val">${sd.bonCount}</div></div>
@@ -5645,7 +5827,7 @@
           </div>
           <div class="sum-entries">${entriesHtml}</div>
           ${analyticsHtml}
-          <div class="sum-seal">TAG ABGESCHLOSSEN</div>
+          <div class="sum-seal">${isWeek ? 'WOCHE ABGESCHLOSSEN' : 'TAG ABGESCHLOSSEN'}</div>
           ${tseFooter}
         </div>
       `;
@@ -5725,9 +5907,15 @@
         ${punctureHoleSVG()}
         ${expBtn}
         ${storeHead}
-        <div class="bon-title">${escHtml(bon.title)}</div>
+        ${titleHtml}
         ${planBlockHtml}
         ${todosHtml}
+        ${interactive ? `
+          <form class="bon-add-todo-row" data-add-todo-form="${bon.id}" data-no-drag="1">
+            <input type="text" class="bon-add-todo-input" placeholder="+ To-do..." autocomplete="off" />
+            <button type="submit" class="bon-add-todo-btn" title="To-do hinzufügen">+</button>
+          </form>
+        ` : ''}
         ${stopwatchHtml}
         <div class="bon-stamp ${allDone ? 'show' : ''}">ERLEDIGT</div>
         ${tseFooter}
@@ -5961,6 +6149,95 @@
         });
       }
     }
+
+    // Inline title editing via double-click (tray rail + fallback) or double-tap (desk)
+    const titleEl = containerEl.querySelector('[data-bon-title]');
+    if (titleEl) {
+      titleEl.addEventListener('dblclick', e => {
+        e.stopPropagation();
+        openInlineTitleEdit(bon.id);
+      });
+    }
+
+    const titleInput = containerEl.querySelector('[data-title-edit]');
+    if (titleInput) {
+      let cancelled = false;
+      let committed = false;
+      const finishEdit = () => {
+        if (committed) return;
+        committed = true;
+        if (!cancelled) {
+          const val = titleInput.value.trim();
+          if (val) bon.title = val;
+        }
+        editingTitleBonId = null;
+        saveState();
+        refreshSingleDeskBon(bon.id);
+        syncBonQrDom(bon.id);
+        if (bon.location !== 'desk') renderWireTrays();
+      };
+      titleInput.addEventListener('keydown', e => {
+        e.stopPropagation();
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          finishEdit();
+        } else if (e.key === 'Escape') {
+          e.preventDefault();
+          cancelled = true;
+          finishEdit();
+        }
+      });
+      titleInput.addEventListener('blur', finishEdit);
+    }
+
+    // Inline "+ To-do" form on work bons (desk & tray rail)
+    const addForm = containerEl.querySelector('[data-add-todo-form]');
+    if (addForm) {
+      const inp = addForm.querySelector('.bon-add-todo-input');
+      if (inp) {
+        inp.addEventListener('keydown', e => {
+          e.stopPropagation();
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            inp.value = '';
+            inp.blur();
+          }
+        });
+      }
+      addForm.addEventListener('submit', e => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!inp) return;
+        const txt = inp.value.trim();
+        if (!txt) return;
+        if (!Array.isArray(bon.todos)) bon.todos = [];
+        bon.todos.push({ id: uid(), text: txt, done: false });
+        saveState();
+        refreshSingleDeskBon(bon.id);
+        syncBonQrDom(bon.id);
+        const scope = bon.location === 'desk'
+          ? deskLayer.querySelector(`.bon-wrapper[data-id="${bon.id}"]`)
+          : trayRailTrack;
+        const nextInp = scope && scope.querySelector(`[data-add-todo-form="${bon.id}"] .bon-add-todo-input`);
+        if (nextInp) nextInp.focus();
+      });
+    }
+  }
+
+  function openInlineTitleEdit(bonId) {
+    if (editingTitleBonId === bonId) return;
+    const bon = state.bons.find(b => b.id === bonId);
+    if (!bon || bon.type === 'summary') return;
+    editingTitleBonId = bonId;
+    refreshSingleDeskBon(bonId);
+    const scope = bon.location === 'desk'
+      ? deskLayer.querySelector(`.bon-wrapper[data-id="${bonId}"]`)
+      : trayRailTrack;
+    const inp = scope && scope.querySelector(`[data-title-edit="${bonId}"]`);
+    if (inp) {
+      inp.focus();
+      inp.select();
+    }
   }
 
   /* =========================================================
@@ -6185,6 +6462,11 @@
         editingTimeBonId = null;
         refreshSingleDeskBon(prev);
       }
+      if (editingTitleBonId && editingTitleBonId !== bon.id) {
+        const prev = editingTitleBonId;
+        editingTitleBonId = null;
+        refreshSingleDeskBon(prev);
+      }
 
       const rect = wrap.getBoundingClientRect();
       beginGlobalDrag(bon, wrap, e, rect);
@@ -6209,6 +6491,12 @@
       pointerId: e.pointerId,
       offsetX: e.clientX - initialRect.left,
       offsetY: e.clientY - initialRect.top,
+      startClientX: e.clientX,
+      startClientY: e.clientY,
+      originX: initialRect.left,
+      originY: initialRect.top,
+      originRot: bon.rot || 0,
+      clickedTitle: !!e.target.closest('[data-bon-title]'),
       targetX: initialRect.left,
       targetY: initialRect.top,
       curX: initialRect.left,
@@ -6221,6 +6509,7 @@
       flutterPhase: 0,
       hoverTray: null,
       hoverSpike: false,
+      hoverCalcTarget: false,
       rafId: 0
     };
 
@@ -6247,14 +6536,32 @@
   function updateDropTargets(px, py) {
     if (!dragCtx) return;
 
+    let overCalc = false;
+    if (dragCtx.bon.type === 'calc' && dragCtx.bon.calcData) {
+      const pr = printerChassis.getBoundingClientRect();
+      const overPrinter = (px >= pr.left - 10 && px <= pr.right + 10 && py >= pr.top - 10 && py <= pr.bottom + 10);
+      let overComposer = false;
+      if (!composerCard.classList.contains('collapsed')) {
+        const cr = composerCard.getBoundingClientRect();
+        overComposer = (px >= cr.left - 6 && px <= cr.right + 6 && py >= cr.top - 6 && py <= cr.bottom + 6);
+      }
+      overCalc = overPrinter || overComposer;
+      printerChassis.classList.toggle('calc-drop-hover', overPrinter);
+      composerCard.classList.toggle('calc-drop-hover', overComposer);
+    } else {
+      printerChassis.classList.remove('calc-drop-hover');
+      composerCard.classList.remove('calc-drop-hover');
+    }
+    dragCtx.hoverCalcTarget = overCalc;
+
     const sr = spikeZone.getBoundingClientRect();
-    const overSpike = (px >= sr.left - 18 && px <= sr.right + 18 && py >= sr.top - 26 && py <= sr.bottom + 10);
+    const overSpike = !overCalc && (px >= sr.left - 18 && px <= sr.right + 18 && py >= sr.top - 26 && py <= sr.bottom + 10);
     dragCtx.hoverSpike = overSpike;
     spikeZone.classList.toggle('drop-hover', overSpike);
     spikeNeedleFront.classList.toggle('active', overSpike);
 
     let hitTray = null;
-    if (!overSpike) {
+    if (!overSpike && !overCalc) {
       for (const k of ['wip', 'todo', 'note']) {
         const r = trayEls[k].getBoundingClientRect();
         if (px >= r.left - 12 && px <= r.right + 12 && py >= r.top - 8 && py <= r.bottom + 8) {
@@ -6293,7 +6600,11 @@
     const bonH = d.wrapEl.offsetHeight || 240;
     const heightScale = clamp(240 / Math.max(240, bonH), 0.38, 1);
 
-    if (d.hoverSpike) {
+    if (d.hoverCalcTarget) {
+      targetTiltX = 18;
+      targetTiltY = clamp(-dx * 0.14, -8, 8);
+      scale = 0.78;
+    } else if (d.hoverSpike) {
       targetTiltX = 36;
       targetTiltY = clamp(-dx * 0.10, -6, 6);
       scale = clamp(175 / Math.max(210, bonH), 0.36, 0.72);
@@ -6351,6 +6662,8 @@
 
     ['wip', 'todo', 'note'].forEach(k => trayEls[k].classList.remove('drop-hover'));
     spikeZone.classList.remove('drop-hover');
+    printerChassis.classList.remove('calc-drop-hover');
+    composerCard.classList.remove('calc-drop-hover');
 
     const dragSnap = {
       x: d.curX,
@@ -6360,6 +6673,36 @@
       tiltY: d.tiltY,
       scale: d.curScale
     };
+
+    if (commitDrop && d.hoverCalcTarget && d.bon.type === 'calc' && d.bon.calcData) {
+      loadCalcBonIntoCalculator(d.bon);
+      d.wrapEl.classList.remove('dragging');
+      const wBack = d.wrapEl.offsetWidth || 212;
+      const backX = clamp(d.originX, 12, window.innerWidth - wBack - 12);
+      const backY = clamp(d.originY, 12, window.innerHeight - 130);
+      d.bon.location = 'desk';
+      d.bon.x = backX;
+      d.bon.y = backY;
+      d.bon.rot = d.originRot;
+      d.bon.z = ++topZ;
+      saveState();
+      d.wrapEl.style.transition = 'left 0.28s cubic-bezier(.22,1,.36,1), top 0.28s cubic-bezier(.22,1,.36,1), transform 0.28s cubic-bezier(.22,1,.36,1)';
+      d.wrapEl.style.left = backX + 'px';
+      d.wrapEl.style.top = backY + 'px';
+      d.wrapEl.style.transform = `rotate(${d.originRot.toFixed(1)}deg)`;
+      if (d.cardEl) {
+        d.cardEl.style.transformOrigin = '50% 8%';
+        d.cardEl.style.transition = 'transform 0.28s cubic-bezier(.22,1,.36,1), box-shadow 0.28s ease';
+        d.cardEl.style.transform = 'scale(1) rotateZ(0deg) rotateX(0deg) rotateY(0deg)';
+        d.cardEl.style.boxShadow = '';
+      }
+      if (d.sheenEl) d.sheenEl.style.background = '';
+      setTimeout(() => {
+        if (d.wrapEl) d.wrapEl.style.transition = '';
+        if (d.cardEl) d.cardEl.style.transition = '';
+      }, 300);
+      return;
+    }
 
     if (commitDrop && d.hoverSpike) {
       animateImpaleOntoSpike(d.bon, d.wrapEl, dragSnap);
@@ -6371,6 +6714,23 @@
     if (commitDrop && d.hoverTray) {
       animateSlideIntoTray(d.bon, d.wrapEl, d.hoverTray, dragSnap);
       return;
+    }
+
+    // Reliable double-click / double-tap detection for inline title edit on desk bons
+    const movedDist = Math.hypot(d.curX - d.originX, d.curY - d.originY);
+    if (commitDrop && d.clickedTitle && movedDist < 7) {
+      const nowMs = Date.now();
+      if (lastTitleTap.id === d.bon.id && (nowMs - lastTitleTap.time) < 420) {
+        lastTitleTap = { id: null, time: 0 };
+        d.wrapEl.classList.remove('dragging');
+        if (d.cardEl) {
+          d.cardEl.style.transform = 'scale(1) rotateZ(0deg) rotateX(0deg) rotateY(0deg)';
+          d.cardEl.style.boxShadow = '';
+        }
+        openInlineTitleEdit(d.bon.id);
+        return;
+      }
+      lastTitleTap = { id: d.bon.id, time: nowMs };
     }
 
     d.wrapEl.classList.remove('dragging');
@@ -6790,6 +7150,11 @@
     if (editingTimeBonId) {
       const prev = editingTimeBonId;
       editingTimeBonId = null;
+      refreshSingleDeskBon(prev);
+    }
+    if (editingTitleBonId) {
+      const prev = editingTitleBonId;
+      editingTitleBonId = null;
       refreshSingleDeskBon(prev);
     }
     resetTrayFilter();
@@ -7536,6 +7901,45 @@
     kalkResultBox.innerHTML = `<div class="calc-tape-empty">Zwei Werte aus EP, VK oder Marge % eingeben</div>`;
   }
 
+  // Loads a calc bon back into the calculator silently (no toast!)
+  function loadCalcBonIntoCalculator(bon) {
+    if (!bon || bon.type !== 'calc' || !bon.calcData) return;
+    const cd = bon.calcData;
+    calcTitleInput.value = bon.title || '';
+
+    if (cd.mode === 'kalk') {
+      setCalcSubMode('kalk');
+      setComposerOpen(true, 'calc');
+      kalkEpInput.value = formatDECurrency(cd.ep, 2);
+      kalkVkInput.value = formatDECurrency(cd.vk, 2);
+      kalkMargeInput.value = '';
+      kalkQtyInput.value = String(cd.qty > 0 ? cd.qty : 1);
+      kalkEditedOrder = ['ep', 'vk'];
+      recalcKalkulation();
+    } else {
+      setCalcSubMode('tape');
+      setComposerOpen(true, 'calc');
+      tapeLines = (cd.lines || []).map(l => ({ ...l }));
+      const total = Number.isFinite(cd.total) ? cd.total : 0;
+      if (tapeLines.length && !tapeLines[tapeLines.length - 1].isSub) {
+        tapeLines.push({
+          val: total,
+          valText: formatDECurrency(total),
+          op: '=',
+          note: 'Zwischens.',
+          isNeg: total < 0,
+          isSub: true
+        });
+      }
+      calcAcc = tapeLines.length ? total : null;
+      calcPendingOp = null;
+      setCalcEntryFromNumber(total);
+      calcResetEntry = true;
+      tapeUndoStack = [];
+      renderTapeCalculator();
+    }
+  }
+
   /* ---------- UNIFIED PRINT SUBMISSION ---------- */
   function submitComposerPrint() {
     if (composerMode === 'calc') {
@@ -7676,6 +8080,7 @@
     if (!bon) return;
     exportTargetBonId = bonId;
     exportMenuHead.textContent = `#${String(bon.num).padStart(4, '0')} · ${bon.title}`;
+    expLoadCalcBtn.style.display = (bon.type === 'calc' && bon.calcData) ? 'flex' : 'none';
     bonExportMenu.classList.add('open');
 
     const mw = bonExportMenu.offsetWidth || 205;
@@ -7726,15 +8131,26 @@
 
     if (bon.type === 'summary' && bon.summaryData) {
       const sd = bon.summaryData;
+      const isWeek = sd.period === 'week';
       const totalSec = typeof sd.totalSeconds === 'number' ? sd.totalSeconds : (sd.totalMinutes || 0) * 60;
-      lines.push(`★ TAGESFAZIT ${formatDE(sd.date)} ★ (${numStr})`);
+      lines.push(isWeek
+        ? `★ WOCHENFAZIT KW ${sd.kw} (${formatDE(sd.startDate)}–${formatDE(sd.endDate)}) ★ (${numStr})`
+        : `★ TAGESFAZIT ${formatDE(sd.date)} ★ (${numStr})`);
       lines.push(`Bons: ${sd.bonCount} | To-dos: ${sd.doneTodoCount} | Gesamtzeit: ${formatDurationSec(totalSec)}`);
       lines.push('----------------------------');
-      (sd.entries || []).forEach(e => {
+      const pushEntry = e => {
         const eSec = typeof e.durationSec === 'number' ? e.durationSec : (e.durationMin || 0) * 60;
         lines.push(`• ${e.title}${eSec > 0 ? ' — ' + formatDurationSec(eSec) : ''}`);
         (e.doneTodos || []).forEach(t => lines.push(`  ✓ ${t}`));
-      });
+      };
+      if (isWeek && Array.isArray(sd.dayGroups)) {
+        sd.dayGroups.forEach(dg => {
+          lines.push(`[${dg.dayLabel}]${dg.totalSec > 0 ? ' — ' + formatDurationSec(dg.totalSec) : ''}`);
+          (dg.entries || []).forEach(pushEntry);
+        });
+      } else {
+        (sd.entries || []).forEach(pushEntry);
+      }
       return lines.join('\n');
     }
 
@@ -7777,14 +8193,25 @@
 
     if (bon.type === 'summary' && bon.summaryData) {
       const sd = bon.summaryData;
+      const isWeek = sd.period === 'week';
       const totalSec = typeof sd.totalSeconds === 'number' ? sd.totalSeconds : (sd.totalMinutes || 0) * 60;
-      lines.push(`TAGESFAZIT ${formatDE(sd.date)} (${numStr})`);
+      lines.push(isWeek
+        ? `WOCHENFAZIT KW ${sd.kw} (${numStr})`
+        : `TAGESFAZIT ${formatDE(sd.date)} (${numStr})`);
       lines.push(`${sd.bonCount} Bons | ${sd.doneTodoCount} To-dos | ${formatDurationSec(totalSec)}`);
-      (sd.entries || []).forEach(e => {
+      const pushQrEntry = e => {
         const eSec = typeof e.durationSec === 'number' ? e.durationSec : (e.durationMin || 0) * 60;
         lines.push(`- ${e.title}${eSec > 0 ? ' (' + formatDurationSec(eSec) + ')' : ''}`);
         (e.doneTodos || []).forEach(t => lines.push(`  [x] ${t}`));
-      });
+      };
+      if (isWeek && Array.isArray(sd.dayGroups)) {
+        sd.dayGroups.forEach(dg => {
+          lines.push(`${dg.dayLabel} (${dg.totalSec > 0 ? formatDurationSec(dg.totalSec) : '-'})`);
+          (dg.entries || []).forEach(pushQrEntry);
+        });
+      } else {
+        (sd.entries || []).forEach(pushQrEntry);
+      }
       return lines.join('\n');
     }
 
@@ -7970,20 +8397,21 @@
 
       if (isSummary) {
         const sd = bon.summaryData;
+        const isWeek = sd.period === 'week';
         const totalSec = typeof sd.totalSeconds === 'number' ? sd.totalSeconds : (sd.totalMinutes || 0) * 60;
         const avgSec = typeof sd.avgSeconds === 'number' ? sd.avgSeconds : (sd.avgMinutes || 0) * 60;
         const maxSec = typeof sd.maxBlockSec === 'number' ? sd.maxBlockSec : (sd.maxBlockMin || 0) * 60;
 
-        ops.push({ k: 'center', y, text: '★ TAGESFAZIT ★', font: `900 15.5px ${fontMono}`, color: '#5c3e10' });
+        ops.push({ k: 'center', y, text: isWeek ? '★ WOCHENFAZIT ★' : '★ TAGESFAZIT ★', font: `900 15.5px ${fontMono}`, color: '#5c3e10' });
         y += 19;
-        ops.push({ k: 'center', y, text: formatDE(sd.date), font: `700 11.5px ${fontMono}`, color: '#8c6222' });
+        ops.push({ k: 'center', y, text: isWeek ? `KW ${sd.kw} · ${formatDE(sd.startDate).slice(0, 6)}–${formatDE(sd.endDate)}` : formatDE(sd.date), font: `700 11.5px ${fontMono}`, color: '#8c6222' });
         y += 11;
         ops.push({ k: 'doubleRule', y, color: '#8c6222' });
         y += 14;
         ops.push({ k: 'kpi', y, items: [['BONS', String(sd.bonCount)], ['TO-DOS', String(sd.doneTodoCount)], ['GESAMTZEIT', formatDurationSec(totalSec)]] });
         y += 46;
 
-        (sd.entries || []).forEach(e => {
+        const pushCanvasEntry = e => {
           const eSec = typeof e.durationSec === 'number' ? e.durationSec : (e.durationMin || 0) * 60;
           pushLR(`• ${e.title}`, eSec > 0 ? formatDurationSec(eSec) : '—', {
             weight: 800, size: 11.5, minSize: 9.5, color: inkMain, rightColor: '#6b4712', dots: true, lineH: 17
@@ -7996,7 +8424,19 @@
             });
           });
           y += 4;
-        });
+        };
+
+        if (isWeek && Array.isArray(sd.dayGroups)) {
+          sd.dayGroups.forEach(dg => {
+            pushLR(dg.dayLabel, dg.totalSec > 0 ? formatDurationSec(dg.totalSec) : '—', {
+              weight: 900, size: 10, minSize: 9, color: '#7a5216', rightColor: '#7a5216', lineH: 15
+            });
+            (dg.entries || []).forEach(pushCanvasEntry);
+            y += 2;
+          });
+        } else {
+          (sd.entries || []).forEach(pushCanvasEntry);
+        }
 
         if (totalSec > 0) {
           ops.push({ k: 'dashed', y, color: '#8c6222' });
@@ -8004,7 +8444,7 @@
           pushLR('LÄNGSTER BLOCK:', `${sd.maxBlockTitle || '—'} (${formatDurationSec(maxSec)})`, {
             weight: 700, size: 10.5, minSize: 9, color: '#4b3616', lineH: 15
           });
-          pushLR('Ø PRO BON:', formatDurationSec(avgSec), {
+          pushLR(isWeek ? 'Ø PRO TAG:' : 'Ø PRO BON:', formatDurationSec(isWeek ? (sd.avgPerDaySec || 0) : avgSec), {
             weight: 700, size: 10.5, minSize: 9, color: '#4b3616', lineH: 16
           });
           (sd.topBlocks || []).forEach(tb => {
@@ -8020,7 +8460,7 @@
         }
 
         y += 8;
-        ops.push({ k: 'stamp', y, text: 'TAG ABGESCHLOSSEN', color: '#9e3223', rot: -0.05, centered: true });
+        ops.push({ k: 'stamp', y, text: isWeek ? 'WOCHE ABGESCHLOSSEN' : 'TAG ABGESCHLOSSEN', color: '#9e3223', rot: -0.05, centered: true });
         y += 26;
       } else if (isCalc) {
         const cd = bon.calcData;
@@ -8453,6 +8893,15 @@
     if (id) openQrZoomModal(id);
   });
 
+  expLoadCalcBtn.addEventListener('click', () => {
+    const bon = state.bons.find(b => b.id === exportTargetBonId);
+    closeBonExportMenu();
+    if (!bon) return;
+    if (archiveModal.classList.contains('open')) closeArchiveModal();
+    if (openTrayKey) closeTrayRail();
+    loadCalcBonIntoCalculator(bon);
+  });
+
   window.addEventListener('pointerdown', e => {
     if (bonExportMenu.classList.contains('open') && !e.target.closest('#bon-export-menu') && !e.target.closest('[data-export-bon]') && !e.target.closest('[data-arch-exp-id]')) {
       closeBonExportMenu();
@@ -8481,19 +8930,81 @@
     }, 3000);
   }
 
+  let archSearchQuery = '';
+  const WEEKDAY_SHORT_DE = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+
+  function getBonSpikeISO(b) {
+    return b.spikedDate || toISODate(b.createdAt);
+  }
+
   function getWorkBonsForDate(isoDate) {
     return state.bons.filter(b =>
       b.location === 'spike' &&
       b.type !== 'summary' &&
       b.type !== 'calc' &&
-      (b.spikedDate || toISODate(b.createdAt)) === isoDate
+      getBonSpikeISO(b) === isoDate
     );
+  }
+
+  function getWorkBonsForRange(startISO, endISO) {
+    return state.bons.filter(b => {
+      if (b.location !== 'spike' || b.type === 'summary' || b.type === 'calc') return false;
+      const d = getBonSpikeISO(b);
+      return d >= startISO && d <= endISO;
+    });
+  }
+
+  function getISOWeekBounds(isoDate) {
+    const base = isoDate ? new Date(isoDate + 'T12:00:00') : new Date();
+    const dayIdx = (base.getDay() + 6) % 7; // Mon=0..Sun=6
+    const mon = new Date(base);
+    mon.setDate(base.getDate() - dayIdx);
+    const sun = new Date(mon);
+    sun.setDate(mon.getDate() + 6);
+    const thu = new Date(mon);
+    thu.setDate(mon.getDate() + 3);
+    const yearStart = new Date(thu.getFullYear(), 0, 4, 12, 0, 0);
+    const ysDayIdx = (yearStart.getDay() + 6) % 7;
+    const week1Mon = new Date(yearStart);
+    week1Mon.setDate(yearStart.getDate() - ysDayIdx);
+    const kw = 1 + Math.round((mon - week1Mon) / (7 * 86400000));
+    return { startISO: toISODate(mon), endISO: toISODate(sun), kw, year: thu.getFullYear() };
+  }
+
+  function getAllSpikedDatesSorted() {
+    return Array.from(new Set(
+      state.bons.filter(b => b.location === 'spike').map(getBonSpikeISO)
+    )).sort();
+  }
+
+  function updateArchJumpButtons(isoDate) {
+    const dates = getAllSpikedDatesSorted();
+    archJumpPrevBtn.disabled = !dates.some(d => d < isoDate);
+    archJumpNextBtn.disabled = !dates.some(d => d > isoDate);
+  }
+
+  function jumpArchiveDate(dir) {
+    const cur = archDateInput.value || toISODate(new Date());
+    const dates = getAllSpikedDatesSorted();
+    let target = null;
+    if (dir < 0) {
+      for (let i = dates.length - 1; i >= 0; i--) {
+        if (dates[i] < cur) { target = dates[i]; break; }
+      }
+    } else {
+      for (let i = 0; i < dates.length; i++) {
+        if (dates[i] > cur) { target = dates[i]; break; }
+      }
+    }
+    if (!target) return;
+    archDateInput.value = target;
+    renderArchiveForDate(target);
   }
 
   function getAllSpikedBonsForDate(isoDate) {
     return state.bons.filter(b =>
       b.location === 'spike' &&
-      (b.spikedDate || toISODate(b.createdAt)) === isoDate
+      getBonSpikeISO(b) === isoDate
     );
   }
 
@@ -8535,6 +9046,9 @@
 
   function openArchiveModal(isoDate) {
     archDateInput.value = isoDate || toISODate(new Date());
+    archSearchQuery = '';
+    archSearchInput.value = '';
+    archSearchClear.classList.remove('show');
     archToast.textContent = '';
     renderArchiveForDate(archDateInput.value);
     archiveModal.classList.add('open');
@@ -8546,36 +9060,71 @@
   }
 
   function renderArchiveForDate(isoDate) {
-    const workBons = getWorkBonsForDate(isoDate);
-    const allDayBons = getAllSpikedBonsForDate(isoDate);
+    const q = archSearchQuery.trim().toLowerCase();
+    const isSearching = q.length > 0;
+    const wk = getISOWeekBounds(isoDate);
+    const weekWorkBons = getWorkBonsForRange(wk.startISO, wk.endISO);
+
+    let shownBons;
+    let statBons;
+    if (isSearching) {
+      shownBons = state.bons.filter(b => {
+        if (b.location !== 'spike') return false;
+        const hay = [b.title || '', `#${String(b.num).padStart(4, '0')}`, formatDE(getBonSpikeISO(b))];
+        (b.todos || []).forEach(t => hay.push(t.text || ''));
+        if (b.calcData && Array.isArray(b.calcData.lines)) {
+          b.calcData.lines.forEach(l => {
+            if (l.note) hay.push(l.note);
+            if (l.valText) hay.push(l.valText);
+          });
+        }
+        return hay.join(' ').toLowerCase().includes(q);
+      }).sort((a, b) => getBonSpikeISO(b).localeCompare(getBonSpikeISO(a)) || ((b.createdAt || 0) - (a.createdAt || 0)));
+      statBons = shownBons.filter(b => b.type !== 'summary' && b.type !== 'calc');
+    } else {
+      shownBons = getAllSpikedBonsForDate(isoDate);
+      statBons = getWorkBonsForDate(isoDate);
+    }
+
     let doneTodos = 0;
     let totalSec = 0;
-
-    workBons.forEach(b => {
+    statBons.forEach(b => {
       doneTodos += (b.todos || []).filter(t => t.done).length;
       totalSec += getBonEffectiveSeconds(b);
     });
 
-    archStatBons.textContent = workBons.length;
+    archStatBons.textContent = isSearching ? shownBons.length : statBons.length;
     archStatTodos.textContent = doneTodos;
     archStatTime.textContent = formatDurationSec(totalSec);
-    archPrintBtn.disabled = workBons.length === 0;
+
+    const dayWorkBons = getWorkBonsForDate(isoDate);
+    archPrintBtn.disabled = dayWorkBons.length === 0;
+    archPrintWeekBtn.disabled = weekWorkBons.length === 0;
+    archPrintWeekBtn.textContent = `★ KW ${wk.kw}`;
+    archPrintWeekBtn.title = `Wochenfazit KW ${wk.kw} (${formatDE(wk.startISO)}–${formatDE(wk.endISO)})`;
+
+    updateArchJumpButtons(isoDate);
     updateCleanupButtons(isoDate);
 
-    if (!allDayBons.length) {
-      archList.innerHTML = `<div class="tray-rail-empty" style="text-align:center; padding:26px 0;">KEINE ERLEDIGTEN BONS AM ${formatDE(isoDate)}</div>`;
+    if (!shownBons.length) {
+      archList.innerHTML = isSearching
+        ? `<div class="tray-rail-empty" style="text-align:center; padding:26px 0;">KEINE TREFFER IM SPIEß</div>`
+        : `<div class="tray-rail-empty" style="text-align:center; padding:26px 0;">KEINE ERLEDIGTEN BONS AM ${formatDE(isoDate)}</div>`;
       return;
     }
 
-    archList.innerHTML = allDayBons.map(b => {
+    archList.innerHTML = shownBons.map(b => {
       const isSummary = b.type === 'summary';
       const isCalc = b.type === 'calc';
       const doneList = (b.todos || []).filter(t => t.done);
+      const bDateISO = getBonSpikeISO(b);
       let subText = '';
       let rightLabel = '—';
 
       if (isSummary) {
-        subText = 'Aufgespießter Tagesbon (zählt nicht ins Fazit)';
+        subText = b.summaryData && b.summaryData.period === 'week'
+          ? 'Aufgespießter Wochenbon (zählt nicht ins Fazit)'
+          : 'Aufgespießter Tagesbon (zählt nicht ins Fazit)';
       } else if (isCalc && b.calcData) {
         if (b.calcData.mode === 'kalk') {
           subText = `EP ${formatDECurrency(b.calcData.ep)} € · VK ${formatDECurrency(b.calcData.vk)} € · Marge ${formatDECurrency(b.calcData.marge, 1)} %`;
@@ -8592,6 +9141,9 @@
         rightLabel = sec > 0 ? formatDurationSec(sec) : '—';
       }
 
+      const dateTagHtml = isSearching
+        ? `<span class="arch-date-tag" data-jump-date="${bDateISO}" title="Zu diesem Tag springen">${formatDE(bDateISO).slice(0, 6)}${bDateISO.slice(2, 4)}</span>`
+        : '';
       const tagHtml = isSummary
         ? '<span class="arch-summary-tag">FAZIT</span>'
         : (isCalc ? '<span class="arch-calc-tag">RECHNER</span>' : '');
@@ -8599,7 +9151,7 @@
       return `
         <div class="arch-item ${isSummary ? 'is-summary' : ''}">
           <div class="arch-item-main">
-            <div class="arch-item-title">${tagHtml}${escHtml(b.title)}</div>
+            <div class="arch-item-title">${dateTagHtml}${tagHtml}${escHtml(b.title)}</div>
             <div class="arch-item-sub">${escHtml(subText)}</div>
           </div>
           <div class="arch-item-right">
@@ -8613,6 +9165,17 @@
         </div>
       `;
     }).join('');
+
+    archList.querySelectorAll('[data-jump-date]').forEach(tag => {
+      tag.addEventListener('click', e => {
+        e.stopPropagation();
+        archSearchQuery = '';
+        archSearchInput.value = '';
+        archSearchClear.classList.remove('show');
+        archDateInput.value = tag.dataset.jumpDate;
+        renderArchiveForDate(archDateInput.value);
+      });
+    });
 
     archList.querySelectorAll('[data-restore-id]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -8724,15 +9287,128 @@
     startPrintingBon(summaryBon);
   }
 
+  function printWeeklySummary(isoDate) {
+    const wk = getISOWeekBounds(isoDate);
+    const workBons = getWorkBonsForRange(wk.startISO, wk.endISO);
+    if (!workBons.length) return;
+
+    let totalSeconds = 0;
+    let doneTodoCount = 0;
+    const timedBlocks = [];
+    const byDate = new Map();
+
+    workBons.forEach(b => {
+      const dISO = getBonSpikeISO(b);
+      if (!byDate.has(dISO)) byDate.set(dISO, []);
+      byDate.get(dISO).push(b);
+    });
+
+    const sortedDates = Array.from(byDate.keys()).sort();
+    const flatEntries = [];
+    const dayGroups = sortedDates.map(dISO => {
+      const dt = new Date(dISO + 'T12:00:00');
+      const dayLabel = `${WEEKDAY_SHORT_DE[dt.getDay()]} ${formatDE(dISO).slice(0, 6)}`;
+      let daySec = 0;
+      const entries = byDate.get(dISO).map(b => {
+        const durSec = getBonEffectiveSeconds(b);
+        daySec += durSec;
+        totalSeconds += durSec;
+        const doneTodos = (b.todos || []).filter(t => t.done).map(t => t.text);
+        doneTodoCount += doneTodos.length;
+        if (durSec > 0) timedBlocks.push({ title: b.title, durationSec: durSec });
+        const item = { title: b.title, durationSec: durSec, doneTodos };
+        flatEntries.push(item);
+        return item;
+      });
+      return { date: dISO, dayLabel, totalSec: daySec, entries };
+    });
+
+    timedBlocks.sort((a, b) => b.durationSec - a.durationSec);
+    const maxBlock = timedBlocks[0] || { title: '—', durationSec: 0 };
+    const activeDays = dayGroups.length;
+    const avgPerDaySec = activeDays ? Math.round(totalSeconds / activeDays) : 0;
+    const topBlocks = timedBlocks.slice(0, 3).map(tb => ({
+      title: tb.title,
+      durationSec: tb.durationSec,
+      pct: totalSeconds > 0 ? Math.round((tb.durationSec / totalSeconds) * 100) : 0
+    }));
+
+    const weeklyBon = {
+      id: uid(),
+      num: state.nextNum++,
+      type: 'summary',
+      title: `Wochenfazit KW ${wk.kw} (${formatDE(wk.startISO).slice(0, 6)}–${formatDE(wk.endISO)})`,
+      durationMin: totalSeconds ? Math.round(totalSeconds / 60) : null,
+      elapsedMs: 0,
+      timerStartedAt: null,
+      todos: [],
+      summaryData: {
+        period: 'week',
+        kw: wk.kw,
+        year: wk.year,
+        startDate: wk.startISO,
+        endDate: wk.endISO,
+        date: isoDate,
+        bonCount: workBons.length,
+        doneTodoCount,
+        totalSeconds,
+        activeDays,
+        avgPerDaySec,
+        maxBlockTitle: maxBlock.title,
+        maxBlockSec: maxBlock.durationSec,
+        topBlocks,
+        dayGroups,
+        entries: flatEntries
+      },
+      location: 'printing',
+      x: 0, y: 0, rot: 0,
+      z: ++topZ,
+      createdAt: Date.now()
+    };
+
+    saveState();
+    closeArchiveModal();
+    startPrintingBon(weeklyBon);
+  }
+
   spikeZone.addEventListener('click', () => openArchiveModal(toISODate(new Date())));
   archCloseBtn.addEventListener('click', closeArchiveModal);
   archiveModal.addEventListener('click', e => {
     if (e.target === archiveModal) closeArchiveModal();
   });
+  archJumpPrevBtn.addEventListener('click', () => jumpArchiveDate(-1));
   archPrevBtn.addEventListener('click', () => shiftArchiveDate(-1));
   archNextBtn.addEventListener('click', () => shiftArchiveDate(1));
+  archJumpNextBtn.addEventListener('click', () => jumpArchiveDate(1));
   archDateInput.addEventListener('change', () => renderArchiveForDate(archDateInput.value));
+  archSearchInput.addEventListener('input', () => {
+    archSearchQuery = archSearchInput.value;
+    archSearchClear.classList.toggle('show', archSearchQuery.length > 0);
+    renderArchiveForDate(archDateInput.value);
+  });
+  archSearchInput.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      if (archSearchInput.value) {
+        archSearchQuery = '';
+        archSearchInput.value = '';
+        archSearchClear.classList.remove('show');
+        renderArchiveForDate(archDateInput.value);
+      } else {
+        archSearchInput.blur();
+        closeArchiveModal();
+      }
+    }
+  });
+  archSearchClear.addEventListener('click', () => {
+    archSearchQuery = '';
+    archSearchInput.value = '';
+    archSearchClear.classList.remove('show');
+    archSearchInput.focus();
+    renderArchiveForDate(archDateInput.value);
+  });
   archPrintBtn.addEventListener('click', () => printDailySummary(archDateInput.value));
+  archPrintWeekBtn.addEventListener('click', () => printWeeklySummary(archDateInput.value));
 
   function bindBulkCleanup(btn, getMatchesFn, labelFn) {
     btn.addEventListener('click', () => {
@@ -9457,7 +10133,7 @@
       drawWrappedCurve(x0, y0, cx, cy, x1, y1, 0, 0);
     }
 
-    return canvas.toDataURL('image/png');
+    return canvas;
   }
 
   /* ---------------------------------------------------------
@@ -9638,17 +10314,80 @@
     }
 
     ctx.putImageData(img, 0, 0);
-    return canvas.toDataURL('image/jpeg', 0.94);
+    return canvas;
   }
 
-  function ensureDeskTexture(theme) {
-    if (theme === 'felt' && !deskTextureCache.felt) {
-      deskTextureCache.felt = generateWoolFeltDataURL();
-      deskEl.style.setProperty('--desk-tex-felt', `url("${deskTextureCache.felt}")`);
-    } else if (theme === 'wood' && !deskTextureCache.wood) {
-      deskTextureCache.wood = generateDarkWoodDataURL();
-      deskEl.style.setProperty('--desk-tex-wood', `url("${deskTextureCache.wood}")`);
+  const deskTextureLoading = {};
+
+  function openTexCacheDB() {
+    return new Promise((resolve, reject) => {
+      if (!window.indexedDB) return reject(new Error('No IDB'));
+      const req = indexedDB.open(TEX_IDB_NAME, 1);
+      req.onupgradeneeded = () => {
+        if (!req.result.objectStoreNames.contains(TEX_IDB_STORE)) {
+          req.result.createObjectStore(TEX_IDB_STORE);
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function loadCachedTexBlob(key) {
+    try {
+      const db = await openTexCacheDB();
+      return await new Promise(resolve => {
+        const tx = db.transaction(TEX_IDB_STORE, 'readonly');
+        const req = tx.objectStore(TEX_IDB_STORE).get(key);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => resolve(null);
+      });
+    } catch (_) {
+      return null;
     }
+  }
+
+  async function saveCachedTexBlob(key, blob) {
+    try {
+      const db = await openTexCacheDB();
+      const tx = db.transaction(TEX_IDB_STORE, 'readwrite');
+      tx.objectStore(TEX_IDB_STORE).put(blob, key);
+    } catch (_) {}
+  }
+
+  function applyDeskTextureURL(theme, url) {
+    deskTextureCache[theme] = url;
+    deskEl.style.setProperty(theme === 'felt' ? '--desk-tex-felt' : '--desk-tex-wood', `url("${url}")`);
+  }
+
+  async function ensureDeskTexture(theme) {
+    if (theme !== 'felt' && theme !== 'wood') return;
+    if (deskTextureCache[theme] || deskTextureLoading[theme]) return;
+    deskTextureLoading[theme] = true;
+
+    const cacheKey = `${theme}_${TEX_CACHE_VERSION}`;
+    const cachedBlob = await loadCachedTexBlob(cacheKey);
+    if (cachedBlob instanceof Blob) {
+      applyDeskTextureURL(theme, URL.createObjectURL(cachedBlob));
+      deskTextureLoading[theme] = false;
+      return;
+    }
+
+    // First-time render deferred by one frame so UI paints immediately
+    await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)));
+    const canvas = theme === 'felt' ? generateWoolFeltDataURL() : generateDarkWoodDataURL();
+    const mime = theme === 'felt' ? 'image/png' : 'image/jpeg';
+    const quality = theme === 'felt' ? undefined : 0.94;
+
+    canvas.toBlob(blob => {
+      if (blob) {
+        applyDeskTextureURL(theme, URL.createObjectURL(blob));
+        saveCachedTexBlob(cacheKey, blob);
+      } else {
+        applyDeskTextureURL(theme, canvas.toDataURL(mime, quality));
+      }
+      deskTextureLoading[theme] = false;
+    }, mime, quality);
   }
 
   function syncDeskThemeUI() {
@@ -9687,7 +10426,77 @@
     saveState();
   });
 
-  document.getElementById('desk').addEventListener('pointerdown', e => {
+  function tidyDeskBons() {
+    const deskBons = state.bons
+      .filter(b => b.location === 'desk')
+      .slice()
+      .sort((a, b) => (a.x - b.x) || (a.y - b.y));
+    if (!deskBons.length) return;
+
+    const winW = window.innerWidth;
+    const winH = window.innerHeight;
+    const mobile = isMobile();
+    const gap = mobile ? 10 : 18;
+    const padTop = mobile ? 168 : 26;
+    const padRight = mobile ? 12 : 24;
+    const bonW = mobile ? 196 : 212;
+
+    const trayRect = document.getElementById('tray-tower').getBoundingClientRect();
+    const traySafeTop = trayRect.top - 16;
+    const traySafeLeft = trayRect.left - 16;
+
+    const startX = mobile ? Math.max(12, Math.floor((winW - bonW) * 0.5)) : 316;
+    const usableW = Math.max(bonW, winW - startX - padRight);
+    const numCols = mobile ? 1 : Math.max(1, Math.floor((usableW + gap) / (bonW + gap)));
+
+    const colX = [];
+    const colY = [];
+    const colMaxY = [];
+    for (let c = 0; c < numCols; c++) {
+      const cx = startX + c * (bonW + gap);
+      colX.push(cx);
+      colY.push(padTop);
+      colMaxY.push((!mobile && (cx + bonW) > traySafeLeft) ? Math.max(padTop + 120, traySafeTop) : (winH - 22));
+    }
+
+    deskBons.forEach(bon => {
+      const el = deskLayer.querySelector(`.bon-wrapper[data-id="${bon.id}"]`);
+      const bonH = (el && el.offsetHeight) || 220;
+
+      let bestCol = -1;
+      for (let c = 0; c < numCols; c++) {
+        if (colY[c] + bonH <= colMaxY[c]) {
+          if (bestCol === -1 || colY[c] < colY[bestCol]) bestCol = c;
+        }
+      }
+      if (bestCol === -1) {
+        bestCol = 0;
+        for (let c = 1; c < numCols; c++) {
+          if (colY[c] < colY[bestCol]) bestCol = c;
+        }
+      }
+
+      const nx = clamp(colX[bestCol], 12, Math.max(12, winW - bonW - 12));
+      const ny = clamp(colY[bestCol], 12, Math.max(12, winH - 120));
+      colY[bestCol] = ny + bonH + gap;
+
+      bon.x = nx;
+      bon.y = ny;
+      bon.rot = 0;
+
+      if (el) {
+        el.style.transition = 'left 0.34s cubic-bezier(.22,1,.36,1), top 0.34s cubic-bezier(.22,1,.36,1), transform 0.34s cubic-bezier(.22,1,.36,1)';
+        el.style.left = nx + 'px';
+        el.style.top = ny + 'px';
+        el.style.transform = 'rotate(0deg)';
+        setTimeout(() => { el.style.transition = ''; }, 380);
+      }
+    });
+
+    saveState();
+  }
+
+  deskEl.addEventListener('pointerdown', e => {
     if (e.target.id === 'desk') {
       if (!composerCard.classList.contains('collapsed')) {
         setComposerOpen(false);
@@ -9697,7 +10506,17 @@
         editingTimeBonId = null;
         refreshSingleDeskBon(prev);
       }
+      if (editingTitleBonId) {
+        const prev = editingTitleBonId;
+        editingTitleBonId = null;
+        refreshSingleDeskBon(prev);
+      }
     }
+  });
+
+  deskEl.addEventListener('dblclick', e => {
+    if (e.target.id !== 'desk') return;
+    tidyDeskBons();
   });
 
   window.addEventListener('keydown', e => {
