@@ -2196,7 +2196,7 @@
 
   .bon-stamp.show {
     visibility: visible;
-    animation: stampSlam 0.3s cubic-bezier(.2, 1.4, .4, 1) forwards;
+    animation: stampSlam 0.3s cubic-bezier(.2, 1.4, .4, 1) 0.18s both;
   }
 
   @keyframes stampSlam {
@@ -4094,9 +4094,9 @@
       <rect x="195.5" y="0" width="4.5" height="290" rx="2.2" fill="url(#riserMetal)"/>
     </svg>
 
-    <div class="wire-tray" data-tray="wip" id="tray-wip"></div>
-    <div class="wire-tray" data-tray="todo" id="tray-todo"></div>
-    <div class="wire-tray" data-tray="note" id="tray-note"></div>
+    <div class="wire-tray" id="tray-wip"></div>
+    <div class="wire-tray" id="tray-todo"></div>
+    <div class="wire-tray" id="tray-note"></div>
   </div>
 
   <!-- PHOTOREALISTIC RECEIPT SPIKE (UNIFIED SVG: BASE -> PIERCED PAPER STACK -> EMERGING NEEDLE!) -->
@@ -4805,6 +4805,50 @@
     }, 2400);
   }
 
+  function flashStatusMsg(el, msg, duration = 3200) {
+    if (!el) return;
+    el.textContent = msg;
+    setTimeout(() => {
+      if (el.textContent === msg) el.textContent = '';
+    }, duration);
+  }
+
+  function idbOpen(dbName, storeName) {
+    return new Promise((resolve, reject) => {
+      if (!window.indexedDB) return reject(new Error('No IDB'));
+      const req = indexedDB.open(dbName, 1);
+      req.onupgradeneeded = () => {
+        if (!req.result.objectStoreNames.contains(storeName)) {
+          req.result.createObjectStore(storeName);
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function idbGet(dbName, storeName, key) {
+    try {
+      const db = await idbOpen(dbName, storeName);
+      return await new Promise(resolve => {
+        const tx = db.transaction(storeName, 'readonly');
+        const req = tx.objectStore(storeName).get(key);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => resolve(null);
+      });
+    } catch (_) {
+      return null;
+    }
+  }
+
+  async function idbPut(dbName, storeName, key, value) {
+    try {
+      const db = await idbOpen(dbName, storeName);
+      const tx = db.transaction(storeName, 'readwrite');
+      tx.objectStore(storeName).put(value, key);
+    } catch (_) {}
+  }
+
   /* =========================================================
      PROCEDURAL WEB AUDIO ENGINE — ONLY 3 CORE SOUNDS:
      1) Printing (printStep)  2) Tearing (tear)  3) Impaling (impale)
@@ -4907,41 +4951,8 @@
   /* =========================================================
      LOCAL FILE AUTO-SAVE (INDEXEDDB HANDLE + FILE SYSTEM ACCESS API)
      ========================================================= */
-  function openHandleDB() {
-    return new Promise((resolve, reject) => {
-      if (!window.indexedDB) return reject(new Error('No IDB'));
-      const req = indexedDB.open(FS_IDB_NAME, 1);
-      req.onupgradeneeded = () => {
-        if (!req.result.objectStoreNames.contains(FS_IDB_STORE)) {
-          req.result.createObjectStore(FS_IDB_STORE);
-        }
-      };
-      req.onsuccess = () => resolve(req.result);
-      req.onerror = () => reject(req.error);
-    });
-  }
-
-  async function saveHandleToIDB(handle) {
-    try {
-      const db = await openHandleDB();
-      const tx = db.transaction(FS_IDB_STORE, 'readwrite');
-      tx.objectStore(FS_IDB_STORE).put(handle, FS_IDB_KEY);
-    } catch (_) {}
-  }
-
-  async function loadHandleFromIDB() {
-    try {
-      const db = await openHandleDB();
-      return await new Promise(resolve => {
-        const tx = db.transaction(FS_IDB_STORE, 'readonly');
-        const req = tx.objectStore(FS_IDB_STORE).get(FS_IDB_KEY);
-        req.onsuccess = () => resolve(req.result || null);
-        req.onerror = () => resolve(null);
-      });
-    } catch (_) {
-      return null;
-    }
-  }
+  const saveHandleToIDB = handle => idbPut(FS_IDB_NAME, FS_IDB_STORE, FS_IDB_KEY, handle);
+  const loadHandleFromIDB = () => idbGet(FS_IDB_NAME, FS_IDB_STORE, FS_IDB_KEY);
 
   async function writeStateToLinkedFile() {
     if (!fsFileHandle || !fsPermissionGranted) return;
@@ -5035,16 +5046,31 @@
     }
   }
 
-  function flashBackupToast(msg) {
-    backupToast.textContent = msg;
-    setTimeout(() => {
-      if (backupToast.textContent === msg) backupToast.textContent = '';
-    }, 3200);
-  }
+  const flashBackupToast = msg => flashStatusMsg(backupToast, msg, 3200);
 
   /* =========================================================
      PERSISTENCE, MIGRATION & SEED DATA
      ========================================================= */
+  function createBon(overrides) {
+    return {
+      id: uid(),
+      num: state.nextNum++,
+      type: 'work',
+      title: 'Kurze Notiz',
+      durationMin: null,
+      elapsedMs: 0,
+      timerStartedAt: null,
+      todos: [],
+      location: 'printing',
+      x: 0,
+      y: 0,
+      rot: 0,
+      z: ++topZ,
+      createdAt: Date.now(),
+      ...overrides
+    };
+  }
+
   function normalizeBon(b) {
     if (typeof b.elapsedMs !== 'number' || Number.isNaN(b.elapsedMs)) b.elapsedMs = 0;
     if (b.timerStartedAt !== null && typeof b.timerStartedAt !== 'number') b.timerStartedAt = null;
@@ -5618,7 +5644,7 @@
       return `<svg viewBox="0 0 ${total} ${total}" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges"><rect width="${total}" height="${total}" fill="#ffffff"/><path d="${path}" fill="${darkColor}"/></svg>`;
     }
 
-    return { encodeMatrix, toSVG };
+    return { toSVG };
   })();
 
   /* =========================================================
@@ -6238,14 +6264,14 @@
           const isEditingThis = !!(interactive && editingTodoRef && editingTodoRef.bonId === bon.id && editingTodoRef.todoId === t.id);
           if (isEditingThis) {
             return `
-              <li class="bon-todo editing ${t.done ? 'done' : ''}" data-todo-id="${t.id}" data-bon-id="${bon.id}" data-no-drag="1">
+              <li class="bon-todo editing ${t.done ? 'done' : ''}" data-todo-id="${t.id}" data-no-drag="1">
                 <span class="bon-todo-box">${t.done ? '✓' : ''}</span>
                 <input type="text" class="bon-todo-edit" data-todo-edit="${t.id}" data-no-drag="1" value="${escHtml(t.text)}" autocomplete="off" />
               </li>
             `;
           }
           return `
-            <li class="bon-todo ${t.done ? 'done' : ''}" data-todo-id="${t.id}" data-bon-id="${bon.id}" data-no-drag="1">
+            <li class="bon-todo ${t.done ? 'done' : ''}" data-todo-id="${t.id}" data-no-drag="1">
               <span class="bon-todo-box" title="Abhaken">${t.done ? '✓' : ''}</span>
               <span class="bon-todo-text" data-todo-text="${t.id}" title="Klick: abhaken · Doppelklick: bearbeiten">
                 ${escHtml(t.text)}
@@ -6500,16 +6526,14 @@
         let cancelled = false;
         let committed = false;
         const finishTodoEdit = () => {
-          if (committed) return;
+          if (committed || !editingTodoRef || editingTodoRef.bonId !== bon.id || editingTodoRef.todoId !== todoId) return;
           committed = true;
           const item = (bon.todos || []).find(t => t.id === todoId);
           if (!cancelled && item) {
             const val = editInput.value.trim();
             if (val) item.text = val;
           }
-          if (editingTodoRef && editingTodoRef.bonId === bon.id && editingTodoRef.todoId === todoId) {
-            editingTodoRef = null;
-          }
+          editingTodoRef = null;
           saveState();
           refreshSingleDeskBon(bon.id);
           syncBonQrDom(bon.id);
@@ -6596,7 +6620,7 @@
       let cancelled = false;
       let committed = false;
       const finishEdit = () => {
-        if (committed) return;
+        if (committed || editingTitleBonId !== bon.id) return;
         committed = true;
         if (!cancelled) {
           const val = titleInput.value.trim();
@@ -6724,11 +6748,59 @@
     syncBonQrDom(bonId);
   }
 
+  function commitActiveEdit(exceptBonId = null) {
+    if (editingTitleBonId && editingTitleBonId !== exceptBonId) {
+      const prevId = editingTitleBonId;
+      const bon = state.bons.find(b => b.id === prevId);
+      const scope = bon && bon.location === 'desk'
+        ? deskLayer.querySelector(`.bon-wrapper[data-id="${prevId}"]`)
+        : trayRailTrack;
+      const inp = scope && scope.querySelector(`[data-title-edit="${prevId}"]`);
+      if (bon && inp) {
+        const val = inp.value.trim();
+        if (val) bon.title = val;
+      }
+      editingTitleBonId = null;
+      if (bon) {
+        saveState();
+        refreshSingleDeskBon(prevId);
+        syncBonQrDom(prevId);
+        if (bon.location !== 'desk') renderWireTrays();
+      }
+    }
+
+    if (editingTodoRef && editingTodoRef.bonId !== exceptBonId) {
+      const { bonId: prevBonId, todoId: prevTodoId } = editingTodoRef;
+      const bon = state.bons.find(b => b.id === prevBonId);
+      const item = bon && (bon.todos || []).find(t => t.id === prevTodoId);
+      const scope = bon && bon.location === 'desk'
+        ? deskLayer.querySelector(`.bon-wrapper[data-id="${prevBonId}"]`)
+        : trayRailTrack;
+      const inp = scope && scope.querySelector(`[data-todo-edit="${prevTodoId}"]`);
+      if (item && inp) {
+        const val = inp.value.trim();
+        if (val) item.text = val;
+      }
+      editingTodoRef = null;
+      if (bon) {
+        saveState();
+        refreshSingleDeskBon(prevBonId);
+        syncBonQrDom(prevBonId);
+      }
+    }
+
+    if (editingTimeBonId && editingTimeBonId !== exceptBonId) {
+      const prev = editingTimeBonId;
+      editingTimeBonId = null;
+      refreshSingleDeskBon(prev);
+    }
+  }
+
   function openInlineTodoEdit(bonId, todoId) {
     if (editingTodoRef && editingTodoRef.bonId === bonId && editingTodoRef.todoId === todoId) return;
     const bon = state.bons.find(b => b.id === bonId);
     if (!bon || !Array.isArray(bon.todos) || !bon.todos.some(t => t.id === todoId)) return;
-    editingTitleBonId = null;
+    commitActiveEdit();
     editingTodoRef = { bonId, todoId };
     refreshSingleDeskBon(bonId);
     const scope = bon.location === 'desk'
@@ -6745,7 +6817,7 @@
     if (editingTitleBonId === bonId) return;
     const bon = state.bons.find(b => b.id === bonId);
     if (!bon || bon.type === 'summary') return;
-    editingTodoRef = null;
+    commitActiveEdit();
     editingTitleBonId = bonId;
     refreshSingleDeskBon(bonId);
     const scope = bon.location === 'desk'
@@ -6874,52 +6946,54 @@
     });
   }
 
-  function forceReleaseActivePrintToDesk() {
-    if (!activePrint) return;
-    clearInterval(activePrint.timer);
-    clearTimeout(activePrint.safetyTimer);
+  function detachActivePrint(playTearSound = true) {
+    if (!activePrint) return null;
+    const { bon, carrierEl, timer, safetyTimer } = activePrint;
+    const rect = carrierEl.getBoundingClientRect();
+    clearInterval(timer);
+    clearTimeout(safetyTimer);
     printerChassis.classList.remove('vibrating');
     printerLed.classList.remove('blinking');
-    const rect = activePrint.carrierEl.getBoundingClientRect();
-    const bon = activePrint.bon;
-    bon.location = 'desk';
-    bon.x = clamp(rect.left || 40, 14, window.innerWidth - 244);
-    bon.y = clamp((rect.top || 160) + 30, 90, window.innerHeight - 220);
-    bon.rot = (Math.random() * 5 - 2.5);
-    bon.z = ++topZ;
-    if (!state.bons.find(b => b.id === bon.id)) state.bons.push(bon);
     activePrint = null;
     printStage.innerHTML = '';
     printStage.classList.remove('has-bon');
+    if (playTearSound) SFX.tear();
+    return { bon, rect };
+  }
+
+  function forceReleaseActivePrintToDesk() {
+    const detached = detachActivePrint(false);
+    if (!detached) return;
+    const { bon, rect } = detached;
+    bon.location = 'desk';
+    bon.x = clamp(rect.left || 40, 14, Math.max(14, window.innerWidth - 244));
+    bon.y = clamp((rect.top || 160) + 30, 90, Math.max(90, window.innerHeight - 220));
+    bon.rot = (Math.random() * 5 - 2.5);
+    bon.z = ++topZ;
     saveState();
     renderDeskBons();
   }
 
   function tearOntoDeskAnimated() {
-    if (!activePrint) return;
-    const { bon, carrierEl } = activePrint;
-    const rect = carrierEl.getBoundingClientRect();
-    SFX.tear();
+    const detached = detachActivePrint(true);
+    if (!detached) return;
+    const { bon, rect } = detached;
 
-    clearInterval(activePrint.timer);
-    clearTimeout(activePrint.safetyTimer);
-    activePrint = null;
-    printStage.innerHTML = '';
-    printStage.classList.remove('has-bon');
-
+    const maxDeskX = Math.max(12, window.innerWidth - 244);
+    const minDeskX = Math.min(312, maxDeskX);
+    const prefMaxX = Math.max(minDeskX, window.innerWidth - 470);
     const targetX = isMobile()
-      ? clamp((window.innerWidth - 210) * 0.5 + (Math.random() * 28 - 14), 12, window.innerWidth - 222)
-      : clamp(rect.left + 270 + (Math.random() * 70 - 20), 312, window.innerWidth - 470);
+      ? clamp((window.innerWidth - 210) * 0.5 + (Math.random() * 28 - 14), 12, Math.max(12, window.innerWidth - 222))
+      : clamp(rect.left + 270 + (Math.random() * 70 - 20), minDeskX, prefMaxX);
     const targetY = isMobile()
-      ? clamp(168 + Math.random() * 44, 150, window.innerHeight - 280)
-      : clamp(rect.top + 28 + (Math.random() * 55 - 20), 70, window.innerHeight - 310);
+      ? clamp(168 + Math.random() * 44, 150, Math.max(150, window.innerHeight - 280))
+      : clamp(rect.top + 28 + (Math.random() * 55 - 20), 70, Math.max(70, window.innerHeight - 310));
 
     bon.location = 'desk';
     bon.x = rect.left;
     bon.y = rect.top;
     bon.rot = -6;
     bon.z = ++topZ;
-    if (!state.bons.find(b => b.id === bon.id)) state.bons.push(bon);
     saveState();
 
     const el = createDeskBonElement(bon);
@@ -6939,23 +7013,15 @@
   }
 
   function tearAndStartDrag(pointerEvent) {
-    if (!activePrint) return;
-    const { bon, carrierEl } = activePrint;
-    const rect = carrierEl.getBoundingClientRect();
-    SFX.tear();
-
-    clearInterval(activePrint.timer);
-    clearTimeout(activePrint.safetyTimer);
-    activePrint = null;
-    printStage.innerHTML = '';
-    printStage.classList.remove('has-bon');
+    const detached = detachActivePrint(true);
+    if (!detached) return;
+    const { bon, rect } = detached;
 
     bon.location = 'desk';
     bon.x = rect.left;
     bon.y = rect.top;
     bon.rot = 0;
     bon.z = ++topZ;
-    if (!state.bons.find(b => b.id === bon.id)) state.bons.push(bon);
     saveState();
 
     const el = createDeskBonElement(bon);
@@ -6983,21 +7049,7 @@
       e.preventDefault();
       e.stopPropagation();
 
-      if (editingTimeBonId && editingTimeBonId !== bon.id) {
-        const prev = editingTimeBonId;
-        editingTimeBonId = null;
-        refreshSingleDeskBon(prev);
-      }
-      if (editingTitleBonId && editingTitleBonId !== bon.id) {
-        const prev = editingTitleBonId;
-        editingTitleBonId = null;
-        refreshSingleDeskBon(prev);
-      }
-      if (editingTodoRef && editingTodoRef.bonId !== bon.id) {
-        const prevBonId = editingTodoRef.bonId;
-        editingTodoRef = null;
-        refreshSingleDeskBon(prevBonId);
-      }
+      commitActiveEdit(bon.id);
 
       const rect = wrap.getBoundingClientRect();
       beginGlobalDrag(bon, wrap, e, rect);
@@ -7026,8 +7078,6 @@
       pointerId: e.pointerId,
       offsetX: e.clientX - initialRect.left,
       offsetY: e.clientY - initialRect.top,
-      startClientX: e.clientX,
-      startClientY: e.clientY,
       originX: initialRect.left,
       originY: initialRect.top,
       originRot: bon.rot || 0,
@@ -7209,34 +7259,42 @@
       scale: d.curScale
     };
 
-    if (commitDrop && d.hoverCalcTarget && d.bon.type === 'calc' && d.bon.calcData) {
-      loadCalcBonIntoCalculator(d.bon);
+    const settleDraggedBon = (x, y, rot, durMs) => {
       d.wrapEl.classList.remove('dragging');
-      const wBack = d.wrapEl.offsetWidth || 232;
-      const backX = clamp(d.originX, 12, window.innerWidth - wBack - 12);
-      const backY = clamp(d.originY, 12, window.innerHeight - 130);
       d.bon.location = 'desk';
-      d.bon.x = backX;
-      d.bon.y = backY;
-      d.bon.rot = d.originRot;
+      d.bon.x = x;
+      d.bon.y = y;
+      d.bon.rot = rot;
       d.bon.z = ++topZ;
       saveState();
-      d.wrapEl.style.transition = 'left 0.28s cubic-bezier(.22,1,.36,1), top 0.28s cubic-bezier(.22,1,.36,1), transform 0.28s cubic-bezier(.22,1,.36,1)';
-      d.wrapEl.style.left = backX + 'px';
-      d.wrapEl.style.top = backY + 'px';
-      d.wrapEl.style.transform = `rotate(${d.originRot.toFixed(1)}deg)`;
+
+      const sec = (durMs / 1000).toFixed(2);
+      const cardSec = ((durMs + 20) / 1000).toFixed(2);
+      d.wrapEl.style.transition = `left ${sec}s cubic-bezier(.22,1,.36,1), top ${sec}s cubic-bezier(.22,1,.36,1), transform ${sec}s cubic-bezier(.22,1,.36,1)`;
+      d.wrapEl.style.left = x + 'px';
+      d.wrapEl.style.top = y + 'px';
+      d.wrapEl.style.transform = `rotate(${rot.toFixed(1)}deg)`;
       if (d.cardEl) {
         d.cardEl.style.transformOrigin = '50% 8%';
-        d.cardEl.style.transition = 'transform 0.28s cubic-bezier(.22,1,.36,1), box-shadow 0.28s ease';
+        d.cardEl.style.transition = `transform ${cardSec}s cubic-bezier(.22,1,.36,1), box-shadow ${cardSec}s ease`;
         d.cardEl.style.transform = 'scale(1) rotateZ(0deg) rotateX(0deg) rotateY(0deg)';
         d.cardEl.style.boxShadow = '';
       }
       if (d.sheenEl) d.sheenEl.style.background = '';
+
       deskLayerResetTimer = setTimeout(() => {
         if (d.wrapEl) d.wrapEl.style.transition = '';
         if (d.cardEl) d.cardEl.style.transition = '';
         if (!dragCtx) deskLayer.classList.remove('is-dragging-active');
-      }, 300);
+      }, durMs + 40);
+    };
+
+    if (commitDrop && d.hoverCalcTarget && d.bon.type === 'calc' && d.bon.calcData) {
+      loadCalcBonIntoCalculator(d.bon);
+      const wBack = d.wrapEl.offsetWidth || 232;
+      const backX = clamp(d.originX, 12, Math.max(12, window.innerWidth - wBack - 12));
+      const backY = clamp(d.originY, 12, Math.max(12, window.innerHeight - 130));
+      settleDraggedBon(backX, backY, d.originRot, 280);
       return;
     }
 
@@ -7272,37 +7330,12 @@
       lastTitleTap = { id: d.bon.id, time: nowMs };
     }
 
-    d.wrapEl.classList.remove('dragging');
     const padX = 12, padY = 12;
     const w = d.wrapEl.offsetWidth || 232;
-    const finalX = clamp(d.curX, padX, window.innerWidth - w - padX);
-    const finalY = clamp(d.curY, padY, window.innerHeight - 130);
+    const finalX = clamp(d.curX, padX, Math.max(padX, window.innerWidth - w - padX));
+    const finalY = clamp(d.curY, padY, Math.max(padY, window.innerHeight - 130));
     const settleRot = clamp(d.rotZ * 0.25, -5, 5);
-
-    d.bon.location = 'desk';
-    d.bon.x = finalX;
-    d.bon.y = finalY;
-    d.bon.rot = settleRot;
-    d.bon.z = ++topZ;
-    saveState();
-
-    d.wrapEl.style.transition = 'left 0.24s cubic-bezier(.22,1,.36,1), top 0.24s cubic-bezier(.22,1,.36,1), transform 0.24s cubic-bezier(.22,1,.36,1)';
-    d.wrapEl.style.left = finalX + 'px';
-    d.wrapEl.style.top = finalY + 'px';
-    d.wrapEl.style.transform = `rotate(${settleRot.toFixed(1)}deg)`;
-    if (d.cardEl) {
-      d.cardEl.style.transformOrigin = '50% 8%';
-      d.cardEl.style.transition = 'transform 0.26s cubic-bezier(.22,1,.36,1), box-shadow 0.26s ease';
-      d.cardEl.style.transform = 'scale(1) rotateZ(0deg) rotateX(0deg) rotateY(0deg)';
-      d.cardEl.style.boxShadow = '';
-    }
-    if (d.sheenEl) d.sheenEl.style.background = '';
-
-    deskLayerResetTimer = setTimeout(() => {
-      if (d.wrapEl) d.wrapEl.style.transition = '';
-      if (d.cardEl) d.cardEl.style.transition = '';
-      if (!dragCtx) deskLayer.classList.remove('is-dragging-active');
-    }, 280);
+    settleDraggedBon(finalX, finalY, settleRot, 240);
   }
 
   /* =========================================================
@@ -7686,22 +7719,8 @@
   }
 
   function closeTrayRail() {
+    commitActiveEdit();
     openTrayKey = null;
-    if (editingTimeBonId) {
-      const prev = editingTimeBonId;
-      editingTimeBonId = null;
-      refreshSingleDeskBon(prev);
-    }
-    if (editingTitleBonId) {
-      const prev = editingTitleBonId;
-      editingTitleBonId = null;
-      refreshSingleDeskBon(prev);
-    }
-    if (editingTodoRef) {
-      const prevBonId = editingTodoRef.bonId;
-      editingTodoRef = null;
-      refreshSingleDeskBon(prevBonId);
-    }
     resetTrayFilter();
     trayRailBackdrop.classList.remove('open', 'closing-for-drag');
   }
@@ -7852,6 +7871,7 @@
 
       const rect = slotEl.getBoundingClientRect();
       cleanup();
+      commitActiveEdit();
 
       bon.location = 'desk';
       bon.x = rect.left;
@@ -7861,15 +7881,16 @@
       saveState();
 
       openTrayKey = null;
+      resetTrayFilter();
       trayRailBackdrop.classList.add('closing-for-drag');
       trayRailBackdrop.classList.remove('open');
 
       renderWireTrays();
 
-      const deskEl = createDeskBonElement(bon);
-      deskLayer.appendChild(deskEl);
+      const bonEl = createDeskBonElement(bon);
+      deskLayer.appendChild(bonEl);
 
-      beginGlobalDrag(bon, deskEl, e, rect);
+      beginGlobalDrag(bon, bonEl, e, rect);
       updateDropTargets(e.clientX, e.clientY);
     };
 
@@ -8190,14 +8211,35 @@
       flashCalcLcdStatus('÷ 0!');
       showGlobalToast('Division durch 0 nicht möglich');
       renderTapeCalculator();
+      return false;
+    };
+
+    const makeTapeOpLine = (op, cur) => {
+      if (op === '-') {
+        return {
+          val: -cur,
+          valText: cur < 0 ? `(${formatDECurrency(cur)})` : `-${formatDECurrency(cur)}`,
+          op: opSymbol(op),
+          note: '',
+          isNeg: cur >= 0,
+          isSub: false
+        };
+      }
+      return {
+        val: cur,
+        valText: formatDECurrency(cur),
+        op: opSymbol(op),
+        note: '',
+        isNeg: cur < 0,
+        isSub: false
+      };
     };
 
     // Smart Sales Percentage (e.g. 1200 - 15% - 3%)
     if (key === 'PCT') {
       const pctVal = getCalcEntryNumber();
       if (calcAcc !== null && calcPendingOp === '/' && pctVal === 0) {
-        rejectDivByZero();
-        return;
+        return rejectDivByZero();
       }
       pushTapeSnapshot();
       if (calcAcc !== null && calcPendingOp) {
@@ -8207,10 +8249,10 @@
           const next = calcAcc + signedDelta;
           tapeLines.push({
             val: signedDelta,
-            valText: (calcPendingOp === '-' ? '-' : '') + formatDECurrency(Math.abs(delta)),
+            valText: (signedDelta < 0 ? '-' : '') + formatDECurrency(Math.abs(delta)),
             op: opSymbol(calcPendingOp),
             note: `${calcPendingOp === '-' ? '-' : '+'}${formatDENumber(pctVal)}%`,
-            isNeg: calcPendingOp === '-' || signedDelta < 0,
+            isNeg: signedDelta < 0,
             isSub: false
           });
           tapeLines.push({
@@ -8259,17 +8301,16 @@
         calcResetEntry = true;
       }
       renderTapeCalculator();
-      return;
+      return true;
     }
 
     // Operators: + - * /
     if (['+', '-', '*', '/'].includes(key)) {
       const cur = getCalcEntryNumber();
       if (calcAcc !== null && calcPendingOp && !calcResetEntry && calcPendingOp === '/' && cur === 0) {
-        rejectDivByZero();
-        return;
+        return rejectDivByZero();
       }
-      if (calcPendingOp === key && calcResetEntry) return;
+      if (calcPendingOp === key && calcResetEntry) return true;
       pushTapeSnapshot();
       if (calcAcc === null) {
         calcAcc = cur;
@@ -8280,21 +8321,14 @@
         calcAcc = cur;
       } else if (calcPendingOp && !calcResetEntry) {
         const next = applyBinaryOp(calcAcc, calcPendingOp, cur);
-        tapeLines.push({
-          val: calcPendingOp === '-' ? -cur : cur,
-          valText: (calcPendingOp === '-' ? '-' : '') + formatDECurrency(Math.abs(cur)),
-          op: opSymbol(calcPendingOp),
-          note: '',
-          isNeg: calcPendingOp === '-' || cur < 0,
-          isSub: false
-        });
+        tapeLines.push(makeTapeOpLine(calcPendingOp, cur));
         calcAcc = next;
         setCalcEntryFromNumber(next);
       }
       calcPendingOp = key;
       calcResetEntry = true;
       renderTapeCalculator();
-      return;
+      return true;
     }
 
     // Equals / Subtotal
@@ -8302,19 +8336,11 @@
       const cur = getCalcEntryNumber();
       if (calcAcc !== null && calcPendingOp) {
         if (calcPendingOp === '/' && cur === 0) {
-          rejectDivByZero();
-          return;
+          return rejectDivByZero();
         }
         pushTapeSnapshot();
         const next = applyBinaryOp(calcAcc, calcPendingOp, cur);
-        tapeLines.push({
-          val: calcPendingOp === '-' ? -cur : cur,
-          valText: (calcPendingOp === '-' ? '-' : '') + formatDECurrency(Math.abs(cur)),
-          op: opSymbol(calcPendingOp),
-          note: '',
-          isNeg: calcPendingOp === '-' || cur < 0,
-          isSub: false
-        });
+        tapeLines.push(makeTapeOpLine(calcPendingOp, cur));
         tapeLines.push({
           val: next,
           valText: formatDECurrency(next),
@@ -8334,7 +8360,9 @@
         calcResetEntry = true;
       }
       renderTapeCalculator();
+      return true;
     }
+    return true;
   }
 
   [calcKeypadTop, calcKeypad].forEach(pad => {
@@ -8392,6 +8420,7 @@
       computedField = kalkMargeInput;
     } else if (dSet.has('ep') && dSet.has('marge')) {
       if (marge >= 100) {
+        kalkVkInput.value = '';
         kalkComputed = null;
         kalkResultBox.innerHTML = `<div class="calc-tape-empty" style="color:var(--stamp-red);">Marge muss unter 100 % liegen</div>`;
         return;
@@ -8499,21 +8528,11 @@
           return;
         }
         const title = calcTitleInput.value.trim() || `Kalkulation (${formatDECurrency(kalkComputed.marge, 1)} %)`;
-        const newBon = {
-          id: uid(),
-          num: state.nextNum++,
+        const newBon = createBon({
           type: 'calc',
           title,
-          durationMin: null,
-          elapsedMs: 0,
-          timerStartedAt: null,
-          todos: [],
-          calcData: { mode: 'kalk', ...kalkComputed },
-          location: 'printing',
-          x: 0, y: 0, rot: 0,
-          z: ++topZ,
-          createdAt: Date.now()
-        };
+          calcData: { mode: 'kalk', ...kalkComputed }
+        });
         calcTitleInput.value = '';
         resetKalkulation();
         saveState();
@@ -8522,10 +8541,8 @@
       }
 
       // Tape mode: commit pending operation before printing if user didn't hit '=' yet
-      if (calcPendingOp && !calcResetEntry) {
-        handleTapeKey('=');
-      } else if (tapeLines.length === 0 && !calcResetEntry) {
-        handleTapeKey('=');
+      if ((calcPendingOp && !calcResetEntry) || (tapeLines.length === 0 && !calcResetEntry)) {
+        if (!handleTapeKey('=')) return;
       }
       if (!tapeLines.length) {
         showGlobalToast('Rechenstreifen ist noch leer');
@@ -8540,25 +8557,11 @@
         cleanLines.pop();
       }
 
-      const newBon = {
-        id: uid(),
-        num: state.nextNum++,
+      const newBon = createBon({
         type: 'calc',
         title,
-        durationMin: null,
-        elapsedMs: 0,
-        timerStartedAt: null,
-        todos: [],
-        calcData: {
-          mode: 'tape',
-          lines: cleanLines,
-          total: finalTotal
-        },
-        location: 'printing',
-        x: 0, y: 0, rot: 0,
-        z: ++topZ,
-        createdAt: Date.now()
-      };
+        calcData: { mode: 'tape', lines: cleanLines, total: finalTotal }
+      });
 
       calcTitleInput.value = '';
       resetTapeCalculator();
@@ -8576,20 +8579,11 @@
     const title = compTitle.value.trim() || (composerTodos.length ? composerTodos[0] : 'Kurze Notiz');
     const todos = composerTodos.map(t => ({ id: uid(), text: t, done: false }));
 
-    const newBon = {
-      id: uid(),
-      num: state.nextNum++,
-      type: 'work',
+    const newBon = createBon({
       title,
       durationMin: selectedMinutes,
-      elapsedMs: 0,
-      timerStartedAt: null,
-      todos,
-      location: 'printing',
-      x: 0, y: 0, rot: 0,
-      z: ++topZ,
-      createdAt: Date.now()
-    };
+      todos
+    });
 
     compTitle.value = '';
     composerTodos = [];
@@ -9466,12 +9460,7 @@
     }
   }
 
-  function flashArchiveToast(msg) {
-    archToast.textContent = msg;
-    setTimeout(() => {
-      if (archToast.textContent === msg) archToast.textContent = '';
-    }, 3000);
-  }
+  const flashArchiveToast = msg => flashStatusMsg(archToast, msg, 3000);
 
   let archSearchQuery = '';
   const WEEKDAY_SHORT_DE = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
@@ -9772,6 +9761,17 @@
     renderArchiveForDate(archDateInput.value);
   }
 
+  function computeSummaryTopBlocks(timedBlocks, totalSeconds) {
+    timedBlocks.sort((a, b) => b.durationSec - a.durationSec);
+    const maxBlock = timedBlocks[0] || { title: '—', durationSec: 0 };
+    const topBlocks = timedBlocks.slice(0, 3).map(tb => ({
+      title: tb.title,
+      durationSec: tb.durationSec,
+      pct: totalSeconds > 0 ? Math.round((tb.durationSec / totalSeconds) * 100) : 0
+    }));
+    return { maxBlock, topBlocks };
+  }
+
   function printDailySummary(isoDate) {
     const workBons = getWorkBonsForDate(isoDate);
     if (!workBons.length) return;
@@ -9786,31 +9786,16 @@
       const doneTodos = (b.todos || []).filter(t => t.done).map(t => t.text);
       doneTodoCount += doneTodos.length;
       if (durSec > 0) timedBlocks.push({ title: b.title, durationSec: durSec });
-      return {
-        title: b.title,
-        durationSec: durSec,
-        doneTodos
-      };
+      return { title: b.title, durationSec: durSec, doneTodos };
     });
 
-    timedBlocks.sort((a, b) => b.durationSec - a.durationSec);
-    const maxBlock = timedBlocks[0] || { title: '—', durationSec: 0 };
+    const { maxBlock, topBlocks } = computeSummaryTopBlocks(timedBlocks, totalSeconds);
     const avgSeconds = timedBlocks.length ? Math.round(totalSeconds / timedBlocks.length) : 0;
-    const topBlocks = timedBlocks.slice(0, 3).map(tb => ({
-      title: tb.title,
-      durationSec: tb.durationSec,
-      pct: totalSeconds > 0 ? Math.round((tb.durationSec / totalSeconds) * 100) : 0
-    }));
 
-    const summaryBon = {
-      id: uid(),
-      num: state.nextNum++,
+    const summaryBon = createBon({
       type: 'summary',
       title: `Tagesfazit ${formatDE(isoDate)}`,
       durationMin: totalSeconds ? Math.round(totalSeconds / 60) : null,
-      elapsedMs: 0,
-      timerStartedAt: null,
-      todos: [],
       summaryData: {
         date: isoDate,
         bonCount: workBons.length,
@@ -9821,12 +9806,8 @@
         maxBlockSec: maxBlock.durationSec,
         topBlocks,
         entries
-      },
-      location: 'printing',
-      x: 0, y: 0, rot: 0,
-      z: ++topZ,
-      createdAt: Date.now()
-    };
+      }
+    });
 
     saveState();
     closeArchiveModal();
@@ -9849,9 +9830,7 @@
       byDate.get(dISO).push(b);
     });
 
-    const sortedDates = Array.from(byDate.keys()).sort();
-    const flatEntries = [];
-    const dayGroups = sortedDates.map(dISO => {
+    const dayGroups = Array.from(byDate.keys()).sort().map(dISO => {
       const dt = new Date(dISO + 'T12:00:00');
       const dayLabel = `${WEEKDAY_SHORT_DE[dt.getDay()]} ${formatDE(dISO).slice(0, 6)}`;
       let daySec = 0;
@@ -9862,55 +9841,34 @@
         const doneTodos = (b.todos || []).filter(t => t.done).map(t => t.text);
         doneTodoCount += doneTodos.length;
         if (durSec > 0) timedBlocks.push({ title: b.title, durationSec: durSec });
-        const item = { title: b.title, durationSec: durSec, doneTodos };
-        flatEntries.push(item);
-        return item;
+        return { title: b.title, durationSec: durSec, doneTodos };
       });
       return { date: dISO, dayLabel, totalSec: daySec, entries };
     });
 
-    timedBlocks.sort((a, b) => b.durationSec - a.durationSec);
-    const maxBlock = timedBlocks[0] || { title: '—', durationSec: 0 };
-    const activeDays = dayGroups.length;
-    const avgPerDaySec = activeDays ? Math.round(totalSeconds / activeDays) : 0;
-    const topBlocks = timedBlocks.slice(0, 3).map(tb => ({
-      title: tb.title,
-      durationSec: tb.durationSec,
-      pct: totalSeconds > 0 ? Math.round((tb.durationSec / totalSeconds) * 100) : 0
-    }));
+    const { maxBlock, topBlocks } = computeSummaryTopBlocks(timedBlocks, totalSeconds);
+    const avgPerDaySec = dayGroups.length ? Math.round(totalSeconds / dayGroups.length) : 0;
 
-    const weeklyBon = {
-      id: uid(),
-      num: state.nextNum++,
+    const weeklyBon = createBon({
       type: 'summary',
       title: `Wochenfazit KW ${wk.kw} (${formatDE(wk.startISO).slice(0, 6)}–${formatDE(wk.endISO)})`,
       durationMin: totalSeconds ? Math.round(totalSeconds / 60) : null,
-      elapsedMs: 0,
-      timerStartedAt: null,
-      todos: [],
       summaryData: {
         period: 'week',
         kw: wk.kw,
-        year: wk.year,
         startDate: wk.startISO,
         endDate: wk.endISO,
         date: isoDate,
         bonCount: workBons.length,
         doneTodoCount,
         totalSeconds,
-        activeDays,
         avgPerDaySec,
         maxBlockTitle: maxBlock.title,
         maxBlockSec: maxBlock.durationSec,
         topBlocks,
-        dayGroups,
-        entries: flatEntries
-      },
-      location: 'printing',
-      x: 0, y: 0, rot: 0,
-      z: ++topZ,
-      createdAt: Date.now()
-    };
+        dayGroups
+      }
+    });
 
     saveState();
     closeArchiveModal();
@@ -10237,12 +10195,7 @@
     }
   }
 
-  function flashNotifyToast(msg) {
-    notifyToast.textContent = msg;
-    setTimeout(() => {
-      if (notifyToast.textContent === msg) notifyToast.textContent = '';
-    }, 3200);
-  }
+  const flashNotifyToast = msg => flashStatusMsg(notifyToast, msg, 3200);
 
   function syncNotifyUI() {
     const cfg = state.notify || defaultNotifyConfig();
@@ -10865,41 +10818,8 @@
 
   const deskTextureLoading = {};
 
-  function openTexCacheDB() {
-    return new Promise((resolve, reject) => {
-      if (!window.indexedDB) return reject(new Error('No IDB'));
-      const req = indexedDB.open(TEX_IDB_NAME, 1);
-      req.onupgradeneeded = () => {
-        if (!req.result.objectStoreNames.contains(TEX_IDB_STORE)) {
-          req.result.createObjectStore(TEX_IDB_STORE);
-        }
-      };
-      req.onsuccess = () => resolve(req.result);
-      req.onerror = () => reject(req.error);
-    });
-  }
-
-  async function loadCachedTexBlob(key) {
-    try {
-      const db = await openTexCacheDB();
-      return await new Promise(resolve => {
-        const tx = db.transaction(TEX_IDB_STORE, 'readonly');
-        const req = tx.objectStore(TEX_IDB_STORE).get(key);
-        req.onsuccess = () => resolve(req.result || null);
-        req.onerror = () => resolve(null);
-      });
-    } catch (_) {
-      return null;
-    }
-  }
-
-  async function saveCachedTexBlob(key, blob) {
-    try {
-      const db = await openTexCacheDB();
-      const tx = db.transaction(TEX_IDB_STORE, 'readwrite');
-      tx.objectStore(TEX_IDB_STORE).put(blob, key);
-    } catch (_) {}
-  }
+  const loadCachedTexBlob = key => idbGet(TEX_IDB_NAME, TEX_IDB_STORE, key);
+  const saveCachedTexBlob = (key, blob) => idbPut(TEX_IDB_NAME, TEX_IDB_STORE, key, blob);
 
   function applyDeskTextureURL(theme, url) {
     deskTextureCache[theme] = url;
@@ -11051,21 +10971,7 @@
       if (!composerCard.classList.contains('collapsed')) {
         setComposerOpen(false);
       }
-      if (editingTimeBonId) {
-        const prev = editingTimeBonId;
-        editingTimeBonId = null;
-        refreshSingleDeskBon(prev);
-      }
-      if (editingTitleBonId) {
-        const prev = editingTitleBonId;
-        editingTitleBonId = null;
-        refreshSingleDeskBon(prev);
-      }
-      if (editingTodoRef) {
-        const prevBonId = editingTodoRef.bonId;
-        editingTodoRef = null;
-        refreshSingleDeskBon(prevBonId);
-      }
+      commitActiveEdit();
     }
   });
 
@@ -11166,7 +11072,6 @@
   setInterval(tickStopwatches, 250);
   setInterval(checkScheduledNotifications, 15000);
   renderAll();
-  updateAppBadge();
   updateRunningTabTitle();
   initStoredFileHandle();
 
