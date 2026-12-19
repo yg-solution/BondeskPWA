@@ -1924,13 +1924,61 @@
 
   .bon-todo.done .bon-todo-text { color: #7c786f; }
 
+  .bon-todo.editing { cursor: default; }
+
+  .bon-todo-edit {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid rgba(30, 31, 34, 0.36);
+    background: #fffdf8;
+    border-radius: 3px;
+    padding: 1px 4px;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    line-height: 1.3;
+    color: #16171a;
+    outline: none;
+  }
+
+  .bon-todo-del {
+    border: none;
+    background: transparent;
+    color: #9b978d;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+    padding: 0 3px;
+    margin-top: 1px;
+    border-radius: 3px;
+    cursor: pointer;
+    flex-shrink: 0;
+    opacity: 0;
+    transition: opacity 0.14s ease, color 0.12s ease, background 0.12s ease;
+  }
+
+  .bon-todo:hover .bon-todo-del,
+  .bon-todo-del:focus {
+    opacity: 0.85;
+  }
+
+  .bon-todo-del:hover {
+    opacity: 1 !important;
+    color: var(--stamp-red);
+    background: rgba(184, 41, 36, 0.09);
+  }
+
+  @media (hover: none) {
+    .bon-todo-del { opacity: 0.48; }
+  }
+
   .strike-svg {
     position: absolute;
     left: -3px;
     right: -3px;
     top: 50%;
     width: calc(100% + 6px);
-    height: 12px;
+    height: 14px;
     transform: translateY(-50%);
     pointer-events: none;
     overflow: visible;
@@ -1941,9 +1989,14 @@
     stroke: #222328;
     stroke-width: 2.1;
     stroke-linecap: round;
-    stroke-dasharray: 260;
-    stroke-dashoffset: 260;
-    transition: stroke-dashoffset 0.34s cubic-bezier(.32, .85, .42, 1);
+    stroke-linejoin: round;
+    stroke-dasharray: 290;
+    stroke-dashoffset: 290;
+    transition: stroke-dashoffset 0.31s cubic-bezier(.32, .85, .42, 1);
+  }
+
+  .strike-path.secondary {
+    transition: stroke-dashoffset 0.25s cubic-bezier(.32, .85, .42, 1) 0.11s;
   }
 
   .bon-todo.done .strike-path { stroke-dashoffset: 0; }
@@ -2134,12 +2187,15 @@
     letter-spacing: 0.16em;
     transform: rotate(-11deg) scale(0.5);
     opacity: 0;
+    visibility: hidden;
+    animation: none;
     pointer-events: none;
     z-index: 5;
     mix-blend-mode: multiply;
   }
 
   .bon-stamp.show {
+    visibility: visible;
     animation: stampSlam 0.3s cubic-bezier(.2, 1.4, .4, 1) forwards;
   }
 
@@ -3343,6 +3399,43 @@
   }
 
   /* =========================================================
+     TOP-RIGHT DESK PLANNED-TIME RETRO COUNTER
+     ========================================================= */
+  #desk-plan-counter {
+    position: fixed;
+    top: 22px;
+    right: 24px;
+    z-index: 480;
+    padding: 6px 11px;
+    border-radius: 6px;
+    background: linear-gradient(180deg, rgba(28, 33, 30, 0.9) 0%, rgba(19, 22, 20, 0.94) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    box-shadow:
+      0 8px 20px rgba(0, 0, 0, 0.45),
+      inset 0 2px 5px rgba(0, 0, 0, 0.62),
+      0 1px 0 rgba(255, 255, 255, 0.06);
+    color: #dfe9d2;
+    font-family: var(--font-mono);
+    font-size: 13.5px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0.06em;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 8px rgba(176, 224, 150, 0.18);
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity 0.2s ease, transform 0.22s cubic-bezier(.22,1,.36,1), visibility 0.2s ease;
+  }
+
+  #desk-plan-counter.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  /* =========================================================
      MINIMAL CORNER CONTROLS (BACKUP + MUTE ONLY)
      ========================================================= */
   #corner-controls {
@@ -3778,6 +3871,13 @@
       min-width: 23px;
       height: 23px;
       font-size: 11px;
+    }
+
+    #desk-plan-counter {
+      top: 162px;
+      right: 12px;
+      padding: 5px 9px;
+      font-size: 12px;
     }
 
     #corner-controls {
@@ -4311,6 +4411,9 @@
     </button>
   </div>
 
+  <!-- TOP-RIGHT DESK PLANNED-TIME COUNTER -->
+  <div id="desk-plan-counter" aria-live="polite"></div>
+
   <!-- GLOBAL FLOATING TOAST -->
   <div id="global-toast"></div>
 
@@ -4430,8 +4533,9 @@
   let openTrayKey = null;
   let editingTimeBonId = null;
   let editingTitleBonId = null;
+  let editingTodoRef = null;
   let lastTitleTap = { id: null, time: 0 };
-  const todoClickTimers = new Map();
+  let lastTodoTap = { key: null, time: 0 };
 
   const supportsFS = typeof window.showSaveFilePicker === 'function' && typeof window.showOpenFilePicker === 'function';
   let fsFileHandle = null;
@@ -4443,6 +4547,7 @@
      DOM REFERENCES
      ========================================================= */
   const deskEl = document.getElementById('desk');
+  const deskPlanCounter = document.getElementById('desk-plan-counter');
   const themeBtn = document.getElementById('theme-btn');
   const themeColorMeta = document.querySelector('meta[name="theme-color"]');
   const deskLayer = document.getElementById('desk-layer');
@@ -4964,10 +5069,33 @@
     }
   }
 
+  function isBonCompleted(bon) {
+    const todos = bon && Array.isArray(bon.todos) ? bon.todos : [];
+    return todos.length > 0 && todos.every(t => t.done);
+  }
+
+  function updateDeskPlanCounter() {
+    if (!deskPlanCounter) return;
+    let totalMin = 0;
+    state.bons.forEach(b => {
+      if (b.location !== 'desk') return;
+      if (b.type === 'summary' || b.type === 'calc') return;
+      if (isBonCompleted(b)) return;
+      if (b.durationMin > 0) totalMin += b.durationMin;
+    });
+    if (totalMin > 0) {
+      deskPlanCounter.textContent = formatDuration(totalMin);
+      deskPlanCounter.classList.add('visible');
+    } else {
+      deskPlanCounter.classList.remove('visible');
+    }
+  }
+
   function saveState() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
     scheduleFileWrite();
     updateAppBadge();
+    updateDeskPlanCounter();
   }
 
   function applyImportedState(parsed, alsoWriteFile = true) {
@@ -5572,6 +5700,152 @@
     return `TPM-${String(bon.num).padStart(4, '0')}`;
   }
 
+  function hashString32(str) {
+    let h = 2166136261 >>> 0;
+    const s = String(str || 'todo');
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h >>> 0;
+  }
+
+  // Deterministic hand-drawn strike-through generator (8 distinct natural pen styles per to-do ID)
+  function getTodoStrikeSpec(todoId, salt = 0) {
+    const h0 = hashString32(`${todoId || 't'}:${salt}`);
+    const h1 = Math.imul(h0 ^ (h0 >>> 15), 2246822519) >>> 0;
+    const h2 = Math.imul(h1 ^ (h1 >>> 13), 3266489917) >>> 0;
+    const r = (val, shift) => ((val >>> shift) & 255) / 255;
+
+    const style = h0 % 8;
+    const dy = (r(h1, 0) - 0.5) * 1.9;
+    const x0 = 1 + r(h1, 8) * 3.2;
+    const x1 = 238 + r(h1, 16) * 5.2;
+    const xm = (x0 + x1) * 0.5 + (r(h2, 0) - 0.5) * 26;
+    const strokeWidth = +(1.78 + r(h2, 8) * 0.72).toFixed(2);
+    const opacity = +(0.78 + r(h2, 16) * 0.17).toFixed(2);
+    const inks = ['#1a1b1f', '#222328', '#2a2b31', '#16181c'];
+    const stroke = inks[(h0 >>> 3) % inks.length];
+
+    const y = v => +(clamp(v + dy, 1.4, 12.6)).toFixed(2);
+    const f = v => +v.toFixed(1);
+    const paths = [];
+
+    if (style === 0) {
+      // Gentle upward arch (quick ballpoint pull)
+      const bow = 2.2 + r(h0, 8) * 1.5;
+      paths.push({
+        pts: [[x0, y(7.6)], [xm, y(7.6 - bow)], [x1, y(7.2)]],
+        type: 'Q', width: strokeWidth, opacity
+      });
+    } else if (style === 1) {
+      // Relaxed downward dip
+      const bow = 2.0 + r(h0, 8) * 1.6;
+      paths.push({
+        pts: [[x0, y(6.2)], [xm, y(6.2 + bow)], [x1, y(6.6)]],
+        type: 'Q', width: strokeWidth, opacity
+      });
+    } else if (style === 2) {
+      // Brisk ascending slash (lower-left -> upper-right)
+      paths.push({
+        pts: [[x0, y(9.1)], [xm, y(6.3)], [x1, y(4.5)]],
+        type: 'Q', width: strokeWidth, opacity
+      });
+    } else if (style === 3) {
+      // Brisk descending slash (upper-left -> lower-right)
+      paths.push({
+        pts: [[x0, y(4.7)], [xm, y(7.2)], [x1, y(9.0)]],
+        type: 'Q', width: strokeWidth, opacity
+      });
+    } else if (style === 4) {
+      // Double-stroke felt-tip pass (confident stroke + slightly offset shorter second flick)
+      paths.push({
+        pts: [[x0, y(6.6)], [xm - 10, y(5.0)], [x1, y(6.9)]],
+        type: 'Q', width: strokeWidth, opacity
+      });
+      paths.push({
+        pts: [[x0 + 8, y(8.7)], [xm + 14, y(7.4)], [x1 - 10, y(8.2)]],
+        type: 'Q', width: +(strokeWidth * 0.78).toFixed(2), opacity: +(opacity * 0.72).toFixed(2), secondary: true
+      });
+    } else if (style === 5) {
+      // Organic S-wave (up then down)
+      const q1 = x0 + (x1 - x0) * 0.32;
+      const q2 = x0 + (x1 - x0) * 0.68;
+      paths.push({
+        pts: [[x0, y(7.4)], [q1, y(4.1)], [q2, y(9.7)], [x1, y(6.4)]],
+        type: 'C', width: strokeWidth, opacity
+      });
+    } else if (style === 6) {
+      // Reverse S-wave (down then up)
+      const q1 = x0 + (x1 - x0) * 0.34;
+      const q2 = x0 + (x1 - x0) * 0.66;
+      paths.push({
+        pts: [[x0, y(6.3)], [q1, y(9.8)], [q2, y(4.2)], [x1, y(7.3)]],
+        type: 'C', width: strokeWidth, opacity
+      });
+    } else {
+      // Slightly jittery hand-drawn double-pass with flick
+      const q1 = x0 + (x1 - x0) * 0.36;
+      const q2 = x0 + (x1 - x0) * 0.72;
+      paths.push({
+        pts: [[x0, y(7.2)], [q1, y(5.6)], [q2, y(8.3)], [x1, y(5.9)]],
+        type: 'C', width: strokeWidth, opacity
+      });
+      paths.push({
+        pts: [[x0 + 18, y(5.4)], [xm, y(7.9)], [x1 - 6, y(7.0)]],
+        type: 'Q', width: +(strokeWidth * 0.72).toFixed(2), opacity: +(opacity * 0.64).toFixed(2), secondary: true
+      });
+    }
+
+    const svgPaths = paths.map(p => {
+      let d;
+      if (p.type === 'Q') {
+        const [[ax, ay], [bx, by], [cx, cy]] = p.pts;
+        d = `M ${f(ax)},${ay} Q ${f(bx)},${by} ${f(cx)},${cy}`;
+      } else {
+        const [[ax, ay], [bx, by], [cx, cy], [dx, dy2]] = p.pts;
+        d = `M ${f(ax)},${ay} C ${f(bx)},${by} ${f(cx)},${cy} ${f(dx)},${dy2}`;
+      }
+      return { ...p, d };
+    });
+
+    return { stroke, paths: svgPaths };
+  }
+
+  function buildTodoStrikeSVG(todoId) {
+    const spec = getTodoStrikeSpec(todoId, 0);
+    const pathsHtml = spec.paths.map(p =>
+      `<path class="strike-path${p.secondary ? ' secondary' : ''}" d="${p.d}" style="stroke:${spec.stroke}; stroke-width:${p.width}; opacity:${p.opacity};"/>`
+    ).join('');
+    return `<svg class="strike-svg" viewBox="0 0 245 14" preserveAspectRatio="none">${pathsHtml}</svg>`;
+  }
+
+  function drawCanvasTodoStrike(ctx, xStart, yMid, width, todoId, lineIdx) {
+    const spec = getTodoStrikeSpec(todoId, lineIdx || 0);
+    const mapX = vx => xStart + (vx / 245) * width;
+    const mapY = vy => yMid + (vy - 7) * 0.85;
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    spec.paths.forEach(p => {
+      ctx.strokeStyle = spec.stroke;
+      ctx.globalAlpha = p.opacity;
+      ctx.lineWidth = Math.max(1.3, p.width * 0.88);
+      ctx.beginPath();
+      if (p.type === 'Q') {
+        const [[ax, ay], [bx, by], [cx, cy]] = p.pts;
+        ctx.moveTo(mapX(ax), mapY(ay));
+        ctx.quadraticCurveTo(mapX(bx), mapY(by), mapX(cx), mapY(cy));
+      } else {
+        const [[ax, ay], [bx, by], [cx, cy], [dx, dy2]] = p.pts;
+        ctx.moveTo(mapX(ax), mapY(ay));
+        ctx.bezierCurveTo(mapX(bx), mapY(by), mapX(cx), mapY(cy), mapX(dx), mapY(dy2));
+      }
+      ctx.stroke();
+    });
+    ctx.restore();
+  }
+
   function punctureHoleSVG() {
     return `
       <svg class="bon-puncture" viewBox="0 0 24 24">
@@ -5960,18 +6234,24 @@
     const todosListHtml = todos.length ? `
       <hr class="bon-divider" />
       <ul class="bon-todos">
-        ${todos.map((t, idx) => {
-          const waveY = 6 + ((idx % 3) - 1) * 1.1;
-          const pathD = `M 2,${waveY} Q 55,${waveY - 2.3} 115,${waveY + 1.2} T 240,${waveY - 0.8}`;
+        ${todos.map(t => {
+          const isEditingThis = !!(interactive && editingTodoRef && editingTodoRef.bonId === bon.id && editingTodoRef.todoId === t.id);
+          if (isEditingThis) {
+            return `
+              <li class="bon-todo editing ${t.done ? 'done' : ''}" data-todo-id="${t.id}" data-bon-id="${bon.id}" data-no-drag="1">
+                <span class="bon-todo-box">${t.done ? '✓' : ''}</span>
+                <input type="text" class="bon-todo-edit" data-todo-edit="${t.id}" data-no-drag="1" value="${escHtml(t.text)}" autocomplete="off" />
+              </li>
+            `;
+          }
           return `
-            <li class="bon-todo ${t.done ? 'done' : ''}" data-todo-id="${t.id}" data-bon-id="${bon.id}" data-no-drag="1" title="Klick: abhaken · Doppelklick: löschen">
-              <span class="bon-todo-box">${t.done ? '✓' : ''}</span>
-              <span class="bon-todo-text">
+            <li class="bon-todo ${t.done ? 'done' : ''}" data-todo-id="${t.id}" data-bon-id="${bon.id}" data-no-drag="1">
+              <span class="bon-todo-box" title="Abhaken">${t.done ? '✓' : ''}</span>
+              <span class="bon-todo-text" data-todo-text="${t.id}" title="Klick: abhaken · Doppelklick: bearbeiten">
                 ${escHtml(t.text)}
-                <svg class="strike-svg" viewBox="0 0 245 12" preserveAspectRatio="none">
-                  <path class="strike-path" d="${pathD}"/>
-                </svg>
+                ${buildTodoStrikeSVG(t.id)}
               </span>
+              ${interactive ? `<button type="button" class="bon-todo-del" data-todo-del="${t.id}" data-no-drag="1" title="To-do löschen" aria-label="To-do löschen">×</button>` : ''}
             </li>
           `;
         }).join('')}
@@ -6036,6 +6316,7 @@
     renderSpikePile();
     if (openTrayKey) renderTrayRailContent(openTrayKey, false);
     updateAppBadge();
+    updateDeskPlanCounter();
   }
 
   function renderDeskBons() {
@@ -6204,22 +6485,68 @@
     }
 
     containerEl.querySelectorAll('.bon-todo').forEach(li => {
-      li.addEventListener('click', e => {
-        e.stopPropagation();
-        const todoId = li.dataset.todoId;
-        const pending = todoClickTimers.get(todoId);
-        if (pending) {
-          // Second click within window -> delete to-do cleanly without toggling
-          clearTimeout(pending);
-          todoClickTimers.delete(todoId);
+      const todoId = li.dataset.todoId;
+
+      const delBtn = li.querySelector('[data-todo-del]');
+      if (delBtn) {
+        delBtn.addEventListener('click', e => {
+          e.stopPropagation();
           deleteBonTodo(bon.id, todoId);
-          return;
+        });
+      }
+
+      const editInput = li.querySelector('[data-todo-edit]');
+      if (editInput) {
+        let cancelled = false;
+        let committed = false;
+        const finishTodoEdit = () => {
+          if (committed) return;
+          committed = true;
+          const item = (bon.todos || []).find(t => t.id === todoId);
+          if (!cancelled && item) {
+            const val = editInput.value.trim();
+            if (val) item.text = val;
+          }
+          if (editingTodoRef && editingTodoRef.bonId === bon.id && editingTodoRef.todoId === todoId) {
+            editingTodoRef = null;
+          }
+          saveState();
+          refreshSingleDeskBon(bon.id);
+          syncBonQrDom(bon.id);
+        };
+        editInput.addEventListener('click', e => e.stopPropagation());
+        editInput.addEventListener('keydown', e => {
+          e.stopPropagation();
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            finishTodoEdit();
+          } else if (e.key === 'Escape') {
+            e.preventDefault();
+            cancelled = true;
+            finishTodoEdit();
+          }
+        });
+        editInput.addEventListener('blur', finishTodoEdit);
+        return;
+      }
+
+      li.addEventListener('dblclick', e => e.stopPropagation());
+
+      li.addEventListener('click', e => {
+        if (e.target.closest('.bon-todo-del') || e.target.closest('.bon-todo-edit')) return;
+        e.stopPropagation();
+        toggleBonTodoDone(bon.id, todoId, li, containerEl);
+
+        if (e.target.closest('[data-todo-text]')) {
+          const tapKey = `${bon.id}:${todoId}`;
+          const nowMs = Date.now();
+          if (e.detail === 2 || (lastTodoTap.key === tapKey && (nowMs - lastTodoTap.time) < 380)) {
+            lastTodoTap = { key: null, time: 0 };
+            openInlineTodoEdit(bon.id, todoId);
+            return;
+          }
+          lastTodoTap = { key: tapKey, time: nowMs };
         }
-        const timerId = setTimeout(() => {
-          todoClickTimers.delete(todoId);
-          toggleBonTodoDone(bon.id, todoId, li, containerEl);
-        }, 260);
-        todoClickTimers.set(todoId, timerId);
       });
     });
 
@@ -6368,7 +6695,15 @@
         prog.children[1].textContent = allDoneNow ? 'READY ★' : '';
       }
       const stamp = containerEl.querySelector('.bon-stamp');
-      if (stamp) stamp.classList.toggle('show', allDoneNow);
+      if (stamp) {
+        if (allDoneNow) {
+          stamp.classList.remove('show');
+          void stamp.offsetWidth;
+          stamp.classList.add('show');
+        } else {
+          stamp.classList.remove('show');
+        }
+      }
     } else {
       refreshSingleDeskBon(bonId);
     }
@@ -6378,6 +6713,9 @@
   function deleteBonTodo(bonId, todoId) {
     const bon = state.bons.find(b => b.id === bonId);
     if (!bon || !Array.isArray(bon.todos)) return;
+    if (editingTodoRef && editingTodoRef.bonId === bonId && editingTodoRef.todoId === todoId) {
+      editingTodoRef = null;
+    }
     const next = bon.todos.filter(t => t.id !== todoId);
     if (next.length === bon.todos.length) return;
     bon.todos = next;
@@ -6386,10 +6724,28 @@
     syncBonQrDom(bonId);
   }
 
+  function openInlineTodoEdit(bonId, todoId) {
+    if (editingTodoRef && editingTodoRef.bonId === bonId && editingTodoRef.todoId === todoId) return;
+    const bon = state.bons.find(b => b.id === bonId);
+    if (!bon || !Array.isArray(bon.todos) || !bon.todos.some(t => t.id === todoId)) return;
+    editingTitleBonId = null;
+    editingTodoRef = { bonId, todoId };
+    refreshSingleDeskBon(bonId);
+    const scope = bon.location === 'desk'
+      ? deskLayer.querySelector(`.bon-wrapper[data-id="${bonId}"]`)
+      : trayRailTrack;
+    const inp = scope && scope.querySelector(`[data-todo-edit="${todoId}"]`);
+    if (inp) {
+      inp.focus();
+      inp.select();
+    }
+  }
+
   function openInlineTitleEdit(bonId) {
     if (editingTitleBonId === bonId) return;
     const bon = state.bons.find(b => b.id === bonId);
     if (!bon || bon.type === 'summary') return;
+    editingTodoRef = null;
     editingTitleBonId = bonId;
     refreshSingleDeskBon(bonId);
     const scope = bon.location === 'desk'
@@ -6636,6 +6992,11 @@
         const prev = editingTitleBonId;
         editingTitleBonId = null;
         refreshSingleDeskBon(prev);
+      }
+      if (editingTodoRef && editingTodoRef.bonId !== bon.id) {
+        const prevBonId = editingTodoRef.bonId;
+        editingTodoRef = null;
+        refreshSingleDeskBon(prevBonId);
       }
 
       const rect = wrap.getBoundingClientRect();
@@ -7335,6 +7696,11 @@
       const prev = editingTitleBonId;
       editingTitleBonId = null;
       refreshSingleDeskBon(prev);
+    }
+    if (editingTodoRef) {
+      const prevBonId = editingTodoRef.bonId;
+      editingTodoRef = null;
+      refreshSingleDeskBon(prevBonId);
     }
     resetTrayFilter();
     trayRailBackdrop.classList.remove('open', 'closing-for-drag');
@@ -8719,7 +9085,7 @@
           todos.forEach(t => {
             const tLines = wrapText(t.text, `600 12px ${fontMono}`, innerW - 20);
             tLines.forEach((tl, idx) => {
-              ops.push({ k: 'todo', y, text: tl, done: t.done, showBox: idx === 0, font: `600 12px ${fontMono}` });
+              ops.push({ k: 'todo', y, text: tl, done: t.done, todoId: t.id, lineIdx: idx, showBox: idx === 0, font: `600 12px ${fontMono}` });
               y += 17;
             });
             y += 3;
@@ -8919,14 +9285,7 @@
           ctx.fillText(op.text, bx + 18, py);
           if (op.done) {
             const twText = ctx.measureText(op.text).width;
-            ctx.save();
-            ctx.strokeStyle = '#222328';
-            ctx.lineWidth = 1.8;
-            ctx.beginPath();
-            ctx.moveTo(bx + 16, py - 4);
-            ctx.lineTo(bx + 20 + twText, py - 4.5);
-            ctx.stroke();
-            ctx.restore();
+            drawCanvasTodoStrike(ctx, bx + 16, py - 4.2, twText + 4, op.todoId, op.lineIdx);
           }
         } else if (op.k === 'stamp') {
           ctx.save();
@@ -10636,13 +10995,17 @@
     const usableW = Math.max(bonW, winW - startX - padRight);
     const numCols = mobile ? 1 : Math.max(1, Math.floor((usableW + gap) / (bonW + gap)));
 
+    const counterVisible = deskPlanCounter && deskPlanCounter.classList.contains('visible');
+    const counterRect = counterVisible ? deskPlanCounter.getBoundingClientRect() : null;
+
     const colX = [];
     const colY = [];
     const colMaxY = [];
     for (let c = 0; c < numCols; c++) {
       const cx = startX + c * (bonW + gap);
+      const hitsCounter = !mobile && counterRect && (cx + bonW) > (counterRect.left - 14);
       colX.push(cx);
-      colY.push(padTop);
+      colY.push(hitsCounter ? Math.max(padTop, Math.ceil(counterRect.bottom + 14)) : padTop);
       colMaxY.push((!mobile && (cx + bonW) > traySafeLeft) ? Math.max(padTop + 120, traySafeTop) : (winH - 22));
     }
 
@@ -10697,6 +11060,11 @@
         const prev = editingTitleBonId;
         editingTitleBonId = null;
         refreshSingleDeskBon(prev);
+      }
+      if (editingTodoRef) {
+        const prevBonId = editingTodoRef.bonId;
+        editingTodoRef = null;
+        refreshSingleDeskBon(prevBonId);
       }
     }
   });
