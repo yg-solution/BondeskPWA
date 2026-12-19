@@ -931,6 +931,7 @@
 
   .calc-bon-badge {
     display: inline-block;
+    align-self: flex-start;
     font-size: 9.5px;
     font-weight: 800;
     letter-spacing: 0.14em;
@@ -1474,7 +1475,7 @@
     width: 100%;
     display: flex;
     flex-direction: column;
-    max-height: calc(100vh - 96px);
+    max-height: max(240px, calc(100vh - 96px));
     background:
       linear-gradient(178deg, var(--paper-bg) 0%, #f4f0e6 55%, var(--paper-bg-2) 100%);
     color: var(--paper-ink);
@@ -1488,15 +1489,15 @@
   }
 
   #print-stage .bon-card {
-    max-height: calc(100vh - 196px);
+    max-height: max(240px, calc(100vh - 196px));
   }
 
   .tray-rail-slot .bon-card {
-    max-height: calc(100vh - 205px);
+    max-height: max(240px, calc(100vh - 205px));
   }
 
   .bon-scroll-body {
-    flex: 1 1 auto;
+    flex: 0 1 auto;
     min-height: 0;
     overflow-y: auto;
     overflow-x: hidden;
@@ -1504,8 +1505,9 @@
     -webkit-overflow-scrolling: touch;
     scrollbar-width: thin;
     scrollbar-color: rgba(30, 31, 34, 0.28) transparent;
-    padding-right: 2px;
-    margin-right: -2px;
+    padding-right: 4px;
+    margin-right: -4px;
+    padding-bottom: 2px;
     position: relative;
     z-index: 4;
   }
@@ -1525,20 +1527,15 @@
   }
 
   .bon-store-head,
-  .bon-title,
-  .bon-title-edit,
   .calc-bon-badge,
   .calc-bon-total,
   .sum-header,
   .sum-kpi-grid,
   .sum-seal,
-  .bon-time-row,
-  .bon-time-editor,
   .bon-progress,
   .bon-add-todo-row,
   .bon-stopwatch-wrap,
-  .bon-barcode-footer,
-  .bon-divider {
+  .bon-barcode-footer {
     flex-shrink: 0;
   }
 
@@ -1921,6 +1918,7 @@
     position: relative;
     flex: 1;
     word-break: break-word;
+    overflow-wrap: anywhere;
     transition: color 0.22s ease;
   }
 
@@ -3685,15 +3683,15 @@
     }
 
     .bon-card {
-      max-height: calc(100vh - 108px);
+      max-height: max(240px, calc(100vh - 108px));
     }
 
     #print-stage .bon-card {
-      max-height: calc(100vh - 178px);
+      max-height: max(240px, calc(100vh - 178px));
     }
 
     .tray-rail-slot .bon-card {
-      max-height: calc(100vh - 220px);
+      max-height: max(240px, calc(100vh - 220px));
     }
 
     .arch-nav-btn {
@@ -5792,9 +5790,9 @@
             ${expBtn}
             ${storeHead}
             <div class="calc-bon-badge">PREISKALKULATION</div>
-            ${titleHtml}
-            <hr class="bon-divider" />
             <div class="bon-scroll-body">
+              ${titleHtml}
+              <hr class="bon-divider" />
               <div class="calc-bon-rows">
                 ${buildCalcRowHTML('EP (NETTO)', `${formatDECurrency(cd.ep)} €`, '', '', '', true)}
                 ${buildCalcRowHTML('VK (NETTO)', `${formatDECurrency(cd.vk)} €`, '', '', '', true)}
@@ -5828,9 +5826,9 @@
           ${expBtn}
           ${storeHead}
           <div class="calc-bon-badge">RECHENSTREIFEN</div>
-          ${titleHtml}
-          <hr class="bon-divider" />
           <div class="bon-scroll-body">
+            ${titleHtml}
+            <hr class="bon-divider" />
             <div class="calc-bon-rows">${rowsHtml}</div>
           </div>
           ${buildCalcTotalHTML('SUMME', formatDECurrency(cd.total), totalNeg)}
@@ -5959,27 +5957,28 @@
       `;
     }
 
-    const todosHtml = todos.length ? `
+    const todosListHtml = todos.length ? `
       <hr class="bon-divider" />
-      <div class="bon-scroll-body">
-        <ul class="bon-todos">
-          ${todos.map((t, idx) => {
-            const waveY = 6 + ((idx % 3) - 1) * 1.1;
-            const pathD = `M 2,${waveY} Q 55,${waveY - 2.3} 115,${waveY + 1.2} T 240,${waveY - 0.8}`;
-            return `
-              <li class="bon-todo ${t.done ? 'done' : ''}" data-todo-id="${t.id}" data-bon-id="${bon.id}" data-no-drag="1" title="Klick: abhaken · Doppelklick: löschen">
-                <span class="bon-todo-box">${t.done ? '✓' : ''}</span>
-                <span class="bon-todo-text">
-                  ${escHtml(t.text)}
-                  <svg class="strike-svg" viewBox="0 0 245 12" preserveAspectRatio="none">
-                    <path class="strike-path" d="${pathD}"/>
-                  </svg>
-                </span>
-              </li>
-            `;
-          }).join('')}
-        </ul>
-      </div>
+      <ul class="bon-todos">
+        ${todos.map((t, idx) => {
+          const waveY = 6 + ((idx % 3) - 1) * 1.1;
+          const pathD = `M 2,${waveY} Q 55,${waveY - 2.3} 115,${waveY + 1.2} T 240,${waveY - 0.8}`;
+          return `
+            <li class="bon-todo ${t.done ? 'done' : ''}" data-todo-id="${t.id}" data-bon-id="${bon.id}" data-no-drag="1" title="Klick: abhaken · Doppelklick: löschen">
+              <span class="bon-todo-box">${t.done ? '✓' : ''}</span>
+              <span class="bon-todo-text">
+                ${escHtml(t.text)}
+                <svg class="strike-svg" viewBox="0 0 245 12" preserveAspectRatio="none">
+                  <path class="strike-path" d="${pathD}"/>
+                </svg>
+              </span>
+            </li>
+          `;
+        }).join('')}
+      </ul>
+    ` : '';
+
+    const todosProgressHtml = todos.length ? `
       <div class="bon-progress">
         <span>${doneCount} / ${todos.length} ERLEDIGT</span>
         <span>${allDone ? 'READY ★' : ''}</span>
@@ -6009,9 +6008,12 @@
         ${punctureHoleSVG()}
         ${expBtn}
         ${storeHead}
-        ${titleHtml}
-        ${planBlockHtml}
-        ${todosHtml}
+        <div class="bon-scroll-body">
+          ${titleHtml}
+          ${planBlockHtml}
+          ${todosListHtml}
+        </div>
+        ${todosProgressHtml}
         ${interactive ? `
           <form class="bon-add-todo-row" data-add-todo-form="${bon.id}" data-no-drag="1">
             <input type="text" class="bon-add-todo-input" placeholder="+ To-do..." autocomplete="off" />
@@ -6395,6 +6397,8 @@
       : trayRailTrack;
     const inp = scope && scope.querySelector(`[data-title-edit="${bonId}"]`);
     if (inp) {
+      const sb = inp.closest('.bon-scroll-body');
+      if (sb) sb.scrollTop = 0;
       inp.focus();
       inp.select();
     }
