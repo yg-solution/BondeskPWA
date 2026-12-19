@@ -1116,6 +1116,7 @@
     z-index: 9;
     padding: 0;
     opacity: 0;
+    pointer-events: none;
     transition: opacity 0.16s ease, background 0.12s ease, color 0.12s ease;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
   }
@@ -1130,6 +1131,7 @@
   .tray-rail-slot:hover .bon-export-trigger,
   .bon-export-trigger:focus {
     opacity: 0.92;
+    pointer-events: auto;
   }
 
   .bon-export-trigger:hover {
@@ -1147,6 +1149,7 @@
   @media (hover: none) {
     .bon-export-trigger {
       opacity: 0.48;
+      pointer-events: auto;
     }
   }
 
@@ -1623,6 +1626,7 @@
     margin-top: 4px;
     height: 24px;
     opacity: 0;
+    pointer-events: none;
     transition: opacity 0.16s ease;
     position: relative;
     z-index: 6;
@@ -1632,10 +1636,16 @@
   .tray-rail-slot:hover .bon-add-todo-row,
   .bon-add-todo-row:focus-within {
     opacity: 1;
+    pointer-events: auto;
+  }
+
+  .bon-wrapper.dragging .bon-add-todo-row {
+    opacity: 0 !important;
+    pointer-events: none !important;
   }
 
   @media (hover: none) {
-    .bon-add-todo-row { opacity: 0.58; }
+    .bon-add-todo-row { opacity: 0.58; pointer-events: auto; }
   }
 
   .bon-add-todo-input {
@@ -1817,13 +1827,9 @@
     color: #5b5850;
     padding: 2px 2px;
     border-radius: 3px;
-    cursor: pointer;
     position: relative;
     z-index: 4;
-    transition: background 0.12s ease;
   }
-
-  .bon-time-row:hover { background: rgba(30, 31, 34, 0.07); }
 
   .bon-time-dots {
     flex: 1;
@@ -1836,6 +1842,18 @@
     font-weight: 700;
     color: #2b2c30;
     white-space: nowrap;
+    padding: 1px 4px;
+    margin: -1px -4px;
+    border-radius: 3px;
+    transition: background 0.12s ease;
+  }
+
+  .bon-time-val[data-edit-time] {
+    cursor: pointer;
+  }
+
+  .bon-time-val[data-edit-time]:hover {
+    background: rgba(30, 31, 34, 0.11);
   }
 
   .bon-time-editor {
@@ -1892,7 +1910,6 @@
     padding: 4px 2px;
     font-size: 13px;
     line-height: 1.32;
-    cursor: pointer;
     z-index: 4;
   }
 
@@ -1909,6 +1926,7 @@
     font-size: 10px;
     font-weight: 800;
     color: #1c1e22;
+    cursor: pointer;
     transition: background 0.15s ease;
   }
 
@@ -1954,12 +1972,14 @@
     cursor: pointer;
     flex-shrink: 0;
     opacity: 0;
+    pointer-events: none;
     transition: opacity 0.14s ease, color 0.12s ease, background 0.12s ease;
   }
 
   .bon-todo:hover .bon-todo-del,
   .bon-todo-del:focus {
     opacity: 0.85;
+    pointer-events: auto;
   }
 
   .bon-todo-del:hover {
@@ -1969,7 +1989,7 @@
   }
 
   @media (hover: none) {
-    .bon-todo-del { opacity: 0.48; }
+    .bon-todo-del { opacity: 0.48; pointer-events: auto; }
   }
 
   .strike-svg {
@@ -2063,17 +2083,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    cursor: pointer;
     z-index: 6;
-    transition: background 0.14s ease;
-  }
-
-  .bon-barcode-box:hover {
-    background: rgba(30, 31, 34, 0.055);
-  }
-
-  .bon-card.summary .bon-barcode-box:hover {
-    background: rgba(140, 98, 34, 0.1);
   }
 
   .bon-barcode-box svg {
@@ -2081,28 +2091,51 @@
     height: 100%;
     display: block;
     shape-rendering: crispEdges;
+    pointer-events: none;
   }
 
   .bon-barcode-qr-pill {
     position: absolute;
-    right: 3px;
+    right: 2px;
     top: 50%;
     transform: translateY(-50%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
     background: rgba(20, 22, 26, 0.9);
     color: #f6f2e8;
     font-family: var(--font-mono);
-    font-size: 8px;
+    font-size: 8.5px;
     font-weight: 800;
     letter-spacing: 0.1em;
-    padding: 2px 4.5px;
-    border-radius: 2px;
+    padding: 3px 6px;
+    border-radius: 3px;
+    cursor: pointer;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.14s ease;
+    transition: opacity 0.14s ease, background 0.12s ease;
   }
 
-  .bon-barcode-box:hover .bon-barcode-qr-pill {
-    opacity: 1;
+  .bon-wrapper:hover .bon-barcode-qr-pill,
+  .tray-rail-slot:hover .bon-barcode-qr-pill,
+  .bon-barcode-qr-pill:focus {
+    opacity: 0.92;
+    pointer-events: auto;
+  }
+
+  .bon-barcode-qr-pill:hover {
+    opacity: 1 !important;
+    background: #0d0e11;
+  }
+
+  .bon-wrapper.dragging .bon-barcode-qr-pill {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  @media (hover: none) {
+    .bon-barcode-qr-pill {
+      opacity: 0.62;
+      pointer-events: auto;
+    }
   }
 
   .bon-barcode-meta {
@@ -5989,12 +6022,13 @@
     const numStr = `#${String(bon.num).padStart(4, '0')}`;
     const dateStr = formatDateShortDE(bon.createdAt);
     const timeStr = formatTimeHM(bon.createdAt);
-    const zoomAttr = interactive ? `data-qr-zoom="${bon.id}" data-no-drag="1" title="Klicken für scanbaren QR-Code"` : '';
-    const pill = interactive ? `<span class="bon-barcode-qr-pill">QR</span>` : '';
+    const pill = interactive
+      ? `<button type="button" class="bon-barcode-qr-pill" data-qr-zoom="${bon.id}" data-no-drag="1" title="Scanbaren QR-Code öffnen" aria-label="QR-Code öffnen">QR</button>`
+      : '';
 
     return `
       <div class="bon-barcode-footer">
-        <div class="bon-barcode-box" ${zoomAttr}>${barSvg}${pill}</div>
+        <div class="bon-barcode-box">${barSvg}${pill}</div>
         <div class="bon-barcode-meta">${numStr} · ${dateStr} · ${timeStr} · TSE OK</div>
       </div>
     `;
@@ -6248,11 +6282,12 @@
         </div>
       `;
     } else if (bon.durationMin && bon.durationMin > 0) {
+      const editAttr = interactive ? `data-edit-time="${bon.id}" data-no-drag="1" title="Planzeit anpassen"` : '';
       planBlockHtml = `
-        <div class="bon-time-row" data-edit-time="${bon.id}" data-no-drag="1" title="Planzeit anpassen">
+        <div class="bon-time-row">
           <span>PLAN</span>
           <span class="bon-time-dots"></span>
-          <span class="bon-time-val">${formatDuration(bon.durationMin)}</span>
+          <span class="bon-time-val" ${editAttr}>${formatDuration(bon.durationMin)}</span>
         </div>
       `;
     }
@@ -6265,15 +6300,15 @@
           if (isEditingThis) {
             return `
               <li class="bon-todo editing ${t.done ? 'done' : ''}" data-todo-id="${t.id}" data-no-drag="1">
-                <span class="bon-todo-box">${t.done ? '✓' : ''}</span>
+                <span class="bon-todo-box" data-no-drag="1">${t.done ? '✓' : ''}</span>
                 <input type="text" class="bon-todo-edit" data-todo-edit="${t.id}" data-no-drag="1" value="${escHtml(t.text)}" autocomplete="off" />
               </li>
             `;
           }
           return `
-            <li class="bon-todo ${t.done ? 'done' : ''}" data-todo-id="${t.id}" data-no-drag="1">
-              <span class="bon-todo-box" title="Abhaken">${t.done ? '✓' : ''}</span>
-              <span class="bon-todo-text" data-todo-text="${t.id}" title="Klick: abhaken · Doppelklick: bearbeiten">
+            <li class="bon-todo ${t.done ? 'done' : ''}" data-todo-id="${t.id}">
+              <span class="bon-todo-box" data-no-drag="1" title="Abhaken">${t.done ? '✓' : ''}</span>
+              <span class="bon-todo-text" data-todo-text="${t.id}" title="Klick: abhaken · Doppelklick: bearbeiten · Ziehen: Bon bewegen">
                 ${escHtml(t.text)}
                 ${buildTodoStrikeSVG(t.id)}
               </span>
@@ -6295,13 +6330,13 @@
     const liveMs = getLiveElapsedMs(bon);
     const stopwatchHtml = `
       <div class="bon-stopwatch-wrap">
-        <div class="bon-stopwatch-row ${isRunning ? 'running' : ''}" data-sw-row="${bon.id}" data-no-drag="1">
-          <button type="button" class="sw-toggle-btn" data-sw-toggle="${bon.id}" title="Stoppuhr starten / pausieren">${isRunning ? '⏸' : '▶'}</button>
+        <div class="bon-stopwatch-row ${isRunning ? 'running' : ''}" data-sw-row="${bon.id}">
+          <button type="button" class="sw-toggle-btn" data-sw-toggle="${bon.id}" data-no-drag="1" title="Stoppuhr starten / pausieren">${isRunning ? '⏸' : '▶'}</button>
           <span class="sw-live-dot"></span>
           <span class="sw-label">ZEIT</span>
           <span class="sw-dots"></span>
           <span class="sw-clock" data-sw-clock="1">${formatStopwatchHMS(liveMs)}</span>
-          <button type="button" class="sw-reset-btn" data-sw-reset="${bon.id}" title="Stoppuhr zurücksetzen" style="display:${(!isRunning && liveMs > 0) ? 'inline-block' : 'none'}">↺</button>
+          <button type="button" class="sw-reset-btn" data-sw-reset="${bon.id}" data-no-drag="1" title="Stoppuhr zurücksetzen" style="display:${(!isRunning && liveMs > 0) ? 'inline-block' : 'none'}">↺</button>
         </div>
       </div>
     `;
@@ -6321,9 +6356,9 @@
         </div>
         ${todosProgressHtml}
         ${interactive ? `
-          <form class="bon-add-todo-row" data-add-todo-form="${bon.id}" data-no-drag="1">
-            <input type="text" class="bon-add-todo-input" placeholder="+ To-do..." autocomplete="off" />
-            <button type="submit" class="bon-add-todo-btn" title="To-do hinzufügen">+</button>
+          <form class="bon-add-todo-row" data-add-todo-form="${bon.id}">
+            <input type="text" class="bon-add-todo-input" data-no-drag="1" placeholder="+ To-do..." autocomplete="off" />
+            <button type="submit" class="bon-add-todo-btn" data-no-drag="1" title="To-do hinzufügen">+</button>
           </form>
         ` : ''}
         ${stopwatchHtml}
@@ -6558,6 +6593,7 @@
 
       li.addEventListener('click', e => {
         if (e.target.closest('.bon-todo-del') || e.target.closest('.bon-todo-edit')) return;
+        if (dragCtx || Date.now() < suppressTodoClickUntil) return;
         e.stopPropagation();
         toggleBonTodoDone(bon.id, todoId, li, containerEl);
 
@@ -7034,6 +7070,7 @@
      ========================================================= */
   let dragCtx = null;
   let deskLayerResetTimer = null;
+  let suppressTodoClickUntil = 0;
 
   function attachDeskBonInteractions(wrap, bon) {
     bindBonInnerControls(wrap, bon);
@@ -7046,6 +7083,43 @@
         const sr = sb.getBoundingClientRect();
         if (e.clientX >= sr.left + sb.clientWidth || e.pointerType === 'touch') return;
       }
+
+      // Variant B: on a to-do row/text, allow clean click-to-toggle (< 6px) OR drag bon (>= 6px)
+      if (e.target.closest('.bon-todo')) {
+        const startX = e.clientX;
+        const startY = e.clientY;
+        const pid = e.pointerId;
+        const downTarget = e.target;
+        const threshold = e.pointerType === 'touch' ? 9 : 6;
+        let active = true;
+
+        const cleanupPending = () => {
+          if (!active) return;
+          active = false;
+          window.removeEventListener('pointermove', onPendingMove);
+          window.removeEventListener('pointerup', cleanupPending);
+          window.removeEventListener('pointercancel', cleanupPending);
+          window.removeEventListener('blur', cleanupPending);
+        };
+
+        const onPendingMove = mv => {
+          if (!active || mv.pointerId !== pid) return;
+          if (Math.hypot(mv.clientX - startX, mv.clientY - startY) < threshold) return;
+          cleanupPending();
+          suppressTodoClickUntil = Date.now() + 400;
+          commitActiveEdit(bon.id);
+          const rect = wrap.getBoundingClientRect();
+          beginGlobalDrag(bon, wrap, { pointerId: pid, clientX: startX, clientY: startY, target: downTarget }, rect);
+          onGlobalPointerMove(mv);
+        };
+
+        window.addEventListener('pointermove', onPendingMove);
+        window.addEventListener('pointerup', cleanupPending);
+        window.addEventListener('pointercancel', cleanupPending);
+        window.addEventListener('blur', cleanupPending);
+        return;
+      }
+
       e.preventDefault();
       e.stopPropagation();
 
@@ -7239,6 +7313,9 @@
     if (!dragCtx) return;
     const d = dragCtx;
     dragCtx = null;
+    if (Math.hypot(d.curX - d.originX, d.curY - d.originY) >= 5) {
+      suppressTodoClickUntil = Date.now() + 100;
+    }
 
     cancelAnimationFrame(d.rafId);
     window.removeEventListener('pointermove', onGlobalPointerMove);
@@ -7871,6 +7948,7 @@
 
       const rect = slotEl.getBoundingClientRect();
       cleanup();
+      suppressTodoClickUntil = Date.now() + 300;
       commitActiveEdit();
 
       bon.location = 'desk';
