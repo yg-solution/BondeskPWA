@@ -3525,6 +3525,78 @@
     box-shadow: 0 0 7px rgba(245, 158, 11, 0.85);
   }
 
+  /* Compact Info / Help Modal */
+  .info-body {
+    padding: 14px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-family: var(--font-mono);
+    overflow-y: auto;
+  }
+
+  .info-section {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.038);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .info-sec-title {
+    font-size: 10.2px;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    color: #e9c275;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 10px;
+    font-size: 11.4px;
+    color: rgba(238, 240, 244, 0.86);
+  }
+
+  .info-grid-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .info-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 11.4px;
+    line-height: 1.44;
+    color: rgba(232, 235, 240, 0.8);
+  }
+
+  .info-list strong {
+    color: #f6f2e8;
+    font-weight: 800;
+  }
+
+  .info-kbd {
+    display: inline-block;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #f6f2e8;
+    font-size: 10.4px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
   /* Notification Modal Controls */
   .notify-body {
     padding: 15px 16px 16px;
@@ -3913,16 +3985,20 @@
       font-size: 12px;
     }
 
+    .info-grid {
+      grid-template-columns: 1fr;
+    }
+
     #corner-controls {
       left: 12px;
       bottom: 12px;
       flex-direction: row;
-      gap: 8px;
+      gap: 6px;
     }
 
     .corner-icon-btn {
-      width: 34px;
-      height: 34px;
+      width: 31px;
+      height: 31px;
     }
   }
 </style>
@@ -4424,9 +4500,70 @@
     </div>
   </div>
 
+  <!-- COMPACT INFO / HELP MODAL -->
+  <div id="info-modal" class="modal-backdrop">
+    <div class="archive-panel">
+      <div class="arch-top">
+        <div class="tray-rail-title">KURZANLEITUNG</div>
+        <button type="button" class="tray-rail-close" id="info-close" aria-label="Schließen">×</button>
+      </div>
+      <div class="info-body">
+        <div class="info-section">
+          <div class="info-sec-title">SCHNELLSTART &amp; TASTATUR</div>
+          <div class="info-grid">
+            <div class="info-grid-row"><span class="info-kbd">N</span><span>Neuer Bon</span></div>
+            <div class="info-grid-row"><span class="info-kbd">C</span><span class="info-kbd">R</span><span>Rechner</span></div>
+            <div class="info-grid-row"><span class="info-kbd">⌘/Ctrl + ↵</span><span>Drucken</span></div>
+            <div class="info-grid-row"><span class="info-kbd">Esc</span><span>Schließen</span></div>
+          </div>
+          <ul class="info-list">
+            <li>Im <strong>Rechenstreifen</strong> direkt per Tastatur/Numpad tippen (<span class="info-kbd">⌫</span> Undo, <span class="info-kbd">2× Del</span> AC).</li>
+          </ul>
+        </div>
+
+        <div class="info-section">
+          <div class="info-sec-title">DESK &amp; BONS</div>
+          <ul class="info-list">
+            <li><strong>Aufräumen:</strong> Doppelklick auf den freien Desk ordnet alle Bons sauber an.</li>
+            <li><strong>Bearbeiten:</strong> Doppelklick auf Titel oder To-do. Klick auf To-do hakt ab — ab 6 px Ziehen bewegst du direkt den Bon.</li>
+            <li><strong>Planzeit &amp; Zeitzähler:</strong> Über <span class="info-kbd">↗</span> oder Rechtsklick nachträglich setzen/ändern. Oben rechts summiert sich live alle offene Desk-Planzeit (erledigte Bons zählen raus).</li>
+            <li><strong>Export &amp; QR:</strong> Rechtsklick oder <span class="info-kbd">↗</span> für PNG, Text oder scanbaren QR-Code (auch per <span class="info-kbd">QR</span> am Barcode).</li>
+          </ul>
+        </div>
+
+        <div class="info-section">
+          <div class="info-sec-title">KÖRBE, SPIEß &amp; FAZIT</div>
+          <ul class="info-list">
+            <li><strong>Ablagekörbe:</strong> Bons per Drag &amp; Drop ablegen; Klick öffnet die Übersicht mit Suche, Typ-/Offen-Filter &amp; Sortierung.</li>
+            <li><strong>Spieß-Archiv:</strong> Erledigte Bons aufspießen. Klick auf den Spieß bietet Gesamtsuche, Aufräumen sowie <strong>Tages- &amp; Wochenbon</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="info-section">
+          <div class="info-sec-title">VERTRIEBS-RECHNER</div>
+          <ul class="info-list">
+            <li><strong>Streifen &amp; Kalk:</strong> Rechenstreifen (inkl. Rabatt/Prozent) oder Kalkulation aus <strong>EP, VK, Marge % &amp; Menge</strong>.</li>
+            <li><strong>Weiterrechnen:</strong> Gedruckten Rechen- oder Kalk-Bon einfach zurück auf den Drucker ziehen (oder per Menü laden).</li>
+          </ul>
+        </div>
+
+        <div class="info-section">
+          <div class="info-sec-title">SPEICHER &amp; MITTEILUNGEN</div>
+          <ul class="info-list">
+            <li><strong>100 % Lokal:</strong> Alles bleibt im Browser. Über das Disketten-Icon lässt sich zusätzlich eine lokale Auto-Save-Datei oder JSON-Backup nutzen.</li>
+            <li><strong>Dock-Badge &amp; Banner:</strong> Über die Glocke steuerbar — gilt nur für Bons direkt auf dem Desk.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- FLOATING SINGLE-BON EXPORT MENU -->
   <div id="bon-export-menu" role="menu">
     <div class="export-menu-head" id="export-menu-head">BON EXPORTIEREN</div>
+    <button type="button" class="export-menu-item" id="exp-set-time" style="display:none;">
+      <span>⏱</span><span id="exp-set-time-lbl">Planzeit setzen</span>
+    </button>
     <button type="button" class="export-menu-item" id="exp-copy-img">
       <span>🖼</span><span>Als Bild kopieren</span>
     </button>
@@ -4486,6 +4623,14 @@
         <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
         <line x1="23" y1="9" x2="17" y2="15"></line>
         <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+    </button>
+
+    <button type="button" id="info-btn" class="corner-icon-btn" aria-label="Kurzanleitung & Shortcuts" title="Kurzanleitung & Shortcuts">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"></circle>
+        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+        <line x1="12" y1="17" x2="12.01" y2="17"></line>
       </svg>
     </button>
   </div>
@@ -4625,8 +4770,13 @@
   const expCopyImgBtn = document.getElementById('exp-copy-img');
   const expSaveImgBtn = document.getElementById('exp-save-img');
   const expCopyTxtBtn = document.getElementById('exp-copy-txt');
+  const expSetTimeBtn = document.getElementById('exp-set-time');
+  const expSetTimeLbl = document.getElementById('exp-set-time-lbl');
   const expShowQrBtn = document.getElementById('exp-show-qr');
   const expLoadCalcBtn = document.getElementById('exp-load-calc');
+  const infoBtn = document.getElementById('info-btn');
+  const infoModal = document.getElementById('info-modal');
+  const infoCloseBtn = document.getElementById('info-close');
   const globalToastEl = document.getElementById('global-toast');
   const qrZoomModal = document.getElementById('qr-zoom-modal');
   const qrZoomClose = document.getElementById('qr-zoom-close');
@@ -8702,6 +8852,11 @@
     if (!bon) return;
     exportTargetBonId = bonId;
     exportMenuHead.textContent = `#${String(bon.num).padStart(4, '0')} · ${bon.title}`;
+    const isWorkEditable = bon.type !== 'summary' && bon.type !== 'calc' && bon.location !== 'spike';
+    expSetTimeBtn.style.display = isWorkEditable ? 'flex' : 'none';
+    if (isWorkEditable) {
+      expSetTimeLbl.textContent = bon.durationMin > 0 ? 'Planzeit ändern' : 'Planzeit setzen';
+    }
     expLoadCalcBtn.style.display = (bon.type === 'calc' && bon.calcData) ? 'flex' : 'none';
     bonExportMenu.classList.add('open');
 
@@ -9506,6 +9661,23 @@
     const id = exportTargetBonId;
     closeBonExportMenu();
     if (id) openQrZoomModal(id);
+  });
+
+  expSetTimeBtn.addEventListener('click', () => {
+    const bon = state.bons.find(b => b.id === exportTargetBonId);
+    closeBonExportMenu();
+    if (!bon || bon.type === 'summary' || bon.type === 'calc' || bon.location === 'spike') return;
+    commitActiveEdit();
+    editingTimeBonId = bon.id;
+    refreshSingleDeskBon(bon.id);
+    const scope = bon.location === 'desk'
+      ? deskLayer.querySelector(`.bon-wrapper[data-id="${bon.id}"]`)
+      : trayRailTrack;
+    const ed = scope && scope.querySelector('.bon-time-editor');
+    if (ed) {
+      const sb = ed.closest('.bon-scroll-body');
+      if (sb) sb.scrollTop = 0;
+    }
   });
 
   expLoadCalcBtn.addEventListener('click', () => {
@@ -10970,6 +11142,21 @@
     saveState();
   });
 
+  function openInfoModal() {
+    closeBonExportMenu();
+    infoModal.classList.add('open');
+  }
+
+  function closeInfoModal() {
+    infoModal.classList.remove('open');
+  }
+
+  infoBtn.addEventListener('click', openInfoModal);
+  infoCloseBtn.addEventListener('click', closeInfoModal);
+  infoModal.addEventListener('click', e => {
+    if (e.target === infoModal) closeInfoModal();
+  });
+
   function tidyDeskBons() {
     const deskBons = state.bons
       .filter(b => b.location === 'desk')
@@ -11071,6 +11258,7 @@
         closeBackupModal();
         closeNotifyModal();
         closeQrZoomModal();
+        closeInfoModal();
       }
       return;
     }
@@ -11082,7 +11270,8 @@
       archiveModal.classList.contains('open') ||
       backupModal.classList.contains('open') ||
       notifyModal.classList.contains('open') ||
-      qrZoomModal.classList.contains('open')
+      qrZoomModal.classList.contains('open') ||
+      infoModal.classList.contains('open')
     );
 
     // Direct keyboard & numpad support when Tape Calculator is open!
