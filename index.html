@@ -3564,6 +3564,57 @@
 
   .backup-btn.primary:hover { background: rgba(34, 197, 94, 0.25); }
 
+  .backup-btn.danger {
+    background: rgba(220, 38, 38, 0.18);
+    border-color: rgba(239, 68, 68, 0.48);
+    color: #fecaca;
+  }
+
+  .backup-btn.danger:hover {
+    background: rgba(220, 38, 38, 0.34);
+    border-color: rgba(248, 113, 113, 0.72);
+    color: #fff;
+  }
+
+  .backup-btn.ghost {
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.09);
+    color: rgba(230, 232, 238, 0.62);
+  }
+
+  .backup-btn.ghost:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: #f0eee8;
+  }
+
+  .tray-del-panel {
+    max-width: 360px;
+  }
+
+  .tray-del-body {
+    padding: 15px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    font-family: var(--font-mono);
+  }
+
+  .tray-del-msg {
+    font-size: 12.2px;
+    line-height: 1.5;
+    color: rgba(240, 238, 232, 0.86);
+  }
+
+  .tray-del-msg strong {
+    color: #f6e4bc;
+  }
+
+  .tray-del-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
   .backup-note {
     font-size: 11.5px;
     line-height: 1.45;
@@ -3978,23 +4029,15 @@
 
 
   /* =========================================================
-     RESPONSIVE MOBILE OPTIMIZATION (COMPACT TRAYS & SPIKE)
+     NARROW DESKTOP / SPLIT-SCREEN (541px–680px: DESKTOP LEFT-ALIGNED)
      ========================================================= */
-  @media (max-width: 768px) {
-    #desk::after {
-      inset: 5px;
-      border-radius: 12px;
-    }
-
+  @media (max-width: 680px) {
     #printer-anchor {
-      top: 14px;
-      left: 50%;
-      transform: translateX(-50%);
+      top: 18px;
+      left: 16px;
       flex-direction: column;
-      align-items: center;
+      align-items: flex-start;
       gap: 10px;
-      width: calc(100% - 24px);
-      max-width: 326px;
     }
 
     #printer-unit { width: 252px; }
@@ -4038,6 +4081,44 @@
       max-height: max(240px, calc(100vh - 220px));
     }
 
+    #composer-card {
+      width: 284px;
+      max-width: calc(100vw - 32px);
+      transform-origin: top left;
+    }
+
+    #composer-card.collapsed {
+      transform: translateY(-14px) scale(0.95);
+    }
+
+    #desk-plan-counter {
+      top: 18px;
+      right: 16px;
+      padding: 5px 10px;
+      font-size: 12.5px;
+    }
+  }
+
+  /* =========================================================
+     RESPONSIVE MOBILE OPTIMIZATION (SMARTPHONES <= 540px)
+     ========================================================= */
+  @media (max-width: 540px) {
+    #desk::after {
+      inset: 5px;
+      border-radius: 12px;
+    }
+
+    #printer-anchor {
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: calc(100% - 24px);
+      max-width: 326px;
+    }
+
     .arch-nav-btn {
       width: 26px;
       height: 26px;
@@ -4053,10 +4134,6 @@
       width: 100%;
       max-width: 316px;
       transform-origin: top center;
-    }
-
-    #composer-card.collapsed {
-      transform: translateY(-14px) scale(0.95);
     }
 
     /* Compact Mobile Modular Wire Tray Tower */
@@ -4145,7 +4222,7 @@
     }
 
     #desk-plan-counter {
-      top: 162px;
+      top: 14px;
       right: 12px;
       padding: 5px 9px;
       font-size: 12px;
@@ -4674,50 +4751,48 @@
       </div>
       <div class="info-body">
         <div class="info-section">
-          <div class="info-sec-title">SCHNELLSTART &amp; TASTATUR</div>
+          <div class="info-sec-title">TASTATUR</div>
           <div class="info-grid">
             <div class="info-grid-row"><span class="info-kbd">N</span><span>Neuer Bon</span></div>
             <div class="info-grid-row"><span class="info-kbd">C</span><span class="info-kbd">R</span><span>Rechner</span></div>
             <div class="info-grid-row"><span class="info-kbd">⌘/Ctrl + ↵</span><span>Drucken</span></div>
             <div class="info-grid-row"><span class="info-kbd">Esc</span><span>Schließen</span></div>
           </div>
-          <ul class="info-list">
-            <li>Im <strong>Rechenstreifen</strong> direkt per Tastatur/Numpad tippen (<span class="info-kbd">⌫</span> Undo, <span class="info-kbd">2× Del</span> AC).</li>
-          </ul>
         </div>
 
         <div class="info-section">
-          <div class="info-sec-title">DESK &amp; BONS</div>
+          <div class="info-sec-title">GESTEN &amp; TRICKS</div>
           <ul class="info-list">
-            <li><strong>Aufräumen:</strong> Doppelklick auf den freien Desk ordnet alle Bons sauber an.</li>
-            <li><strong>Überarbeiten im Drucker:</strong> Arbeits- oder Rechen-Bon einfach zurück auf den Drucker ziehen (oder per Menü). Der alte Bon wird eingezogen &amp; geschreddert; alle Daten, Haken und gestoppte Zeit landen direkt im Eingabefenster.</li>
-            <li><strong>Schnell-Aktionen am Bon:</strong> Doppelklick auf Titel zum Umbenennen; Planzeit per Klick oder <span class="info-kbd">↗</span>/Rechtsklick ändern; Klick auf To-do hakt ab (ab 6 px Ziehen bewegst du den Bon).</li>
-            <li><strong>Zeitzähler &amp; Export:</strong> Oben rechts summiert sich live alle offene Desk-Planzeit. Rechtsklick oder <span class="info-kbd">↗</span> exportiert als PNG oder Text.</li>
-          </ul>
-        </div>
-
-        <div class="info-section">
-          <div class="info-sec-title">KÖRBE, SPIEß &amp; FAZIT</div>
-          <ul class="info-list">
-            <li><strong>Ablagekörbe (0–5):</strong> Bons per Drag &amp; Drop ablegen; Klick öffnet Suche &amp; Filter. Per Hover <span class="info-kbd">+</span>/<span class="info-kbd">×</span> Körbe anlegen/entfernen, per Doppelklick aufs Schild Name &amp; Farbe ändern.</li>
-            <li><strong>Spieß-Archiv:</strong> Erledigte Bons aufspießen. Klick auf den Spieß bietet Gesamtsuche, Aufräumen sowie <strong>Tages- &amp; Wochenbon</strong>.</li>
-          </ul>
-        </div>
-
-        <div class="info-section">
-          <div class="info-sec-title">VERTRIEBS-RECHNER</div>
-          <ul class="info-list">
-            <li><strong>Streifen &amp; Kalk:</strong> Rechenstreifen (inkl. Rabatt/Prozent) oder Kalkulation aus <strong>EP, VK, Marge % &amp; Menge</strong>.</li>
-            <li><strong>Weiterrechnen:</strong> Gedruckten Rechen- oder Kalk-Bon einfach zurück auf den Drucker ziehen — er wird eingezogen und direkt im Rechner geöffnet.</li>
+            <li><strong>Aufräumen:</strong> Doppelklick auf den freien Desk.</li>
+            <li><strong>Überarbeiten:</strong> Bon zurück auf den Drucker ziehen (Daten &amp; Zeit bleiben erhalten).</li>
+            <li><strong>Körbe:</strong> Doppelklick aufs Schild für Name &amp; Farbe; Hover <span class="info-kbd">+</span> / <span class="info-kbd">×</span> für 0–5 Körbe.</li>
+            <li><strong>Am Bon:</strong> Doppelklick auf Titel zum Umbenennen; Rechtsklick oder <span class="info-kbd">↗</span> für Planzeit &amp; Export.</li>
           </ul>
         </div>
 
         <div class="info-section">
           <div class="info-sec-title">SPEICHER &amp; MITTEILUNGEN</div>
           <ul class="info-list">
-            <li><strong>100 % Lokal:</strong> Alles bleibt im Browser. Über das Disketten-Icon lässt sich zusätzlich eine lokale Auto-Save-Datei oder JSON-Backup nutzen.</li>
-            <li><strong>Dock-Badge &amp; Banner:</strong> Über die Glocke steuerbar — gilt nur für Bons direkt auf dem Desk.</li>
+            <li><strong>100 % Lokal:</strong> Alles bleibt im Browser. Über die Diskette lassen sich Auto-Save-Datei &amp; JSON-Backup nutzen, über die Glocke die Desk-Mitteilungen.</li>
           </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRAY DELETE CONFIRMATION MODAL -->
+  <div id="tray-delete-modal" class="modal-backdrop">
+    <div class="archive-panel tray-del-panel">
+      <div class="arch-top">
+        <div class="tray-rail-title">KORB ENTFERNEN</div>
+        <button type="button" class="tray-rail-close" id="tray-del-close" aria-label="Schließen">×</button>
+      </div>
+      <div class="tray-del-body">
+        <div class="tray-del-msg" id="tray-del-msg"></div>
+        <div class="tray-del-actions">
+          <button type="button" class="backup-btn" id="tray-del-to-desk">AUF DEN DESK LEGEN</button>
+          <button type="button" class="backup-btn danger" id="tray-del-with-bons">MIT BONS LÖSCHEN</button>
+          <button type="button" class="backup-btn ghost" id="tray-del-cancel">ABBRECHEN</button>
         </div>
       </div>
     </div>
@@ -4984,6 +5059,12 @@
   const infoBtn = document.getElementById('info-btn');
   const infoModal = document.getElementById('info-modal');
   const infoCloseBtn = document.getElementById('info-close');
+  const trayDeleteModal = document.getElementById('tray-delete-modal');
+  const trayDelCloseBtn = document.getElementById('tray-del-close');
+  const trayDelMsg = document.getElementById('tray-del-msg');
+  const trayDelToDeskBtn = document.getElementById('tray-del-to-desk');
+  const trayDelWithBonsBtn = document.getElementById('tray-del-with-bons');
+  const trayDelCancelBtn = document.getElementById('tray-del-cancel');
   const globalToastEl = document.getElementById('global-toast');
 
   const trayTower = document.getElementById('tray-tower');
@@ -5149,7 +5230,8 @@
   }
 
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
-  function isMobile() { return window.innerWidth <= 768; }
+  function isMobile() { return window.innerWidth <= 540; }
+  function getDeskBonWidth() { return window.innerWidth <= 680 ? 210 : 232; }
 
   function formatDECurrency(num, decimals = 2) {
     if (typeof num !== 'number' || !Number.isFinite(num)) return '0,00';
@@ -6588,7 +6670,21 @@
     renderWireTrays();
   }
 
-  function deleteWireTray(trayId) {
+  let pendingDeleteTrayId = null;
+
+  function openTrayDeleteModal(tray, bonCount) {
+    pendingDeleteTrayId = tray.id;
+    const bonLabel = bonCount === 1 ? '1 Bon' : `${bonCount} Bons`;
+    trayDelMsg.innerHTML = `Der Korb <strong>„${escHtml(tray.label)}“</strong> enthält noch <strong>${bonLabel}</strong>. Was soll damit passieren?`;
+    trayDeleteModal.classList.add('open');
+  }
+
+  function closeTrayDeleteModal() {
+    pendingDeleteTrayId = null;
+    trayDeleteModal.classList.remove('open');
+  }
+
+  function executeDeleteWireTray(trayId, mode = 'desk') {
     const idx = state.trays.findIndex(t => t.id === trayId);
     if (idx === -1) return;
     if (editingTrayId === trayId) {
@@ -6599,15 +6695,27 @@
 
     state.trays.splice(idx, 1);
 
-    const rescued = state.bons.filter(b => b.location === trayId);
+    const contained = state.bons.filter(b => b.location === trayId);
+    if (mode === 'delete' && contained.length) {
+      const hadRunning = contained.some(b => !!b.timerStartedAt);
+      state.bons = state.bons.filter(b => b.location !== trayId);
+      saveState();
+      renderAll();
+      if (hadRunning) updateRunningTabTitle();
+      showGlobalToast(`Korb & ${contained.length} Bon${contained.length === 1 ? '' : 's'} gelöscht`);
+      return;
+    }
+
     const mobile = isMobile();
-    const bonW = mobile ? 210 : 232;
+    const bonW = getDeskBonWidth();
+    const printerRect = printerChassis.getBoundingClientRect();
+    const minRightX = mobile ? 12 : Math.ceil(printerRect.right + 18);
     const baseX = mobile
       ? Math.max(12, Math.floor((window.innerWidth - bonW) * 0.5))
-      : clamp(window.innerWidth - 520, 320, Math.max(320, window.innerWidth - bonW - 24));
-    const baseY = mobile ? 176 : 120;
+      : clamp(window.innerWidth - bonW - 240, minRightX, Math.max(minRightX, window.innerWidth - bonW - 20));
+    const baseY = mobile ? Math.ceil(printerRect.bottom + 24) : 110;
 
-    rescued.forEach((b, i) => {
+    contained.forEach((b, i) => {
       b.location = 'desk';
       b.x = clamp(baseX - i * 18, 14, Math.max(14, window.innerWidth - bonW - 14));
       b.y = clamp(baseY + i * 24, 24, Math.max(24, window.innerHeight - 180));
@@ -6617,12 +6725,39 @@
 
     saveState();
     renderAll();
-    if (rescued.length) {
-      showGlobalToast(`Korb entfernt · ${rescued.length} Bon${rescued.length === 1 ? '' : 's'} auf dem Desk`);
+    if (contained.length) {
+      showGlobalToast(`Korb entfernt · ${contained.length} Bon${contained.length === 1 ? '' : 's'} auf dem Desk`);
     } else {
       showGlobalToast('Korb entfernt');
     }
   }
+
+  function deleteWireTray(trayId) {
+    const tray = getTrayById(trayId);
+    if (!tray) return;
+    const contained = state.bons.filter(b => b.location === trayId);
+    if (!contained.length) {
+      executeDeleteWireTray(trayId, 'desk');
+      return;
+    }
+    openTrayDeleteModal(tray, contained.length);
+  }
+
+  trayDelCloseBtn.addEventListener('click', closeTrayDeleteModal);
+  trayDelCancelBtn.addEventListener('click', closeTrayDeleteModal);
+  trayDeleteModal.addEventListener('click', e => {
+    if (e.target === trayDeleteModal) closeTrayDeleteModal();
+  });
+  trayDelToDeskBtn.addEventListener('click', () => {
+    const id = pendingDeleteTrayId;
+    closeTrayDeleteModal();
+    if (id) executeDeleteWireTray(id, 'desk');
+  });
+  trayDelWithBonsBtn.addEventListener('click', () => {
+    const id = pendingDeleteTrayId;
+    closeTrayDeleteModal();
+    if (id) executeDeleteWireTray(id, 'delete');
+  });
 
   trayAddBtn.addEventListener('click', e => {
     e.stopPropagation();
@@ -7328,15 +7463,17 @@
     if (!detached) return;
     const { bon, rect } = detached;
 
-    const maxDeskX = Math.max(12, window.innerWidth - 244);
-    const minDeskX = Math.min(312, maxDeskX);
-    const prefMaxX = Math.max(minDeskX, window.innerWidth - 470);
+    const bonW = getDeskBonWidth();
+    const printerRect = printerChassis.getBoundingClientRect();
+    const maxDeskX = Math.max(12, window.innerWidth - bonW - 12);
+    const minDeskX = Math.min(Math.ceil(printerRect.right + 16), maxDeskX);
+    const prefMaxX = Math.max(minDeskX, window.innerWidth - bonW - 238);
     const targetX = isMobile()
-      ? clamp((window.innerWidth - 210) * 0.5 + (Math.random() * 28 - 14), 12, Math.max(12, window.innerWidth - 222))
-      : clamp(rect.left + 270 + (Math.random() * 70 - 20), minDeskX, prefMaxX);
+      ? clamp((window.innerWidth - bonW) * 0.5 + (Math.random() * 28 - 14), 12, maxDeskX)
+      : clamp(minDeskX + 12 + (Math.random() * 48 - 10), minDeskX, prefMaxX);
     const targetY = isMobile()
-      ? clamp(168 + Math.random() * 44, 150, Math.max(150, window.innerHeight - 280))
-      : clamp(rect.top + 28 + (Math.random() * 55 - 20), 70, Math.max(70, window.innerHeight - 310));
+      ? clamp(Math.ceil(printerRect.bottom + 24) + Math.random() * 34, 160, Math.max(160, window.innerHeight - 260))
+      : clamp(rect.top + 22 + (Math.random() * 48 - 16), 60, Math.max(60, window.innerHeight - 300));
 
     bon.location = 'desk';
     bon.x = rect.left;
@@ -10836,7 +10973,7 @@
     closeBonExportMenu();
     clearTimeout(resizeClampTimer);
     resizeClampTimer = setTimeout(() => {
-      const bonW = isMobile() ? 210 : 232;
+      const bonW = getDeskBonWidth();
       const maxX = Math.max(12, window.innerWidth - bonW - 12);
       const maxY = Math.max(12, window.innerHeight - 130);
       let moved = false;
@@ -11344,19 +11481,19 @@
     const winW = window.innerWidth;
     const winH = window.innerHeight;
     const mobile = isMobile();
-    const gap = mobile ? 10 : 18;
-    const padTop = mobile ? 168 : 26;
-    const padRight = mobile ? 12 : 24;
-    const bonW = mobile ? 210 : 232;
+    const bonW = getDeskBonWidth();
+    const gap = mobile ? 12 : (winW <= 760 ? 14 : 18);
+    const padRight = mobile ? 12 : (winW <= 680 ? 16 : 24);
+    const padTop = mobile ? 16 : (winW <= 680 ? 18 : 26);
 
+    const printerRect = printerChassis.getBoundingClientRect();
+    const spikeRect = spikeZone.getBoundingClientRect();
     const hasTrays = state.trays.length > 0;
     const trayRect = hasTrays ? trayTower.getBoundingClientRect() : null;
     const traySafeTop = trayRect ? (trayRect.top - 16) : (winH - 22);
     const traySafeLeft = trayRect ? (trayRect.left - 16) : winW;
-
-    const startX = mobile ? Math.max(12, Math.floor((winW - bonW) * 0.5)) : 338;
-    const usableW = Math.max(bonW, winW - startX - padRight);
-    const numCols = mobile ? 1 : Math.max(1, Math.floor((usableW + gap) / (bonW + gap)));
+    const spikeSafeTop = spikeRect.top - 16;
+    const spikeSafeRight = spikeRect.right + 14;
 
     const counterVisible = deskPlanCounter && deskPlanCounter.classList.contains('visible');
     const counterRect = counterVisible ? deskPlanCounter.getBoundingClientRect() : null;
@@ -11364,13 +11501,51 @@
     const colX = [];
     const colY = [];
     const colMaxY = [];
-    for (let c = 0; c < numCols; c++) {
-      const cx = startX + c * (bonW + gap);
-      const hitsCounter = !mobile && counterRect && (cx + bonW) > (counterRect.left - 14);
-      colX.push(cx);
-      colY.push(hitsCounter ? Math.max(padTop, Math.ceil(counterRect.bottom + 14)) : padTop);
-      colMaxY.push((!mobile && hasTrays && (cx + bonW) > traySafeLeft) ? Math.max(padTop + 120, traySafeTop) : (winH - 22));
+
+    if (mobile) {
+      const topBelowPrinter = Math.ceil(printerRect.bottom + 24);
+      const mobCols = Math.max(1, Math.floor((winW - 24 + gap) / (bonW + gap)));
+      const totalRowW = mobCols * bonW + (mobCols - 1) * gap;
+      const startX = Math.max(12, Math.floor((winW - totalRowW) * 0.5));
+      for (let c = 0; c < mobCols; c++) {
+        const cx = startX + c * (bonW + gap);
+        let maxY = winH - 20;
+        if (hasTrays && (cx + bonW) > traySafeLeft) maxY = Math.min(maxY, Math.max(topBelowPrinter + 120, traySafeTop));
+        if (cx < spikeSafeRight) maxY = Math.min(maxY, Math.max(topBelowPrinter + 120, spikeSafeTop));
+        colX.push(cx);
+        colY.push(topBelowPrinter);
+        colMaxY.push(maxY);
+      }
+    } else {
+      const startX = Math.ceil(printerRect.right + (winW <= 680 ? 16 : 22));
+      const usableW = Math.max(bonW, winW - startX - padRight);
+      const numPrimaryCols = Math.max(1, Math.floor((usableW + gap) / (bonW + gap)));
+
+      for (let c = 0; c < numPrimaryCols; c++) {
+        const cx = Math.min(startX + c * (bonW + gap), Math.max(14, winW - bonW - padRight));
+        const hitsCounter = counterRect && (cx + bonW) > (counterRect.left - 14);
+        const startY = hitsCounter ? Math.max(padTop, Math.ceil(counterRect.bottom + 14)) : padTop;
+        let maxY = winH - 22;
+        if (hasTrays && (cx + bonW) > traySafeLeft) maxY = Math.min(maxY, Math.max(startY + 120, traySafeTop));
+        colX.push(cx);
+        colY.push(startY);
+        colMaxY.push(maxY);
+      }
+
+      // In narrow split-screen (only 1 column right of printer), also utilize the clean area below the printer above the spike
+      if (numPrimaryCols === 1) {
+        const leftColX = Math.max(16, Math.floor(printerRect.left));
+        if (leftColX + bonW + 12 <= colX[0]) {
+          const leftStartY = Math.ceil(printerRect.bottom + 24);
+          const leftMaxY = Math.max(leftStartY + 120, spikeSafeTop);
+          colX.push(leftColX);
+          colY.push(leftStartY);
+          colMaxY.push(leftMaxY);
+        }
+      }
     }
+
+    const numCols = colX.length;
 
     deskBons.forEach(bon => {
       const el = deskLayer.querySelector(`.bon-wrapper[data-id="${bon.id}"]`);
@@ -11436,6 +11611,7 @@
         closeBackupModal();
         closeNotifyModal();
         closeInfoModal();
+        closeTrayDeleteModal();
         if (editingTrayId) commitTrayPlateEdit(true);
       }
       return;
@@ -11448,7 +11624,8 @@
       archiveModal.classList.contains('open') ||
       backupModal.classList.contains('open') ||
       notifyModal.classList.contains('open') ||
-      infoModal.classList.contains('open')
+      infoModal.classList.contains('open') ||
+      trayDeleteModal.classList.contains('open')
     );
 
     // Direct keyboard & numpad support when Tape Calculator is open!
