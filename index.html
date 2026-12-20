@@ -2432,7 +2432,11 @@
 
   .tower-rails {
     position: absolute;
-    inset: 12px 3px 10px 3px;
+    top: 12px;
+    left: 3px;
+    width: calc(100% - 6px);
+    height: calc(100% - 22px);
+    display: block;
     pointer-events: none;
     z-index: 1;
   }
@@ -2618,7 +2622,7 @@
     display: flex;
     align-items: center;
     gap: 5px;
-    padding: 2.5px 7px;
+    padding: 2.5px 6px;
     border-radius: 3px;
     background: linear-gradient(180deg, #3c4047 0%, #25282e 55%, #1a1c21 100%);
     border: 1px solid rgba(255, 255, 255, 0.22);
@@ -2627,7 +2631,7 @@
       inset 0 1px 0 rgba(255, 255, 255, 0.25);
     pointer-events: auto;
     cursor: pointer;
-    max-width: calc(100% - 18px);
+    max-width: calc(100% - 14px);
   }
 
   .tray-drop-front-mask .tray-metal-plate {
@@ -2635,7 +2639,7 @@
   }
 
   .plate-label-text {
-    max-width: 122px;
+    max-width: 138px;
     overflow: hidden;
     text-overflow: ellipsis;
   }
@@ -2739,15 +2743,17 @@
     display: flex;
     align-items: center;
     gap: 5px;
-    background: #ece7db;
-    color: #1c1d20;
-    padding: 1.5px 6px;
+    background-color: #ece7db;
+    background-image: linear-gradient(180deg, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0.02) 52%, rgba(0,0,0,0.09) 100%);
+    color: #141518;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.24);
+    padding: 2px 6px;
     border-radius: 1.5px;
-    box-shadow: inset 0 1px 2px rgba(0,0,0,0.34);
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.36);
     font-family: var(--font-mono);
     font-size: 9.2px;
     font-weight: 800;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.055em;
     white-space: nowrap;
   }
 
@@ -2763,6 +2769,7 @@
     height: 5.5px;
     border-radius: 50%;
     background: var(--timer-live);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.88), 0 0 4px rgba(0, 0, 0, 0.45);
     animation: swPulse 1s ease-in-out infinite;
     flex-shrink: 0;
   }
@@ -2770,9 +2777,9 @@
   .plate-count {
     font-size: 9.2px;
     font-weight: 900;
-    color: #5b574e;
-    border-left: 1px solid rgba(28,29,32,0.2);
-    padding-left: 4px;
+    color: rgba(20, 21, 24, 0.78);
+    border-left: 1px solid rgba(20, 21, 24, 0.28);
+    padding-left: 4.5px;
   }
 
   /* =========================================================
@@ -2998,8 +3005,8 @@
      ========================================================= */
   #spike-zone {
     position: fixed;
-    left: 118px;
-    bottom: 22px;
+    left: 16px;
+    bottom: 18px;
     width: 146px;
     height: 176px;
     z-index: 44;
@@ -3057,8 +3064,8 @@
   /* Front needle tip overlay used ONLY while a dragged bon is actively impaling */
   #spike-needle-front {
     position: fixed;
-    left: 118px;
-    bottom: 22px;
+    left: 16px;
+    bottom: 18px;
     width: 146px;
     height: 176px;
     z-index: 9550;
@@ -3629,14 +3636,22 @@
   }
 
   /* =========================================================
-     TOP-RIGHT DESK PLANNED-TIME RETRO COUNTER
+     TOP-RIGHT HUD (DESK PLANNED-TIME COUNTER + CORNER CONTROLS)
      ========================================================= */
-  #desk-plan-counter {
+  #top-right-hud {
     position: fixed;
-    top: 22px;
+    top: 20px;
     right: 24px;
-    z-index: 480;
-    padding: 6px 11px;
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    pointer-events: none;
+  }
+
+  #desk-plan-counter {
+    padding: 7px 11px;
     border-radius: 6px;
     background: linear-gradient(180deg, rgba(28, 33, 30, 0.9) 0%, rgba(19, 22, 20, 0.94) 100%);
     border: 1px solid rgba(255, 255, 255, 0.11);
@@ -3646,7 +3661,7 @@
       0 1px 0 rgba(255, 255, 255, 0.06);
     color: #dfe9d2;
     font-family: var(--font-mono);
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 800;
     line-height: 1;
     letter-spacing: 0.06em;
@@ -3655,7 +3670,7 @@
     pointer-events: none;
     opacity: 0;
     visibility: hidden;
-    transform: translateY(-6px);
+    transform: translateY(-5px);
     transition: opacity 0.2s ease, transform 0.22s cubic-bezier(.22,1,.36,1), visibility 0.2s ease;
   }
 
@@ -3665,23 +3680,18 @@
     transform: translateY(0);
   }
 
-  /* =========================================================
-     MINIMAL CORNER CONTROLS (BACKUP + MUTE ONLY)
-     ========================================================= */
   #corner-controls {
-    position: fixed;
-    left: 20px;
-    bottom: 20px;
     display: flex;
-    flex-direction: column;
-    gap: 8px;
-    z-index: 500;
+    flex-direction: row;
+    align-items: center;
+    gap: 7px;
+    pointer-events: auto;
   }
 
   .corner-icon-btn {
     position: relative;
-    width: 38px;
-    height: 38px;
+    width: 34px;
+    height: 34px;
     border-radius: 50%;
     border: 1px solid rgba(255, 255, 255, 0.1);
     background: rgba(25, 28, 33, 0.58);
@@ -4091,11 +4101,24 @@
       transform: translateY(-14px) scale(0.95);
     }
 
-    #desk-plan-counter {
+    #top-right-hud {
       top: 18px;
       right: 16px;
-      padding: 5px 10px;
-      font-size: 12.5px;
+      gap: 7px;
+    }
+
+    #desk-plan-counter {
+      padding: 6px 9px;
+      font-size: 12px;
+    }
+
+    #corner-controls {
+      gap: 5px;
+    }
+
+    .corner-icon-btn {
+      width: 31px;
+      height: 31px;
     }
   }
 
@@ -4166,7 +4189,7 @@
     #tray-tower[data-density="tight"] .wire-tray { height: 58px; }
     #tray-tower[data-density="tight"] .tray-mini-sheet { height: 28px; }
 
-    .plate-label-text { max-width: 92px; }
+    .plate-label-text { max-width: 102px; }
     .tray-plate-editor { width: 164px; }
 
     .tray-paper-stack {
@@ -4221,9 +4244,12 @@
       font-size: 11px;
     }
 
-    #desk-plan-counter {
+    #top-right-hud {
       top: 14px;
       right: 12px;
+    }
+
+    #desk-plan-counter {
       padding: 5px 9px;
       font-size: 12px;
     }
@@ -4233,6 +4259,7 @@
     }
 
     #corner-controls {
+      position: fixed;
       left: 12px;
       bottom: 12px;
       flex-direction: row;
@@ -4818,14 +4845,14 @@
     </button>
   </div>
 
-  <!-- TOP-RIGHT DESK PLANNED-TIME COUNTER -->
-  <div id="desk-plan-counter" aria-live="polite"></div>
-
   <!-- GLOBAL FLOATING TOAST -->
   <div id="global-toast"></div>
 
-  <!-- MINIMAL CORNER CONTROLS: DESK SURFACE + NOTIFY + BACKUP + MUTE -->
-  <div id="corner-controls">
+  <!-- TOP-RIGHT HUD: PLANNED-TIME COUNTER + MINIMAL CONTROLS -->
+  <div id="top-right-hud">
+    <div id="desk-plan-counter" aria-live="polite"></div>
+
+    <div id="corner-controls">
     <button type="button" id="theme-btn" class="corner-icon-btn" aria-label="Schreibtisch-Oberfläche wechseln" title="Oberfläche wechseln">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
@@ -4870,6 +4897,7 @@
         <line x1="12" y1="17" x2="12.01" y2="17"></line>
       </svg>
     </button>
+    </div>
   </div>
 
 </div>
@@ -4892,6 +4920,7 @@
   const TEX_CACHE_VERSION = 'v15_relief_1';
 
   const MAX_TRAYS = 5;
+  const MAX_TRAY_LABEL = 18;
   const TRAY_COLORS = [
     '#e59c2e',
     '#4c8fe3',
@@ -4920,7 +4949,7 @@
       const id = String(item.id || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
       if (!id || id === 'desk' || id === 'spike' || id === 'printing' || seen.has(id)) continue;
       seen.add(id);
-      const label = String(item.label || 'KORB').trim().slice(0, 22) || 'KORB';
+      const label = String(item.label || 'KORB').trim().slice(0, MAX_TRAY_LABEL) || 'KORB';
       const color = (typeof item.color === 'string' && /^#[0-9a-fA-F]{6}$/.test(item.color))
         ? item.color
         : TRAY_COLORS[out.length % TRAY_COLORS.length];
@@ -5004,6 +5033,7 @@
      ========================================================= */
   const deskEl = document.getElementById('desk');
   const deskPlanCounter = document.getElementById('desk-plan-counter');
+  const cornerControls = document.getElementById('corner-controls');
   const themeBtn = document.getElementById('theme-btn');
   const themeColorMeta = document.querySelector('meta[name="theme-color"]');
   const deskLayer = document.getElementById('desk-layer');
@@ -6100,7 +6130,7 @@
       ${isEditing ? `
         <div class="tray-plate-editor" data-tray-editor="${key}">
           <div class="tray-plate-edit-row">
-            <input type="text" class="tray-plate-input" data-tray-input="${key}" value="${escHtml(tray.label)}" maxlength="22" autocomplete="off" />
+            <input type="text" class="tray-plate-input" data-tray-input="${key}" value="${escHtml(tray.label)}" maxlength="${MAX_TRAY_LABEL}" style="background:${tray.color}; color:#141518;" autocomplete="off" />
             <button type="button" class="tray-plate-ok" data-tray-ok="${key}" title="Speichern">✓</button>
           </div>
           <div class="tray-color-row">
@@ -6110,8 +6140,7 @@
       ` : `
         <div class="tray-metal-plate" data-tray-plate="${key}" title="Doppelklick: Name &amp; Farbe ändern">
           <span class="plate-rivet"></span>
-          <span class="plate-cardstock">
-            <span class="plate-dot" style="background:${tray.color}"></span>
+          <span class="plate-cardstock" style="background-color:${tray.color}">
             <span class="plate-label-text">${escHtml(tray.label)}</span>
             ${hasRunningTimer ? '<span class="plate-running-pulse" title="Stoppuhr läuft"></span>' : ''}
             <span class="plate-count">${items.length}</span>
@@ -6590,6 +6619,7 @@
           const chosen = btn.dataset.trayColor;
           if (!chosen) return;
           tray.color = chosen;
+          if (inp) inp.style.background = chosen;
           editorEl.querySelectorAll('[data-tray-color]').forEach(s => s.classList.toggle('active', s === btn));
           saveState();
           if (openTrayKey === tray.id) renderTrayRailContent(openTrayKey, false);
@@ -6641,7 +6671,7 @@
         tray.label = editingTrayBackup.label;
         tray.color = editingTrayBackup.color;
       } else if (inp) {
-        const val = inp.value.trim().toUpperCase().slice(0, 22);
+        const val = inp.value.trim().toUpperCase().slice(0, MAX_TRAY_LABEL);
         if (val) tray.label = val;
       }
     }
@@ -11497,6 +11527,13 @@
 
     const counterVisible = deskPlanCounter && deskPlanCounter.classList.contains('visible');
     const counterRect = counterVisible ? deskPlanCounter.getBoundingClientRect() : null;
+    const controlsRect = !mobile && cornerControls ? cornerControls.getBoundingClientRect() : null;
+    const hudLeft = (controlsRect && counterRect)
+      ? Math.min(controlsRect.left, counterRect.left)
+      : (controlsRect ? controlsRect.left : (counterRect ? counterRect.left : Infinity));
+    const hudBottom = (controlsRect && counterRect)
+      ? Math.max(controlsRect.bottom, counterRect.bottom)
+      : (controlsRect ? controlsRect.bottom : (counterRect ? counterRect.bottom : 0));
 
     const colX = [];
     const colY = [];
@@ -11523,8 +11560,8 @@
 
       for (let c = 0; c < numPrimaryCols; c++) {
         const cx = Math.min(startX + c * (bonW + gap), Math.max(14, winW - bonW - padRight));
-        const hitsCounter = counterRect && (cx + bonW) > (counterRect.left - 14);
-        const startY = hitsCounter ? Math.max(padTop, Math.ceil(counterRect.bottom + 14)) : padTop;
+        const hitsHud = hudBottom > 0 && (cx + bonW) > (hudLeft - 14);
+        const startY = hitsHud ? Math.max(padTop, Math.ceil(hudBottom + 14)) : padTop;
         let maxY = winH - 22;
         if (hasTrays && (cx + bonW) > traySafeLeft) maxY = Math.min(maxY, Math.max(startY + 120, traySafeTop));
         colX.push(cx);
