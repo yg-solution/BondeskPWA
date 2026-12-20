@@ -38,10 +38,7 @@
     --font-ui: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, sans-serif;
   }
 
-  * {
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
-  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
   html, body {
     margin: 0;
@@ -50,16 +47,16 @@
     height: 100%;
     overflow: hidden;
     background: var(--desk-bg-3);
-    font-family: var(--font-ui);
+    font-family: var(--font-mono);
     color: #e6e7ea;
     user-select: none;
     -webkit-user-select: none;
     touch-action: manipulation;
   }
 
-  /* =========================================================
-     DARK-GRAY ARCHITECTURAL DESK MAT & WARM LAMP LIGHTING
-     ========================================================= */
+  button, input { font-family: inherit; }
+
+  /* === DARK-GRAY ARCHITECTURAL DESK MAT & WARM LAMP LIGHTING === */
   #desk {
     position: fixed;
     inset: 0;
@@ -102,9 +99,7 @@
     background-size: 100% 100%, 100% 100%, 100% 100%, 512px 512px;
   }
 
-  #desk[data-theme="felt"]::before {
-    opacity: 0;
-  }
+  #desk[data-theme="felt"]::before { opacity: 0; }
 
   #desk[data-theme="felt"]::after {
     border-color: rgba(255, 255, 255, 0.065);
@@ -126,9 +121,7 @@
     background-size: 100% 100%, 100% 100%, 100% 100%, cover;
   }
 
-  #desk[data-theme="wood"]::before {
-    opacity: 0;
-  }
+  #desk[data-theme="wood"]::before { opacity: 0; }
 
   #desk[data-theme="wood"]::after {
     border-color: rgba(255, 255, 255, 0.048);
@@ -137,9 +130,7 @@
       inset 0 1px 0 rgba(255, 255, 255, 0.045);
   }
 
-  /* =========================================================
-     80s ANGULAR DOT-MATRIX PRINTER (CLASSIC BEIGE · MODEL YG-89)
-     ========================================================= */
+  /* === 80s ANGULAR DOT-MATRIX PRINTER (CLASSIC BEIGE · MODEL YG-89) === */
   #printer-anchor {
     position: fixed;
     top: 26px;
@@ -179,9 +170,7 @@
     will-change: transform, opacity;
   }
 
-  .shred-strip.is-calc {
-    background: linear-gradient(180deg, #f8f7f2 0%, #e7e4db 100%);
-  }
+  .shred-strip.is-calc { background: linear-gradient(180deg, #f8f7f2 0%, #e7e4db 100%); }
 
   .shred-strip::after {
     content: '';
@@ -377,9 +366,7 @@
     transition: all 0.12s ease;
   }
 
-  .printer-led.blinking {
-    animation: ledPulse 0.14s steps(2) infinite;
-  }
+  .printer-led.blinking { animation: ledPulse 0.14s steps(2) infinite; }
 
   @keyframes ledPulse {
     0%   { background: linear-gradient(180deg, #fef08a 0%, #f59e0b 60%, #b45309 100%); box-shadow: 0 0 10px 2px rgba(245, 158, 11, 0.9); }
@@ -387,7 +374,6 @@
   }
 
   .printer-ctrl-lbl {
-    font-family: var(--font-mono);
     font-size: 7.5px;
     font-weight: 800;
     letter-spacing: 0.08em;
@@ -412,7 +398,6 @@
     justify-content: center;
     gap: 2px;
     color: #3a352c;
-    font-family: var(--font-mono);
     font-size: 8px;
     font-weight: 900;
     letter-spacing: 0.06em;
@@ -447,18 +432,14 @@
     pointer-events: none;
   }
 
-  .printer-chassis.vibrating .printer-knob {
-    animation: knobStep 0.16s steps(2) infinite;
-  }
+  .printer-chassis.vibrating .printer-knob { animation: knobStep 0.16s steps(2) infinite; }
 
   @keyframes knobStep {
     0%   { background-position: 0 0; }
     100% { background-position: 0 3px; }
   }
 
-  .printer-chassis:active {
-    transform: translateY(1px);
-  }
+  .printer-chassis:active { transform: translateY(1px); }
 
   .printer-chassis.feed-drop-hover {
     box-shadow:
@@ -477,9 +458,7 @@
       inset 0 1px 0 rgba(255,255,255,0.9);
   }
 
-  .printer-chassis.vibrating {
-    animation: printerVibe 0.085s steps(2) infinite;
-  }
+  .printer-chassis.vibrating { animation: printerVibe 0.085s steps(2) infinite; }
 
   @keyframes printerVibe {
     0%   { transform: translate(0px, 0px); }
@@ -536,7 +515,6 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-family: var(--font-mono);
     font-size: 8.5px;
     font-weight: 800;
     letter-spacing: 0.14em;
@@ -545,9 +523,7 @@
     pointer-events: none;
   }
 
-  /* =========================================================
-     PRINT STAGE (ALWAYS ABOVE TRAYS, NEVER CUT OFF AT BOTTOM)
-     ========================================================= */
+  /* === PRINT STAGE (ALWAYS ABOVE TRAYS, NEVER CUT OFF AT BOTTOM) === */
   #print-stage {
     position: absolute;
     top: 114px;
@@ -555,14 +531,11 @@
     transform: translateX(-50%);
     width: 244px;
     clip-path: inset(0px -80px -3000px -80px);
-    -webkit-clip-path: inset(0px -80px -3000px -80px);
     z-index: 9000;
     pointer-events: none;
   }
 
-  #print-stage.has-bon {
-    pointer-events: auto;
-  }
+  #print-stage.has-bon { pointer-events: auto; }
 
   .printing-bon-carrier {
     position: relative;
@@ -583,7 +556,6 @@
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     color: #f3efe6;
-    font-family: var(--font-mono);
     font-size: 11.5px;
     font-weight: 600;
     letter-spacing: 0.12em;
@@ -608,9 +580,7 @@
     50%      { transform: translateX(-50%) translateY(4px); }
   }
 
-  /* =========================================================
-     INPUT CARD (RECEIPT-STYLED COMPOSER)
-     ========================================================= */
+  /* === INPUT CARD (RECEIPT-STYLED COMPOSER) === */
   #composer-card {
     position: relative;
     width: 306px;
@@ -626,7 +596,6 @@
     z-index: 6050;
     transform-origin: top left;
     transition: opacity 0.22s cubic-bezier(.22,1,.36,1), transform 0.24s cubic-bezier(.22,1,.36,1);
-    font-family: var(--font-mono);
   }
 
   #composer-card::before {
@@ -668,7 +637,6 @@
     border: none;
     background: transparent;
     color: #5b584f;
-    font-family: var(--font-mono);
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 0.12em;
@@ -701,7 +669,6 @@
     border: none;
     background: transparent;
     color: #5d5a52;
-    font-family: var(--font-mono);
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 0.1em;
@@ -819,10 +786,7 @@
     margin-bottom: 5px;
   }
 
-  .calc-keypad-top .calc-key {
-    padding: 7px 4px;
-    font-size: 12px;
-  }
+  .calc-keypad-top .calc-key { padding: 7px 4px; font-size: 12px; }
 
   .calc-keypad {
     display: grid;
@@ -836,7 +800,6 @@
     color: #1c1e22;
     border-radius: 5px;
     padding: 8px 4px;
-    font-family: var(--font-mono);
     font-size: 14px;
     font-weight: 800;
     cursor: pointer;
@@ -844,10 +807,7 @@
     transition: transform 0.06s ease, box-shadow 0.06s ease, background 0.1s ease;
   }
 
-  .calc-key:active {
-    transform: translateY(1.5px);
-    box-shadow: 0 0 0 rgba(30, 31, 34, 0.16);
-  }
+  .calc-key:active { transform: translateY(1.5px); box-shadow: 0 0 0 rgba(30, 31, 34, 0.16); }
 
   .calc-key.fn {
     background: linear-gradient(180deg, #e7e1d3 0%, #d4cdbd 100%);
@@ -903,7 +863,6 @@
     background: #fffdf8;
     border-radius: 5px;
     padding: 6px 8px;
-    font-family: var(--font-mono);
     font-size: 16.5px;
     font-weight: 700;
     color: #18191c;
@@ -911,10 +870,7 @@
     font-variant-numeric: tabular-nums;
   }
 
-  .kalk-field input:focus {
-    border-color: #1c1e22;
-    background: #ffffff;
-  }
+  .kalk-field input:focus { border-color: #1c1e22; background: #ffffff; }
 
   .kalk-field input.computed {
     background: rgba(30, 31, 34, 0.055);
@@ -954,9 +910,7 @@
   .kalk-res-row.neg span:last-child { color: var(--stamp-red); }
 
   /* Calc Bon Special Styling */
-  .bon-card.calc {
-    background: linear-gradient(178deg, #f8f7f2 0%, #f1efe8 55%, #e8e5dc 100%);
-  }
+  .bon-card.calc { background: linear-gradient(178deg, #f8f7f2 0%, #f1efe8 55%, #e8e5dc 100%); }
 
   .bon-card.calc .bon-edge-top {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7' viewBox='0 0 10 7'%3E%3Cpolygon points='0,7 5,0 10,7' fill='%23f8f7f2'/%3E%3C/svg%3E");
@@ -1017,10 +971,7 @@
     max-width: 58%;
   }
 
-  .calc-bon-row.stacked .c-lbl {
-    max-width: 100%;
-    white-space: normal;
-  }
+  .calc-bon-row.stacked .c-lbl { max-width: 100%; white-space: normal; }
 
   .calc-bon-row.neg .c-lbl { color: rgba(184, 41, 36, 0.8); }
 
@@ -1108,17 +1059,11 @@
     opacity: 0.72;
   }
 
-  .calc-bon-total.stacked .c-tot-val {
-    width: 100%;
-    margin-left: 0;
-  }
+  .calc-bon-total.stacked .c-tot-val { width: 100%; margin-left: 0; }
 
   .calc-bon-total.neg { color: var(--stamp-red); }
 
-  .tray-mini-sheet.is-calc {
-    background: linear-gradient(180deg, #f4f4f0 0%, #dcdad2 100%);
-    color: #25272b;
-  }
+  .tray-mini-sheet.is-calc { background: linear-gradient(180deg, #f4f4f0 0%, #dcdad2 100%); color: #25272b; }
 
   .arch-calc-tag {
     display: inline-block;
@@ -1133,9 +1078,7 @@
     vertical-align: middle;
   }
 
-  /* =========================================================
-     DISCREET SINGLE-BON EXPORT BUTTON & POPOVER MENU
-     ========================================================= */
+  /* === DISCREET SINGLE-BON EXPORT BUTTON & POPOVER MENU === */
   .bon-export-trigger {
     position: absolute;
     top: 7px;
@@ -1166,10 +1109,7 @@
 
   .bon-wrapper:hover .bon-export-trigger,
   .tray-rail-slot:hover .bon-export-trigger,
-  .bon-export-trigger:focus {
-    opacity: 0.92;
-    pointer-events: auto;
-  }
+  .bon-export-trigger:focus { opacity: 0.92; pointer-events: auto; }
 
   .bon-export-trigger:hover {
     opacity: 1 !important;
@@ -1178,23 +1118,12 @@
     border-color: #1c1e22;
   }
 
-  .bon-wrapper.dragging .bon-export-trigger {
-    opacity: 0 !important;
-    pointer-events: none;
-  }
-
-  @media (hover: none) {
-    .bon-export-trigger {
-      opacity: 0.48;
-      pointer-events: auto;
-    }
-  }
+  .bon-wrapper.dragging .bon-export-trigger { opacity: 0 !important; pointer-events: none; }
 
   .arch-exp-btn {
     border: 1px solid rgba(255, 255, 255, 0.14);
     background: transparent;
     color: rgba(230, 232, 238, 0.68);
-    font-family: var(--font-mono);
     font-size: 11.5px;
     font-weight: 800;
     line-height: 1;
@@ -1221,12 +1150,9 @@
     display: none;
     flex-direction: column;
     gap: 2px;
-    font-family: var(--font-mono);
   }
 
-  #bon-export-menu.open {
-    display: flex;
-  }
+  #bon-export-menu.open { display: flex; }
 
   .export-menu-head {
     font-size: 10.5px;
@@ -1246,7 +1172,6 @@
     border: none;
     background: transparent;
     color: #f0eee8;
-    font-family: var(--font-mono);
     font-size: 12.5px;
     font-weight: 700;
     padding: 8px 9px;
@@ -1259,9 +1184,7 @@
     transition: background 0.12s ease;
   }
 
-  .export-menu-item:hover {
-    background: rgba(255, 255, 255, 0.1);
-  }
+  .export-menu-item:hover { background: rgba(255, 255, 255, 0.1); }
 
   #global-toast {
     position: fixed;
@@ -1274,7 +1197,6 @@
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     color: #f4f1e8;
-    font-family: var(--font-mono);
     font-size: 12.5px;
     font-weight: 700;
     letter-spacing: 0.06em;
@@ -1287,10 +1209,7 @@
     white-space: nowrap;
   }
 
-  #global-toast.show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
+  #global-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
   .comp-clock {
     font-size: 12.5px;
@@ -1302,7 +1221,6 @@
     width: 100%;
     border: none;
     background: transparent;
-    font-family: var(--font-mono);
     font-size: 17px;
     font-weight: 700;
     color: #18191c;
@@ -1311,10 +1229,7 @@
     border-bottom: 1px solid rgba(30, 31, 34, 0.14);
   }
 
-  .comp-title-input::placeholder {
-    color: #9e9a90;
-    font-weight: 500;
-  }
+  .comp-title-input::placeholder { color: #9e9a90; font-weight: 500; }
 
   .comp-time-row {
     display: flex;
@@ -1325,7 +1240,6 @@
   }
 
   .time-chip {
-    font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 600;
     color: #4a4842;
@@ -1358,7 +1272,6 @@
 
   .comp-custom-time input {
     width: 82px;
-    font-family: var(--font-mono);
     font-size: 17px;
     padding: 3px 6px;
     border: 1px solid rgba(30,31,34,0.24);
@@ -1404,7 +1317,6 @@
     border: none;
     background: transparent;
     color: #9e3d1e;
-    font-family: var(--font-mono);
     font-size: 14px;
     font-weight: 800;
     line-height: 1;
@@ -1427,7 +1339,6 @@
     border: none;
     background: transparent;
     color: #3f3d37;
-    font-family: var(--font-mono);
     font-size: 13.5px;
     line-height: 1;
     padding: 0 2px;
@@ -1443,7 +1354,6 @@
     border: none;
     border-bottom: 1px solid transparent;
     background: transparent;
-    font-family: var(--font-mono);
     font-size: 13px;
     color: #27282c;
     outline: none;
@@ -1456,10 +1366,7 @@
     border-radius: 2px;
   }
 
-  .comp-todo-item.done .comp-todo-item-input {
-    color: #8b867b;
-    text-decoration: line-through;
-  }
+  .comp-todo-item.done .comp-todo-item-input { color: #8b867b; text-decoration: line-through; }
 
   .comp-todo-del {
     border: none;
@@ -1486,16 +1393,12 @@
     background: rgba(30, 31, 34, 0.045);
     border-radius: 4px;
     padding: 6px 8px;
-    font-family: var(--font-mono);
     font-size: 16px;
     color: #1d1e22;
     outline: none;
   }
 
-  .comp-todo-input::placeholder {
-    color: #9b978e;
-    font-size: 13px;
-  }
+  .comp-todo-input::placeholder { color: #9b978e; font-size: 13px; }
 
   .comp-todo-plus {
     width: 30px;
@@ -1503,7 +1406,6 @@
     border: 1px solid rgba(30,31,34,0.2);
     background: #fff;
     border-radius: 4px;
-    font-family: var(--font-mono);
     font-size: 16px;
     font-weight: 700;
     color: #1c1e22;
@@ -1532,7 +1434,6 @@
     border: none;
     border-radius: 5px;
     padding: 8px 18px;
-    font-family: var(--font-mono);
     font-size: 13.5px;
     font-weight: 700;
     letter-spacing: 0.14em;
@@ -1544,9 +1445,7 @@
   .comp-print-btn:hover { background: #2b2e35; }
   .comp-print-btn:active { transform: scale(0.96); }
 
-  /* =========================================================
-     DESK BON RECEIPTS & 60FPS MULTI-PART FLUTTER PHYSICS
-     ========================================================= */
+  /* === DESK BON RECEIPTS & 60FPS MULTI-PART FLUTTER PHYSICS === */
   #desk-layer {
     position: fixed;
     inset: 0;
@@ -1554,9 +1453,7 @@
     pointer-events: none;
   }
 
-  #desk-layer.is-dragging-active {
-    z-index: 9400;
-  }
+  #desk-layer.is-dragging-active { z-index: 9400; }
 
   .bon-wrapper {
     position: absolute;
@@ -1568,10 +1465,7 @@
     perspective: 1150px;
   }
 
-  .bon-wrapper.dragging {
-    cursor: grabbing;
-    z-index: 9400 !important;
-  }
+  .bon-wrapper.dragging { cursor: grabbing; z-index: 9400 !important; }
 
   .bon-card {
     position: relative;
@@ -1582,7 +1476,6 @@
     background:
       linear-gradient(178deg, var(--paper-bg) 0%, #f4f0e6 55%, var(--paper-bg-2) 100%);
     color: var(--paper-ink);
-    font-family: var(--font-mono);
     padding: 15px 14px 14px;
     transform-origin: 50% 8%;
     will-change: transform, filter;
@@ -1591,13 +1484,9 @@
       0 3px 8px rgba(0, 0, 0, 0.34);
   }
 
-  #print-stage .bon-card {
-    max-height: max(240px, calc(100vh - 196px));
-  }
+  #print-stage .bon-card { max-height: max(240px, calc(100vh - 196px)); }
 
-  .tray-rail-slot .bon-card {
-    max-height: max(240px, calc(100vh - 205px));
-  }
+  .tray-rail-slot .bon-card { max-height: max(240px, calc(100vh - 205px)); }
 
   .bon-scroll-body {
     flex: 0 1 auto;
@@ -1605,7 +1494,6 @@
     overflow-y: auto;
     overflow-x: hidden;
     overscroll-behavior: contain;
-    -webkit-overflow-scrolling: touch;
     scrollbar-width: thin;
     scrollbar-color: rgba(30, 31, 34, 0.28) transparent;
     padding-right: 4px;
@@ -1615,19 +1503,12 @@
     z-index: 4;
   }
 
-  .bon-card.summary .bon-scroll-body {
-    scrollbar-color: rgba(140, 98, 34, 0.34) transparent;
-  }
+  .bon-card.summary .bon-scroll-body { scrollbar-color: rgba(140, 98, 34, 0.34) transparent; }
 
   .bon-scroll-body::-webkit-scrollbar { width: 4px; }
   .bon-scroll-body::-webkit-scrollbar-track { background: transparent; }
-  .bon-scroll-body::-webkit-scrollbar-thumb {
-    background: rgba(30, 31, 34, 0.26);
-    border-radius: 99px;
-  }
-  .bon-card.summary .bon-scroll-body::-webkit-scrollbar-thumb {
-    background: rgba(140, 98, 34, 0.32);
-  }
+  .bon-scroll-body::-webkit-scrollbar-thumb { background: rgba(30, 31, 34, 0.26); border-radius: 99px; }
+  .bon-card.summary .bon-scroll-body::-webkit-scrollbar-thumb { background: rgba(140, 98, 34, 0.32); }
 
   .bon-store-head,
   .calc-bon-badge,
@@ -1637,9 +1518,7 @@
   .sum-seal,
   .bon-progress,
   .bon-stopwatch-wrap,
-  .bon-barcode-footer {
-    flex-shrink: 0;
-  }
+  .bon-barcode-footer { flex-shrink: 0; }
 
   .bon-card::after {
     content: '';
@@ -1709,7 +1588,6 @@
     border-radius: 3px;
     padding: 3px 5px;
     margin-bottom: 7px;
-    font-family: var(--font-mono);
     font-size: 14.5px;
     font-weight: 800;
     color: #16171a;
@@ -1724,9 +1602,7 @@
     margin: 7px 0;
   }
 
-  /* =========================================================
-     BON STOPWATCH BAR (THERMAL RECEIPT STYLE, STARTS AT 0)
-     ========================================================= */
+  /* === BON STOPWATCH BAR (THERMAL RECEIPT STYLE, STARTS AT 0) === */
   .bon-stopwatch-row {
     display: flex;
     align-items: center;
@@ -1759,7 +1635,6 @@
     border: 1px solid rgba(30, 31, 34, 0.24);
     background: #fcfaf4;
     color: #1c1d21;
-    font-family: var(--font-mono);
     font-size: 10.5px;
     font-weight: 900;
     cursor: pointer;
@@ -1768,10 +1643,7 @@
     transition: transform 0.1s ease, background 0.14s ease, color 0.14s ease;
   }
 
-  .sw-toggle-btn:hover {
-    background: #1c1d21;
-    color: #faf8f2;
-  }
+  .sw-toggle-btn:hover { background: #1c1d21; color: #faf8f2; }
 
   .sw-toggle-btn:active { transform: scale(0.92); }
 
@@ -1817,7 +1689,6 @@
   }
 
   .sw-clock {
-    font-family: var(--font-mono);
     font-size: 12.5px;
     font-weight: 800;
     letter-spacing: 0.04em;
@@ -1829,7 +1700,6 @@
     border: none;
     background: transparent;
     color: #8b867b;
-    font-family: var(--font-mono);
     font-size: 12.5px;
     font-weight: 700;
     line-height: 1;
@@ -1839,10 +1709,7 @@
     flex-shrink: 0;
   }
 
-  .sw-reset-btn:hover {
-    color: var(--stamp-red);
-    background: rgba(184, 41, 36, 0.08);
-  }
+  .sw-reset-btn:hover { color: var(--stamp-red); background: rgba(184, 41, 36, 0.08); }
 
   .bon-time-row {
     display: flex;
@@ -1873,13 +1740,9 @@
     transition: background 0.12s ease;
   }
 
-  .bon-time-val[data-edit-time] {
-    cursor: pointer;
-  }
+  .bon-time-val[data-edit-time] { cursor: pointer; }
 
-  .bon-time-val[data-edit-time]:hover {
-    background: rgba(30, 31, 34, 0.11);
-  }
+  .bon-time-val[data-edit-time]:hover { background: rgba(30, 31, 34, 0.11); }
 
   .bon-time-editor {
     display: flex;
@@ -1899,7 +1762,6 @@
     border: 1px solid rgba(24, 26, 30, 0.22);
     background: #fff;
     color: #1c1e22;
-    font-family: var(--font-mono);
     font-size: 11px;
     font-weight: 700;
     padding: 3px 6px;
@@ -1990,9 +1852,7 @@
     transition: stroke-dashoffset 0.31s cubic-bezier(.32, .85, .42, 1);
   }
 
-  .strike-path.secondary {
-    transition: stroke-dashoffset 0.25s cubic-bezier(.32, .85, .42, 1) 0.11s;
-  }
+  .strike-path.secondary { transition: stroke-dashoffset 0.25s cubic-bezier(.32, .85, .42, 1) 0.11s; }
 
   .bon-todo.done .strike-path { stroke-dashoffset: 0; }
 
@@ -2010,7 +1870,6 @@
   /* Oldschool centered receipt store header */
   .bon-store-head {
     text-align: center;
-    font-family: var(--font-mono);
     font-size: 9.5px;
     font-weight: 800;
     letter-spacing: 0.17em;
@@ -2021,10 +1880,7 @@
     border-bottom: 1.5px double rgba(30, 31, 34, 0.34);
   }
 
-  .bon-card.summary .bon-store-head {
-    color: #7a5820;
-    border-bottom-color: rgba(140, 98, 34, 0.38);
-  }
+  .bon-card.summary .bon-store-head { color: #7a5820; border-bottom-color: rgba(140, 98, 34, 0.38); }
 
   .bon-stopwatch-wrap {
     margin-top: 8px;
@@ -2032,7 +1888,7 @@
     border-top: 1px dashed var(--paper-line);
   }
 
-  /* Oldschool Code-128 Barcode + Single-Line TSE Footer (Click -> Full QR Modal) */
+  /* Oldschool Code-128 Barcode + Single-Line TSE Footer */
   .bon-barcode-footer {
     margin-top: 9px;
     padding-top: 7px;
@@ -2043,9 +1899,7 @@
     gap: 4px;
   }
 
-  .bon-card.summary .bon-barcode-footer {
-    border-top-color: var(--summary-gold-soft);
-  }
+  .bon-card.summary .bon-barcode-footer { border-top-color: var(--summary-gold-soft); }
 
   .bon-barcode-box {
     position: relative;
@@ -2070,7 +1924,6 @@
   }
 
   .bon-barcode-meta {
-    font-family: var(--font-mono);
     font-size: 8.2px;
     font-weight: 700;
     line-height: 1.2;
@@ -2081,9 +1934,7 @@
     font-variant-numeric: tabular-nums;
   }
 
-  .bon-card.summary .bon-barcode-meta {
-    color: #6b4e1e;
-  }
+  .bon-card.summary .bon-barcode-meta { color: #6b4e1e; }
 
   .bon-stamp {
     position: absolute;
@@ -2093,7 +1944,6 @@
     border: 2.2px solid var(--stamp-red);
     border-radius: 3px;
     color: var(--stamp-red);
-    font-family: var(--font-mono);
     font-size: 11.5px;
     font-weight: 900;
     letter-spacing: 0.16em;
@@ -2106,10 +1956,7 @@
     mix-blend-mode: multiply;
   }
 
-  .bon-stamp.show {
-    visibility: visible;
-    animation: stampSlam 0.3s cubic-bezier(.2, 1.4, .4, 1) 0.18s both;
-  }
+  .bon-stamp.show { visibility: visible; animation: stampSlam 0.3s cubic-bezier(.2, 1.4, .4, 1) 0.18s both; }
 
   @keyframes stampSlam {
     0%   { opacity: 0; transform: rotate(-16deg) scale(1.9); }
@@ -2146,18 +1993,14 @@
     z-index: 9;
   }
 
-  .bon-puncture-ring.flash {
-    animation: punctureFlash 0.32s cubic-bezier(.16, 1, .3, 1) forwards;
-  }
+  .bon-puncture-ring.flash { animation: punctureFlash 0.32s cubic-bezier(.16, 1, .3, 1) forwards; }
 
   @keyframes punctureFlash {
     0%   { opacity: 0.95; transform: translate(-50%, -50%) scale(0.22); }
     100% { opacity: 0;    transform: translate(-50%, -50%) scale(1.65); }
   }
 
-  /* =========================================================
-     TAGESFAZIT SPECIAL RECEIPT STYLING
-     ========================================================= */
+  /* === TAGESFAZIT SPECIAL RECEIPT STYLING === */
   .sum-header {
     text-align: center;
     padding-bottom: 8px;
@@ -2313,9 +2156,7 @@
     mix-blend-mode: multiply;
   }
 
-  /* =========================================================
-     MODULAR 3D METAL WIRE TRAY TOWER (0–5 TRAYS)
-     ========================================================= */
+  /* === MODULAR 3D METAL WIRE TRAY TOWER (0–5 TRAYS) === */
   #tray-tower {
     position: fixed;
     right: 24px;
@@ -2328,9 +2169,7 @@
     pointer-events: auto;
   }
 
-  #tray-tower.empty {
-    width: auto;
-  }
+  #tray-tower.empty { width: auto; }
 
   .tray-add-slot {
     display: flex;
@@ -2345,25 +2184,11 @@
 
   #tray-tower:hover .tray-add-slot,
   #tray-tower:focus-within .tray-add-slot,
-  #tray-tower.empty .tray-add-slot {
-    opacity: 1;
-    pointer-events: auto;
-  }
+  #tray-tower.empty .tray-add-slot { opacity: 1; pointer-events: auto; }
 
-  #tray-tower.empty .tray-add-slot {
-    padding-bottom: 0;
-  }
+  #tray-tower.empty .tray-add-slot { padding-bottom: 0; }
 
-  #tray-tower.at-max .tray-add-slot {
-    display: none;
-  }
-
-  @media (hover: none) {
-    .tray-add-slot {
-      opacity: 0.72;
-      pointer-events: auto;
-    }
-  }
+  #tray-tower.at-max .tray-add-slot { display: none; }
 
   .tray-add-btn {
     display: inline-flex;
@@ -2378,7 +2203,6 @@
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     color: rgba(240, 238, 232, 0.84);
-    font-family: var(--font-mono);
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 0.08em;
@@ -2395,9 +2219,7 @@
 
   .tray-add-btn:active { transform: scale(0.96); }
 
-  #tray-tower:not(.empty) .tray-add-lbl {
-    display: none;
-  }
+  #tray-tower:not(.empty) .tray-add-lbl { display: none; }
 
   #tray-tower:not(.empty) .tray-add-btn {
     width: 28px;
@@ -2413,14 +2235,9 @@
     background: rgba(25, 28, 33, 0.62);
   }
 
-  .tray-stack-wrap {
-    position: relative;
-    width: 206px;
-  }
+  .tray-stack-wrap { position: relative; width: 206px; }
 
-  #tray-tower.empty .tray-stack-wrap {
-    display: none;
-  }
+  #tray-tower.empty .tray-stack-wrap { display: none; }
 
   .tray-list {
     position: relative;
@@ -2441,9 +2258,7 @@
     z-index: 1;
   }
 
-  #tray-tower.single .tower-rails {
-    display: none;
-  }
+  #tray-tower.single .tower-rails { display: none; }
 
   .wire-tray {
     position: relative;
@@ -2478,7 +2293,6 @@
     border: 1px solid rgba(255, 255, 255, 0.18);
     background: rgba(18, 20, 25, 0.86);
     color: rgba(235, 237, 242, 0.72);
-    font-family: var(--font-mono);
     font-size: 13px;
     font-weight: 800;
     line-height: 1;
@@ -2494,10 +2308,7 @@
   }
 
   .wire-tray:hover .tray-del-btn,
-  .tray-del-btn:focus {
-    opacity: 0.88;
-    pointer-events: auto;
-  }
+  .tray-del-btn:focus { opacity: 0.88; pointer-events: auto; }
 
   .tray-del-btn:hover {
     opacity: 1 !important;
@@ -2507,26 +2318,14 @@
   }
 
   .wire-tray.drop-hover .tray-del-btn,
-  .wire-tray.editing-plate .tray-del-btn {
-    opacity: 0 !important;
-    pointer-events: none !important;
-  }
-
-  @media (hover: none) {
-    .tray-del-btn {
-      opacity: 0.56;
-      pointer-events: auto;
-    }
-  }
+  .wire-tray.editing-plate .tray-del-btn { opacity: 0 !important; pointer-events: none !important; }
 
   .wire-tray.drop-hover {
     transform: translateY(-4px) scale(1.03);
     filter: drop-shadow(0 0 16px rgba(255, 224, 166, 0.24));
   }
 
-  .wire-tray.drop-bounce {
-    animation: trayBounce 0.44s cubic-bezier(.22, 1, .36, 1);
-  }
+  .wire-tray.drop-bounce { animation: trayBounce 0.44s cubic-bezier(.22, 1, .36, 1); }
 
   @keyframes trayBounce {
     0%   { transform: translateY(0) scale(1); }
@@ -2589,7 +2388,6 @@
     transform-origin: center bottom;
     padding: 5px 8px;
     overflow: hidden;
-    font-family: var(--font-mono);
     font-size: 9px;
     font-weight: 700;
     color: #2b2c30;
@@ -2597,10 +2395,7 @@
     text-overflow: ellipsis;
   }
 
-  .tray-mini-sheet.is-summary {
-    background: linear-gradient(180deg, #faf0d7 0%, #e4cfa2 100%);
-    color: #5e3e0e;
-  }
+  .tray-mini-sheet.is-summary { background: linear-gradient(180deg, #faf0d7 0%, #e4cfa2 100%); color: #5e3e0e; }
 
   .tray-mini-sheet::after {
     content: '';
@@ -2634,9 +2429,7 @@
     max-width: calc(100% - 14px);
   }
 
-  .tray-drop-front-mask .tray-metal-plate {
-    pointer-events: none;
-  }
+  .tray-drop-front-mask .tray-metal-plate { pointer-events: none; }
 
   .plate-label-text {
     max-width: 138px;
@@ -2671,12 +2464,9 @@
   .tray-plate-input {
     flex: 1;
     min-width: 0;
-    background: #ece7db;
-    color: #18191c;
     border: 1px solid rgba(255, 255, 255, 0.28);
     border-radius: 3px;
     padding: 3px 6px;
-    font-family: var(--font-mono);
     font-size: 10.5px;
     font-weight: 800;
     letter-spacing: 0.06em;
@@ -2692,7 +2482,6 @@
     border: 1px solid rgba(255, 255, 255, 0.22);
     background: rgba(255, 255, 255, 0.12);
     color: #f4f1e8;
-    font-family: var(--font-mono);
     font-size: 11px;
     font-weight: 800;
     cursor: pointer;
@@ -2726,10 +2515,7 @@
 
   .tray-color-swatch:hover { transform: scale(1.16); }
 
-  .tray-color-swatch.active {
-    border-color: #ffffff;
-    transform: scale(1.14);
-  }
+  .tray-color-swatch.active { border-color: #ffffff; transform: scale(1.14); }
 
   .plate-rivet {
     width: 3.5px;
@@ -2744,25 +2530,18 @@
     align-items: center;
     gap: 5px;
     background-color: #ece7db;
-    background-image: linear-gradient(180deg, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0.02) 52%, rgba(0,0,0,0.09) 100%);
-    color: #141518;
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.24);
+    background-image: linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 52%, rgba(0,0,0,0.065) 100%);
+    color: #1a1b1e;
     padding: 2px 6px;
     border-radius: 1.5px;
-    box-shadow: inset 0 1px 2px rgba(0,0,0,0.36);
-    font-family: var(--font-mono);
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.34);
     font-size: 9.2px;
     font-weight: 800;
     letter-spacing: 0.055em;
     white-space: nowrap;
   }
 
-  .plate-dot {
-    width: 5.5px;
-    height: 5.5px;
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
+  .plate-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
 
   .plate-running-pulse {
     width: 5.5px;
@@ -2782,9 +2561,7 @@
     padding-left: 4.5px;
   }
 
-  /* =========================================================
-     TRAY RAIL OVERLAY (STAGGERED FAN-OUT + SCROLL + PULL-OUT)
-     ========================================================= */
+  /* === TRAY RAIL OVERLAY (STAGGERED FAN-OUT + SCROLL + PULL-OUT) === */
   #tray-rail-backdrop {
     position: fixed;
     inset: 0;
@@ -2801,15 +2578,9 @@
     transition: opacity 0.2s ease;
   }
 
-  #tray-rail-backdrop.open {
-    opacity: 1;
-    pointer-events: auto;
-  }
+  #tray-rail-backdrop.open { opacity: 1; pointer-events: auto; }
 
-  #tray-rail-backdrop.closing-for-drag {
-    opacity: 0;
-    pointer-events: none !important;
-  }
+  #tray-rail-backdrop.closing-for-drag { opacity: 0; pointer-events: none !important; }
 
   .tray-rail-topbar {
     max-width: 860px;
@@ -2826,10 +2597,7 @@
     flex-shrink: 0;
   }
 
-  #tray-filter-sort {
-    min-width: 84px;
-    text-align: center;
-  }
+  #tray-filter-sort { min-width: 84px; text-align: center; }
 
   .tray-rail-header {
     display: flex;
@@ -2859,20 +2627,15 @@
     border: 1px solid rgba(255, 255, 255, 0.13);
     border-radius: 7px;
     color: #f4f1e8;
-    font-family: var(--font-mono);
     font-size: 12.5px;
     padding: 5.5px 24px 5.5px 9px;
     outline: none;
     transition: border-color 0.14s ease;
   }
 
-  .tray-filter-search:focus {
-    border-color: rgba(255, 255, 255, 0.34);
-  }
+  .tray-filter-search:focus { border-color: rgba(255, 255, 255, 0.34); }
 
-  .tray-filter-search::placeholder {
-    color: rgba(230, 232, 238, 0.42);
-  }
+  .tray-filter-search::placeholder { color: rgba(230, 232, 238, 0.42); }
 
   .tray-filter-clear {
     position: absolute;
@@ -2903,7 +2666,6 @@
     border: 1px solid rgba(255, 255, 255, 0.12);
     background: rgba(255, 255, 255, 0.04);
     color: rgba(230, 232, 238, 0.72);
-    font-family: var(--font-mono);
     font-size: 10.5px;
     font-weight: 800;
     letter-spacing: 0.08em;
@@ -2914,10 +2676,7 @@
     white-space: nowrap;
   }
 
-  .tray-filter-chip:hover {
-    color: #fff;
-    background: rgba(255, 255, 255, 0.09);
-  }
+  .tray-filter-chip:hover { color: #fff; background: rgba(255, 255, 255, 0.09); }
 
   .tray-filter-chip.active {
     background: #ece7db;
@@ -2926,7 +2685,6 @@
   }
 
   .tray-filter-count {
-    font-family: var(--font-mono);
     font-size: 11px;
     font-weight: 700;
     color: rgba(230, 232, 238, 0.48);
@@ -2938,7 +2696,6 @@
     display: flex;
     align-items: center;
     gap: 9px;
-    font-family: var(--font-mono);
     font-size: 13.5px;
     font-weight: 800;
     letter-spacing: 0.14em;
@@ -2946,6 +2703,7 @@
   }
 
   .tray-rail-close {
+    font-family: var(--font-ui);
     width: 30px;
     height: 30px;
     border-radius: 50%;
@@ -2968,7 +2726,6 @@
     padding: 18px 8vw 36px;
     overflow-x: auto;
     overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
     scrollbar-width: thin;
     scrollbar-color: rgba(255,255,255,0.22) transparent;
   }
@@ -2983,26 +2740,18 @@
     touch-action: pan-x;
   }
 
-  .tray-rail-slot.revealed {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+  .tray-rail-slot.revealed { opacity: 1; transform: translateY(0) scale(1); }
 
-  .tray-rail-slot:hover {
-    transform: translateY(-6px) scale(1.02);
-  }
+  .tray-rail-slot:hover { transform: translateY(-6px) scale(1.02); }
 
   .tray-rail-empty {
     margin: 24px auto;
-    font-family: var(--font-mono);
     font-size: 13.5px;
     letter-spacing: 0.1em;
     color: rgba(230, 232, 238, 0.52);
   }
 
-  /* =========================================================
-     PHOTOREALISTIC RECEIPT SPIKE — TRUE PIERCED SVG STACK
-     ========================================================= */
+  /* === PHOTOREALISTIC RECEIPT SPIKE — TRUE PIERCED SVG STACK === */
   #spike-zone {
     position: fixed;
     left: 16px;
@@ -3051,7 +2800,6 @@
     border: 1px solid rgba(255, 255, 255, 0.18);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
     color: #f0ece2;
-    font-family: var(--font-mono);
     font-size: 12.5px;
     font-weight: 800;
     display: flex;
@@ -3076,9 +2824,7 @@
 
   #spike-needle-front.active { opacity: 1; }
 
-  /* =========================================================
-     MODALS (SPIKE ARCHIVE + BACKUP / AUTO-SAVE)
-     ========================================================= */
+  /* === MODALS (SPIKE ARCHIVE + BACKUP / AUTO-SAVE) === */
   .modal-backdrop {
     position: fixed;
     inset: 0;
@@ -3095,10 +2841,7 @@
     transition: opacity 0.2s ease;
   }
 
-  .modal-backdrop.open {
-    opacity: 1;
-    pointer-events: auto;
-  }
+  .modal-backdrop.open { opacity: 1; pointer-events: auto; }
 
   .archive-panel {
     width: 100%;
@@ -3115,13 +2858,9 @@
     transition: transform 0.22s cubic-bezier(.22,1,.36,1);
   }
 
-  #archive-modal .archive-panel {
-    height: min(600px, 84vh);
-  }
+  #archive-modal .archive-panel { height: min(600px, 84vh); }
 
-  .modal-backdrop.open .archive-panel {
-    transform: translateY(0) scale(1);
-  }
+  .modal-backdrop.open .archive-panel { transform: translateY(0) scale(1); }
 
   .arch-top {
     display: flex;
@@ -3138,6 +2877,7 @@
   }
 
   .arch-nav-btn {
+    font-family: var(--font-ui);
     width: 28px;
     height: 28px;
     border-radius: 7px;
@@ -3155,10 +2895,7 @@
   .arch-nav-btn:hover:not(:disabled) { background: rgba(255,255,255,0.11); }
   .arch-nav-btn:disabled { opacity: 0.28; cursor: not-allowed; }
 
-  .arch-search-wrap {
-    position: relative;
-    margin: 10px 16px 0;
-  }
+  .arch-search-wrap { position: relative; margin: 10px 16px 0; }
 
   .arch-date-tag {
     display: inline-block;
@@ -3181,7 +2918,6 @@
     border: 1px solid rgba(255,255,255,0.14);
     border-radius: 7px;
     color: #f4f1e8;
-    font-family: var(--font-mono);
     font-size: 14px;
     font-weight: 700;
     padding: 5px 9px;
@@ -3206,14 +2942,12 @@
   }
 
   .arch-stat-num {
-    font-family: var(--font-mono);
     font-size: 15.5px;
     font-weight: 800;
     color: #f6ecd4;
   }
 
   .arch-stat-lbl {
-    font-family: var(--font-mono);
     font-size: 10.5px;
     letter-spacing: 0.1em;
     color: rgba(230, 232, 238, 0.55);
@@ -3239,7 +2973,6 @@
     border-radius: 9px;
     background: rgba(255, 255, 255, 0.045);
     border: 1px solid rgba(255, 255, 255, 0.07);
-    font-family: var(--font-mono);
     max-width: 100%;
   }
 
@@ -3302,22 +3035,15 @@
     border: 1px solid rgba(255,255,255,0.14);
     background: transparent;
     color: rgba(230,232,238,0.68);
-    font-family: var(--font-mono);
     font-size: 10.2px;
     padding: 2px 6px;
     border-radius: 4px;
     cursor: pointer;
   }
 
-  .arch-restore-btn:hover {
-    color: #fff;
-    border-color: rgba(255,255,255,0.34);
-  }
+  .arch-restore-btn:hover { color: #fff; border-color: rgba(255,255,255,0.34); }
 
-  .arch-item.is-summary {
-    border-color: rgba(223, 184, 107, 0.24);
-    background: rgba(223, 184, 107, 0.06);
-  }
+  .arch-item.is-summary { border-color: rgba(223, 184, 107, 0.24); background: rgba(223, 184, 107, 0.06); }
 
   .arch-summary-tag {
     display: inline-block;
@@ -3342,7 +3068,6 @@
     border: 1px solid rgba(255, 255, 255, 0.14);
     background: transparent;
     color: rgba(230, 232, 238, 0.56);
-    font-family: var(--font-mono);
     font-size: 11.5px;
     font-weight: 800;
     line-height: 1;
@@ -3373,7 +3098,6 @@
     display: flex;
     flex-direction: column;
     gap: 7px;
-    font-family: var(--font-mono);
   }
 
   .arch-cleanup-top {
@@ -3397,10 +3121,7 @@
     min-height: 12px;
   }
 
-  .arch-cleanup-btns {
-    display: flex;
-    gap: 6px;
-  }
+  .arch-cleanup-btns { display: flex; gap: 6px; }
 
   .arch-clean-btn {
     flex: 1;
@@ -3409,7 +3130,6 @@
     color: rgba(235, 237, 242, 0.78);
     border-radius: 6px;
     padding: 6px 6px;
-    font-family: var(--font-mono);
     font-size: 10.8px;
     font-weight: 700;
     letter-spacing: 0.04em;
@@ -3430,10 +3150,7 @@
     background: #b91c1c !important;
   }
 
-  .arch-clean-btn:disabled {
-    opacity: 0.3;
-    cursor: not-allowed;
-  }
+  .arch-clean-btn:disabled { opacity: 0.3; cursor: not-allowed; }
 
   .arch-footer {
     padding: 14px 16px;
@@ -3449,7 +3166,6 @@
     padding: 12px 14px;
     background: linear-gradient(135deg, #dfb86b 0%, #b58432 100%);
     color: #1c1305;
-    font-family: var(--font-mono);
     font-size: 13.5px;
     font-weight: 900;
     letter-spacing: 0.1em;
@@ -3478,7 +3194,6 @@
     display: flex;
     flex-direction: column;
     gap: 14px;
-    font-family: var(--font-mono);
   }
 
   .backup-status-card {
@@ -3507,15 +3222,9 @@
     flex-shrink: 0;
   }
 
-  .backup-led.linked {
-    background: #22c55e;
-    box-shadow: 0 0 8px rgba(34, 197, 94, 0.72);
-  }
+  .backup-led.linked { background: #22c55e; box-shadow: 0 0 8px rgba(34, 197, 94, 0.72); }
 
-  .backup-led.pending {
-    background: #f59e0b;
-    box-shadow: 0 0 8px rgba(245, 158, 11, 0.7);
-  }
+  .backup-led.pending { background: #f59e0b; box-shadow: 0 0 8px rgba(245, 158, 11, 0.7); }
 
   .backup-status-title {
     font-size: 12.5px;
@@ -3549,17 +3258,13 @@
     color: #f0eee8;
     border-radius: 8px;
     padding: 10px 10px;
-    font-family: var(--font-mono);
     font-size: 12.5px;
     font-weight: 700;
     cursor: pointer;
     transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
   }
 
-  .backup-btn:hover {
-    background: rgba(255, 255, 255, 0.11);
-    border-color: rgba(255, 255, 255, 0.26);
-  }
+  .backup-btn:hover { background: rgba(255, 255, 255, 0.11); border-color: rgba(255, 255, 255, 0.26); }
 
   .backup-btn:active { transform: scale(0.98); }
 
@@ -3589,21 +3294,15 @@
     color: rgba(230, 232, 238, 0.62);
   }
 
-  .backup-btn.ghost:hover {
-    background: rgba(255, 255, 255, 0.06);
-    color: #f0eee8;
-  }
+  .backup-btn.ghost:hover { background: rgba(255, 255, 255, 0.06); color: #f0eee8; }
 
-  .tray-del-panel {
-    max-width: 360px;
-  }
+  .tray-del-panel { max-width: 360px; }
 
   .tray-del-body {
     padding: 15px 16px 16px;
     display: flex;
     flex-direction: column;
     gap: 14px;
-    font-family: var(--font-mono);
   }
 
   .tray-del-msg {
@@ -3612,9 +3311,7 @@
     color: rgba(240, 238, 232, 0.86);
   }
 
-  .tray-del-msg strong {
-    color: #f6e4bc;
-  }
+  .tray-del-msg strong { color: #f6e4bc; }
 
   .tray-del-actions {
     display: flex;
@@ -3635,9 +3332,7 @@
     text-align: center;
   }
 
-  /* =========================================================
-     TOP-RIGHT HUD (DESK PLANNED-TIME COUNTER + CORNER CONTROLS)
-     ========================================================= */
+  /* === TOP-RIGHT HUD (DESK PLANNED-TIME COUNTER + CORNER CONTROLS) === */
   #top-right-hud {
     position: fixed;
     top: 20px;
@@ -3660,7 +3355,6 @@
       inset 0 2px 5px rgba(0, 0, 0, 0.62),
       0 1px 0 rgba(255, 255, 255, 0.06);
     color: #dfe9d2;
-    font-family: var(--font-mono);
     font-size: 13px;
     font-weight: 800;
     line-height: 1;
@@ -3680,13 +3374,39 @@
     transform: translateY(0);
   }
 
-  #corner-controls {
+  #hud-menu-wrap {
+    position: relative;
     display: flex;
-    flex-direction: row;
     align-items: center;
-    gap: 7px;
+    justify-content: center;
     pointer-events: auto;
   }
+
+  #hud-menu-btn .hud-menu-ico-close { display: none; }
+
+  #hud-menu-wrap.open #hud-menu-btn {
+    color: #fff;
+    background: rgba(38, 42, 50, 0.86);
+    border-color: rgba(255, 255, 255, 0.22);
+  }
+
+  #hud-menu-wrap.open #hud-menu-btn .hud-menu-ico-bars { display: none; }
+
+  #hud-menu-wrap.open #hud-menu-btn .hud-menu-ico-close { display: block; }
+
+  #corner-controls {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    pointer-events: none;
+    z-index: 520;
+  }
+
+  #hud-menu-wrap.open #corner-controls { pointer-events: auto; }
 
   .corner-icon-btn {
     position: relative;
@@ -3694,22 +3414,38 @@
     height: 34px;
     border-radius: 50%;
     border: 1px solid rgba(255, 255, 255, 0.1);
-    background: rgba(25, 28, 33, 0.58);
+    background: rgba(25, 28, 33, 0.64);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    color: rgba(235, 237, 242, 0.65);
+    color: rgba(235, 237, 242, 0.68);
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: color 0.15s ease, background 0.15s ease;
+    transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease, opacity 0.18s ease, transform 0.22s cubic-bezier(.22,1,.36,1);
     padding: 0;
   }
 
-  .corner-icon-btn:hover {
-    color: #fff;
-    background: rgba(38, 42, 50, 0.78);
+  .corner-icon-btn:hover { color: #fff; background: rgba(38, 42, 50, 0.86); }
+
+  #corner-controls .corner-icon-btn {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.8);
+    pointer-events: none;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
   }
+
+  #hud-menu-wrap.open #corner-controls .corner-icon-btn {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+
+  #hud-menu-wrap.open #corner-controls .corner-icon-btn:nth-child(1) { transition-delay: 0ms; }
+  #hud-menu-wrap.open #corner-controls .corner-icon-btn:nth-child(2) { transition-delay: 28ms; }
+  #hud-menu-wrap.open #corner-controls .corner-icon-btn:nth-child(3) { transition-delay: 56ms; }
+  #hud-menu-wrap.open #corner-controls .corner-icon-btn:nth-child(4) { transition-delay: 84ms; }
+  #hud-menu-wrap.open #corner-controls .corner-icon-btn:nth-child(5) { transition-delay: 112ms; }
 
   .corner-icon-btn.muted { color: rgba(235, 237, 242, 0.28); }
 
@@ -3738,7 +3474,6 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
-    font-family: var(--font-mono);
     overflow-y: auto;
   }
 
@@ -3786,10 +3521,7 @@
     color: rgba(232, 235, 240, 0.8);
   }
 
-  .info-list strong {
-    color: #f6f2e8;
-    font-weight: 800;
-  }
+  .info-list strong { color: #f6f2e8; font-weight: 800; }
 
   .info-kbd {
     display: inline-block;
@@ -3810,7 +3542,6 @@
     display: flex;
     flex-direction: column;
     gap: 12px;
-    font-family: var(--font-mono);
     overflow-y: auto;
   }
 
@@ -3831,10 +3562,7 @@
     border: 1px solid rgba(255, 255, 255, 0.07);
   }
 
-  .notify-row-info {
-    min-width: 0;
-    flex: 1;
-  }
+  .notify-row-info { min-width: 0; flex: 1; }
 
   .notify-row-title {
     font-size: 12.5px;
@@ -3887,15 +3615,9 @@
     transition: transform 0.18s cubic-bezier(.22,1,.36,1), background 0.18s ease;
   }
 
-  .notify-switch.on {
-    background: rgba(34, 197, 94, 0.32);
-    border-color: rgba(34, 197, 94, 0.65);
-  }
+  .notify-switch.on { background: rgba(34, 197, 94, 0.32); border-color: rgba(34, 197, 94, 0.65); }
 
-  .notify-switch.on::after {
-    transform: translateX(16px);
-    background: #86efac;
-  }
+  .notify-switch.on::after { transform: translateX(16px); background: #86efac; }
 
   .notify-schedule-box {
     padding: 11px 12px;
@@ -3908,9 +3630,7 @@
     transition: opacity 0.18s ease;
   }
 
-  .notify-schedule-box.dimmed {
-    opacity: 0.45;
-  }
+  .notify-schedule-box.dimmed { opacity: 0.45; }
 
   .notify-seg {
     display: grid;
@@ -3926,7 +3646,6 @@
     border: none;
     background: transparent;
     color: rgba(230, 232, 238, 0.6);
-    font-family: var(--font-mono);
     font-size: 10.8px;
     font-weight: 800;
     letter-spacing: 0.06em;
@@ -3971,9 +3690,7 @@
     cursor: pointer;
   }
 
-  .notify-time-chip button:hover {
-    color: #fca5a5;
-  }
+  .notify-time-chip button:hover { color: #fca5a5; }
 
   .notify-add-time-row {
     display: flex;
@@ -3987,7 +3704,6 @@
     border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 7px;
     color: #f4f1e8;
-    font-family: var(--font-mono);
     font-size: 14.5px;
     font-weight: 700;
     padding: 6px 9px;
@@ -4001,15 +3717,12 @@
     color: #f4f1e8;
     border-radius: 7px;
     padding: 6px 12px;
-    font-family: var(--font-mono);
     font-size: 12.5px;
     font-weight: 800;
     cursor: pointer;
   }
 
-  .notify-add-btn:hover {
-    background: rgba(255, 255, 255, 0.16);
-  }
+  .notify-add-btn:hover { background: rgba(255, 255, 255, 0.16); }
 
   .notify-interval-row {
     display: grid;
@@ -4023,7 +3736,6 @@
     color: rgba(235, 237, 242, 0.78);
     border-radius: 6px;
     padding: 7px 4px;
-    font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
@@ -4036,11 +3748,13 @@
     color: #f9e6ba;
   }
 
+  @media (hover: none) {
+    .bon-export-trigger { opacity: 0.48; pointer-events: auto; }
+    .tray-add-slot { opacity: 0.72; pointer-events: auto; }
+    .tray-del-btn { opacity: 0.56; pointer-events: auto; }
+  }
 
-
-  /* =========================================================
-     NARROW DESKTOP / SPLIT-SCREEN (541px–680px: DESKTOP LEFT-ALIGNED)
-     ========================================================= */
+  /* === NARROW DESKTOP / SPLIT-SCREEN (541px–680px: DESKTOP LEFT-ALIGNED) === */
   @media (max-width: 680px) {
     #printer-anchor {
       top: 18px;
@@ -4070,26 +3784,15 @@
     .printer-slot-recess { left: 13px; right: 13px; bottom: 21px; height: 28px; }
     .printer-foot-trim { left: 13px; right: 13px; bottom: 6px; font-size: 7.2px; }
 
-    #print-stage {
-      top: 104px;
-      width: 220px;
-    }
+    #print-stage { top: 104px; width: 220px; }
 
-    .printing-bon-carrier, .bon-wrapper, .tray-rail-slot {
-      width: 210px;
-    }
+    .printing-bon-carrier, .bon-wrapper, .tray-rail-slot { width: 210px; }
 
-    .bon-card {
-      max-height: max(240px, calc(100vh - 108px));
-    }
+    .bon-card { max-height: max(240px, calc(100vh - 108px)); }
 
-    #print-stage .bon-card {
-      max-height: max(240px, calc(100vh - 178px));
-    }
+    #print-stage .bon-card { max-height: max(240px, calc(100vh - 178px)); }
 
-    .tray-rail-slot .bon-card {
-      max-height: max(240px, calc(100vh - 220px));
-    }
+    .tray-rail-slot .bon-card { max-height: max(240px, calc(100vh - 220px)); }
 
     #composer-card {
       width: 284px;
@@ -4097,9 +3800,7 @@
       transform-origin: top left;
     }
 
-    #composer-card.collapsed {
-      transform: translateY(-14px) scale(0.95);
-    }
+    #composer-card.collapsed { transform: translateY(-14px) scale(0.95); }
 
     #top-right-hud {
       top: 18px;
@@ -4107,29 +3808,16 @@
       gap: 7px;
     }
 
-    #desk-plan-counter {
-      padding: 6px 9px;
-      font-size: 12px;
-    }
+    #desk-plan-counter { padding: 6px 9px; font-size: 12px; }
 
-    #corner-controls {
-      gap: 5px;
-    }
+    #corner-controls { top: calc(100% + 6px); gap: 6px; }
 
-    .corner-icon-btn {
-      width: 31px;
-      height: 31px;
-    }
+    .corner-icon-btn { width: 31px; height: 31px; }
   }
 
-  /* =========================================================
-     RESPONSIVE MOBILE OPTIMIZATION (SMARTPHONES <= 540px)
-     ========================================================= */
+  /* === RESPONSIVE MOBILE OPTIMIZATION (SMARTPHONES <= 540px) === */
   @media (max-width: 540px) {
-    #desk::after {
-      inset: 5px;
-      border-radius: 12px;
-    }
+    #desk::after { inset: 5px; border-radius: 12px; }
 
     #printer-anchor {
       top: 14px;
@@ -4148,10 +3836,7 @@
       font-size: 14px;
     }
 
-    .arch-date-input {
-      font-size: 12px;
-      padding: 4px 6px;
-    }
+    .arch-date-input { font-size: 12px; padding: 4px 6px; }
 
     #composer-card {
       width: 100%;
@@ -4166,22 +3851,13 @@
       width: 164px;
     }
 
-    #tray-tower.empty {
-      width: auto;
-    }
+    #tray-tower.empty { width: auto; }
 
-    .tray-stack-wrap {
-      width: 164px;
-    }
+    .tray-stack-wrap { width: 164px; }
 
-    .tray-list {
-      gap: 6px;
-    }
+    .tray-list { gap: 6px; }
 
-    .wire-tray {
-      width: 164px;
-      height: 72px;
-    }
+    .wire-tray { width: 164px; height: 72px; }
 
     #tray-tower[data-density="compact"] .tray-list { gap: 5px; }
     #tray-tower[data-density="compact"] .wire-tray { height: 64px; }
@@ -4226,12 +3902,12 @@
       letter-spacing: 0.05em;
     }
 
-    .plate-dot, .plate-running-pulse { width: 4.5px; height: 4.5px; }
+    .plate-running-pulse { width: 4.5px; height: 4.5px; }
     .plate-count { font-size: 8px; padding-left: 3.5px; }
 
     #spike-zone, #spike-needle-front {
-      left: 12px;
-      bottom: 58px;
+      left: 10px;
+      bottom: 14px;
       width: 118px;
       height: 142px;
     }
@@ -4247,29 +3923,22 @@
     #top-right-hud {
       top: 14px;
       right: 12px;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
     }
 
+    #hud-menu-wrap { order: 1; }
+
     #desk-plan-counter {
+      order: 2;
       padding: 5px 9px;
       font-size: 12px;
     }
 
-    .info-grid {
-      grid-template-columns: 1fr;
-    }
+    .info-grid { grid-template-columns: 1fr; }
 
-    #corner-controls {
-      position: fixed;
-      left: 12px;
-      bottom: 12px;
-      flex-direction: row;
-      gap: 6px;
-    }
-
-    .corner-icon-btn {
-      width: 31px;
-      height: 31px;
-    }
+    .corner-icon-btn { width: 31px; height: 31px; }
   }
 </style>
 </head>
@@ -4848,11 +4517,25 @@
   <!-- GLOBAL FLOATING TOAST -->
   <div id="global-toast"></div>
 
-  <!-- TOP-RIGHT HUD: PLANNED-TIME COUNTER + MINIMAL CONTROLS -->
+  <!-- TOP-RIGHT HUD: PLANNED-TIME COUNTER + COLLAPSIBLE MENU -->
   <div id="top-right-hud">
     <div id="desk-plan-counter" aria-live="polite"></div>
 
-    <div id="corner-controls">
+    <div id="hud-menu-wrap">
+      <button type="button" id="hud-menu-btn" class="corner-icon-btn" aria-label="Menü öffnen" aria-expanded="false" title="Menü">
+        <span class="corner-dot"></span>
+        <svg class="hud-menu-ico-bars" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+        <svg class="hud-menu-ico-close" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+
+      <div id="corner-controls" aria-hidden="true">
     <button type="button" id="theme-btn" class="corner-icon-btn" aria-label="Schreibtisch-Oberfläche wechseln" title="Oberfläche wechseln">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
@@ -4897,6 +4580,7 @@
         <line x1="12" y1="17" x2="12.01" y2="17"></line>
       </svg>
     </button>
+      </div>
     </div>
   </div>
 
@@ -4906,9 +4590,7 @@
 (() => {
   'use strict';
 
-  /* =========================================================
-     CONSTANTS & STATE
-     ========================================================= */
+  /* === CONSTANTS & STATE === */
   const STORAGE_KEY = 'bondesk_v4_state';
   const NOTIFY_LOG_KEY = 'bondesk_notify_log_v1';
   const FS_IDB_NAME = 'bondesk_fs_db';
@@ -4921,22 +4603,23 @@
 
   const MAX_TRAYS = 5;
   const MAX_TRAY_LABEL = 18;
+  const DEFAULT_TRAY_COLOR = '#ece7db';
   const TRAY_COLORS = [
-    '#e59c2e',
-    '#4c8fe3',
-    '#9d7be8',
-    '#38b27c',
-    '#e05d5d',
-    '#38b2c4',
-    '#d977a6',
-    '#94a3b8'
+    '#ece7db', // Standard Beige
+    '#e3d3b4', // Sand / Ocker
+    '#ced9e5', // Staubblau
+    '#cde0d5', // Salbeigrün
+    '#dfd3e6', // Rauchviolett
+    '#e8d0ca', // Altrosa
+    '#cbe0e1', // Petrol-Nebel
+    '#d3d7dc'  // Kühles Grau
   ];
 
   function defaultTrays() {
     return [
-      { id: 'wip',  label: 'WORK IN PROGRESS', color: '#e59c2e' },
-      { id: 'todo', label: 'TO-DO',            color: '#4c8fe3' },
-      { id: 'note', label: 'NOTIZ',            color: '#9d7be8' }
+      { id: 'wip',  label: 'WORK IN PROGRESS', color: DEFAULT_TRAY_COLOR },
+      { id: 'todo', label: 'TO-DO',            color: DEFAULT_TRAY_COLOR },
+      { id: 'note', label: 'NOTIZ',            color: DEFAULT_TRAY_COLOR }
     ];
   }
 
@@ -4952,7 +4635,7 @@
       const label = String(item.label || 'KORB').trim().slice(0, MAX_TRAY_LABEL) || 'KORB';
       const color = (typeof item.color === 'string' && /^#[0-9a-fA-F]{6}$/.test(item.color))
         ? item.color
-        : TRAY_COLORS[out.length % TRAY_COLORS.length];
+        : DEFAULT_TRAY_COLOR;
       out.push({ id, label, color });
       if (out.length >= MAX_TRAYS) break;
     }
@@ -5028,159 +4711,50 @@
   let fsWriteTimer = null;
   let lastSavedTimeStr = '';
 
-  /* =========================================================
-     DOM REFERENCES
-     ========================================================= */
-  const deskEl = document.getElementById('desk');
-  const deskPlanCounter = document.getElementById('desk-plan-counter');
-  const cornerControls = document.getElementById('corner-controls');
-  const themeBtn = document.getElementById('theme-btn');
+  /* === DOM REFERENCES === */
+  const $ = id => document.getElementById(id);
+
+  const deskEl = $('desk'), deskPlanCounter = $('desk-plan-counter'), deskLayer = $('desk-layer');
+  const hudMenuWrap = $('hud-menu-wrap'), hudMenuBtn = $('hud-menu-btn'), themeBtn = $('theme-btn');
   const themeColorMeta = document.querySelector('meta[name="theme-color"]');
-  const deskLayer = document.getElementById('desk-layer');
-  const printerChassis = document.getElementById('printer-chassis');
-  const printerPowerBtn = document.getElementById('printer-power-btn');
-  const printerLed = document.getElementById('printer-led');
-  const printStage = document.getElementById('print-stage');
-  const shredStage = document.getElementById('shred-stage');
+  const printerChassis = $('printer-chassis'), printerLed = $('printer-led'), printStage = $('print-stage'), shredStage = $('shred-stage');
 
-  const composerCard = document.getElementById('composer-card');
-  const compClock = document.getElementById('comp-clock');
-  const modeBonBtn = document.getElementById('mode-bon-btn');
-  const modeCalcBtn = document.getElementById('mode-calc-btn');
-  const compBonPanel = document.getElementById('comp-bon-panel');
-  const compCalcPanel = document.getElementById('comp-calc-panel');
-  const compTitle = document.getElementById('comp-title');
-  const compTimeRow = document.getElementById('comp-time-row');
-  const compCustomWrap = document.getElementById('comp-custom-wrap');
-  const compCustomMin = document.getElementById('comp-custom-min');
-  const compCarryRow = document.getElementById('comp-carry-row');
-  const compCarryText = document.getElementById('comp-carry-text');
-  const compCarryClear = document.getElementById('comp-carry-clear');
-  const compTodoList = document.getElementById('comp-todo-list');
-  const compTodoInput = document.getElementById('comp-todo-input');
-  const compTodoAddBtn = document.getElementById('comp-todo-add-btn');
-  const compPrintBtn = document.getElementById('comp-print-btn');
+  const composerCard = $('composer-card'), compTitle = $('comp-title'), compTimeRow = $('comp-time-row');
+  const compCustomWrap = $('comp-custom-wrap'), compCustomMin = $('comp-custom-min'), compCarryRow = $('comp-carry-row');
+  const compTodoList = $('comp-todo-list'), compTodoInput = $('comp-todo-input');
+  const modeBonBtn = $('mode-bon-btn'), modeCalcBtn = $('mode-calc-btn');
 
-  const calcTitleInput = document.getElementById('calc-title');
-  const calcTabTapeBtn = document.getElementById('calc-tab-tape');
-  const calcTabKalkBtn = document.getElementById('calc-tab-kalk');
-  const calcTapeView = document.getElementById('calc-tape-view');
-  const calcKalkView = document.getElementById('calc-kalk-view');
-  const calcTapePreview = document.getElementById('calc-tape-preview');
-  const calcLcdOp = document.getElementById('calc-lcd-op');
-  const calcLcdVal = document.getElementById('calc-lcd-val');
-  const calcKeypadTop = document.getElementById('calc-keypad-top');
-  const calcKeypad = document.getElementById('calc-keypad');
-  const kalkEpInput = document.getElementById('kalk-ep');
-  const kalkVkInput = document.getElementById('kalk-vk');
-  const kalkMargeInput = document.getElementById('kalk-marge');
-  const kalkQtyInput = document.getElementById('kalk-qty');
-  const kalkResultBox = document.getElementById('kalk-result-box');
+  const calcTitleInput = $('calc-title'), calcTabTapeBtn = $('calc-tab-tape'), calcTabKalkBtn = $('calc-tab-kalk');
+  const calcTapePreview = $('calc-tape-preview'), kalkResultBox = $('kalk-result-box');
+  const kalkEpInput = $('kalk-ep'), kalkVkInput = $('kalk-vk'), kalkMargeInput = $('kalk-marge'), kalkQtyInput = $('kalk-qty');
 
-  const bonExportMenu = document.getElementById('bon-export-menu');
-  const exportMenuHead = document.getElementById('export-menu-head');
-  const expCopyImgBtn = document.getElementById('exp-copy-img');
-  const expSaveImgBtn = document.getElementById('exp-save-img');
-  const expCopyTxtBtn = document.getElementById('exp-copy-txt');
-  const expFeedEditBtn = document.getElementById('exp-feed-edit');
-  const expFeedEditLbl = document.getElementById('exp-feed-edit-lbl');
-  const expSetTimeBtn = document.getElementById('exp-set-time');
-  const expSetTimeLbl = document.getElementById('exp-set-time-lbl');
-  const infoBtn = document.getElementById('info-btn');
-  const infoModal = document.getElementById('info-modal');
-  const infoCloseBtn = document.getElementById('info-close');
-  const trayDeleteModal = document.getElementById('tray-delete-modal');
-  const trayDelCloseBtn = document.getElementById('tray-del-close');
-  const trayDelMsg = document.getElementById('tray-del-msg');
-  const trayDelToDeskBtn = document.getElementById('tray-del-to-desk');
-  const trayDelWithBonsBtn = document.getElementById('tray-del-with-bons');
-  const trayDelCancelBtn = document.getElementById('tray-del-cancel');
-  const globalToastEl = document.getElementById('global-toast');
+  const bonExportMenu = $('bon-export-menu'), expFeedEditBtn = $('exp-feed-edit'), expFeedEditLbl = $('exp-feed-edit-lbl'), expSetTimeBtn = $('exp-set-time');
+  const infoModal = $('info-modal'), trayDeleteModal = $('tray-delete-modal'), globalToastEl = $('global-toast');
 
-  const trayTower = document.getElementById('tray-tower');
-  const trayListEl = document.getElementById('tray-list');
-  const trayAddBtn = document.getElementById('tray-add-btn');
-  const trayEls = new Map();
+  const trayTower = $('tray-tower'), trayListEl = $('tray-list'), trayEls = new Map();
+  const trayRailBackdrop = $('tray-rail-backdrop'), trayRailTrack = $('tray-rail-track');
+  const trayFilterSearch = $('tray-filter-search'), trayFilterClear = $('tray-filter-clear'), trayTypeChips = $('tray-type-chips');
+  const trayFilterOpenBtn = $('tray-filter-open'), trayFilterSortBtn = $('tray-filter-sort');
 
-  const trayRailBackdrop = document.getElementById('tray-rail-backdrop');
-  const trayRailTitle = document.getElementById('tray-rail-title');
-  const trayRailTrack = document.getElementById('tray-rail-track');
-  const trayRailClose = document.getElementById('tray-rail-close');
-  const trayFilterSearch = document.getElementById('tray-filter-search');
-  const trayFilterClear = document.getElementById('tray-filter-clear');
-  const trayTypeChips = document.getElementById('tray-type-chips');
-  const trayFilterOpenBtn = document.getElementById('tray-filter-open');
-  const trayFilterSortBtn = document.getElementById('tray-filter-sort');
+  const spikeZone = $('spike-zone'), spikeNeedleFront = $('spike-needle-front'), spikeLayerNeedleTop = $('spike-layer-needle-top');
 
-  const spikeZone = document.getElementById('spike-zone');
-  const spikeNeedleFront = document.getElementById('spike-needle-front');
-  const spikeLayerPapers = document.getElementById('spike-layer-papers');
-  const spikeLayerNeedleTop = document.getElementById('spike-layer-needle-top');
-  const spikeCountBadge = document.getElementById('spike-count');
+  const archiveModal = $('archive-modal'), archDateInput = $('arch-date'), archList = $('arch-list');
+  const archJumpPrevBtn = $('arch-jump-prev'), archJumpNextBtn = $('arch-jump-next');
+  const archSearchInput = $('arch-search'), archSearchClear = $('arch-search-clear');
+  const archPrintBtn = $('arch-print-btn'), archPrintWeekBtn = $('arch-print-week-btn');
+  const archClean7Btn = $('arch-clean-7'), archClean30Btn = $('arch-clean-30'), archCleanDayBtn = $('arch-clean-day'), archToast = $('arch-toast');
 
-  const archiveModal = document.getElementById('archive-modal');
-  const archDateInput = document.getElementById('arch-date');
-  const archJumpPrevBtn = document.getElementById('arch-jump-prev');
-  const archPrevBtn = document.getElementById('arch-prev');
-  const archNextBtn = document.getElementById('arch-next');
-  const archJumpNextBtn = document.getElementById('arch-jump-next');
-  const archSearchInput = document.getElementById('arch-search');
-  const archSearchClear = document.getElementById('arch-search-clear');
-  const archCloseBtn = document.getElementById('arch-close');
-  const archStatBons = document.getElementById('arch-stat-bons');
-  const archStatTodos = document.getElementById('arch-stat-todos');
-  const archStatTime = document.getElementById('arch-stat-time');
-  const archList = document.getElementById('arch-list');
-  const archPrintBtn = document.getElementById('arch-print-btn');
-  const archPrintWeekBtn = document.getElementById('arch-print-week-btn');
-  const archClean7Btn = document.getElementById('arch-clean-7');
-  const archClean30Btn = document.getElementById('arch-clean-30');
-  const archCleanDayBtn = document.getElementById('arch-clean-day');
-  const archToast = document.getElementById('arch-toast');
+  const backupBtn = $('backup-btn'), backupModal = $('backup-modal'), backupLed = $('backup-led');
+  const backupStatusTitle = $('backup-status-title'), backupStatusSub = $('backup-status-sub'), backupReconnectBtn = $('backup-reconnect-btn');
+  const fsCreateBtn = $('fs-create-btn'), fsOpenBtn = $('fs-open-btn'), jsonImportInput = $('json-import-input');
 
-  const backupBtn = document.getElementById('backup-btn');
-  const backupModal = document.getElementById('backup-modal');
-  const backupCloseBtn = document.getElementById('backup-close');
-  const backupLed = document.getElementById('backup-led');
-  const backupStatusTitle = document.getElementById('backup-status-title');
-  const backupStatusSub = document.getElementById('backup-status-sub');
-  const backupReconnectBtn = document.getElementById('backup-reconnect-btn');
-  const fsCreateBtn = document.getElementById('fs-create-btn');
-  const fsOpenBtn = document.getElementById('fs-open-btn');
-  const fsNote = document.getElementById('fs-note');
-  const jsonExportBtn = document.getElementById('json-export-btn');
-  const jsonImportBtn = document.getElementById('json-import-btn');
-  const jsonImportInput = document.getElementById('json-import-input');
-  const backupToast = document.getElementById('backup-toast');
+  const notifyModal = $('notify-modal'), notifyLed = $('notify-led'), notifyPermTitle = $('notify-perm-title'), notifyPermSub = $('notify-perm-sub');
+  const notifyActionBtn = $('notify-action-btn'), notifyOpenPill = $('notify-open-pill'), notifyTimesChips = $('notify-times-chips');
+  const toggleDockBadge = $('toggle-dock-badge'), toggleBannerNotify = $('toggle-banner-notify');
+  const modeTimesBtn = $('mode-times-btn'), modeIntervalBtn = $('mode-interval-btn'), notifyIntervalRow = $('notify-interval-row'), notifyToast = $('notify-toast');
+  const muteBtn = $('mute-btn');
 
-  const notifyBtn = document.getElementById('notify-btn');
-  const notifyModal = document.getElementById('notify-modal');
-  const notifyCloseBtn = document.getElementById('notify-close');
-  const notifyLed = document.getElementById('notify-led');
-  const notifyPermTitle = document.getElementById('notify-perm-title');
-  const notifyPermSub = document.getElementById('notify-perm-sub');
-  const notifyActionBtn = document.getElementById('notify-action-btn');
-  const notifyOpenPill = document.getElementById('notify-open-pill');
-  const toggleDockBadge = document.getElementById('toggle-dock-badge');
-  const toggleBannerNotify = document.getElementById('toggle-banner-notify');
-  const notifyScheduleBox = document.getElementById('notify-schedule-box');
-  const modeTimesBtn = document.getElementById('mode-times-btn');
-  const modeIntervalBtn = document.getElementById('mode-interval-btn');
-  const notifyTimesPanel = document.getElementById('notify-times-panel');
-  const notifyIntervalPanel = document.getElementById('notify-interval-panel');
-  const notifyTimesChips = document.getElementById('notify-times-chips');
-  const notifyNewTime = document.getElementById('notify-new-time');
-  const notifyAddTimeBtn = document.getElementById('notify-add-time-btn');
-  const notifyIntervalRow = document.getElementById('notify-interval-row');
-  const notifyToast = document.getElementById('notify-toast');
-
-  const muteBtn = document.getElementById('mute-btn');
-  const muteIconOn = document.getElementById('mute-icon-on');
-  const muteIconOff = document.getElementById('mute-icon-off');
-
-  /* =========================================================
-     UTILITIES
-     ========================================================= */
+  /* === UTILITIES === */
   function uid() {
     return 'b_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
   }
@@ -5305,9 +4879,40 @@
   function flashStatusMsg(el, msg, duration = 3200) {
     if (!el) return;
     el.textContent = msg;
-    setTimeout(() => {
-      if (el.textContent === msg) el.textContent = '';
-    }, duration);
+    setTimeout(() => { if (el.textContent === msg) el.textContent = ''; }, duration);
+  }
+
+  function bindModal(modalEl, closeBtnId, closeFn) {
+    $(closeBtnId).addEventListener('click', closeFn);
+    modalEl.addEventListener('click', e => { if (e.target === modalEl) closeFn(); });
+  }
+
+  function bonMatchesQuery(b, q, extra = '') {
+    const parts = [b.title || '', `#${String(b.num).padStart(4, '0')}`, extra];
+    (b.todos || []).forEach(t => parts.push(t.text || ''));
+    if (b.calcData && Array.isArray(b.calcData.lines)) {
+      b.calcData.lines.forEach(l => {
+        if (l.note) parts.push(l.note);
+        if (l.valText) parts.push(l.valText);
+      });
+    }
+    return parts.join(' ').toLowerCase().includes(q);
+  }
+
+  function bindSearchInput(inputEl, clearEl, setQuery, renderFn, closeFn) {
+    const apply = val => {
+      setQuery(val);
+      clearEl.classList.toggle('show', val.length > 0);
+      renderFn();
+    };
+    inputEl.addEventListener('input', () => apply(inputEl.value));
+    inputEl.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      e.preventDefault();
+      if (inputEl.value) { inputEl.value = ''; apply(''); }
+      else { inputEl.blur(); closeFn(); }
+    });
+    clearEl.addEventListener('click', () => { inputEl.value = ''; apply(''); inputEl.focus(); });
   }
 
   function idbOpen(dbName, storeName) {
@@ -5346,10 +4951,7 @@
     } catch (_) {}
   }
 
-  /* =========================================================
-     PROCEDURAL WEB AUDIO ENGINE — ONLY 3 CORE SOUNDS:
-     1) Printing (printStep)  2) Tearing (tear)  3) Impaling (impale)
-     ========================================================= */
+  /* === PROCEDURAL WEB AUDIO ENGINE (PRINT · TEAR · IMPALE · SHRED) === */
   const SFX = (() => {
     let ctx = null;
     function getCtx() {
@@ -5363,123 +4965,66 @@
       return ctx;
     }
 
-    function noiseBuf(c, dur) {
+    function tone(c, t, type, f0, f1, fDur, g0, gDur, stopDur) {
+      const osc = c.createOscillator(), g = c.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(f0, t);
+      osc.frequency.exponentialRampToValueAtTime(f1, t + fDur);
+      g.gain.setValueAtTime(g0, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + gDur);
+      osc.connect(g).connect(c.destination);
+      osc.start(t);
+      osc.stop(t + stopDur);
+    }
+
+    function noise(c, t, dur, f0, f1, fDur, q, g0, gPeak, gPeakT, gEndT) {
       const len = Math.floor(c.sampleRate * dur);
       const buf = c.createBuffer(1, len, c.sampleRate);
       const data = buf.getChannelData(0);
-      for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1);
-      return buf;
+      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+      const src = c.createBufferSource(), bp = c.createBiquadFilter(), g = c.createGain();
+      src.buffer = buf;
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(f0, t);
+      if (f1 != null) bp.frequency.exponentialRampToValueAtTime(f1, t + fDur);
+      if (q != null) bp.Q.value = q;
+      g.gain.setValueAtTime(g0, t);
+      if (gPeak != null) g.gain.linearRampToValueAtTime(gPeak, t + gPeakT);
+      g.gain.exponentialRampToValueAtTime(0.001, t + gEndT);
+      src.connect(bp).connect(g).connect(c.destination);
+      src.start(t);
     }
 
     return {
       printStep() {
         const c = getCtx(); if (!c) return;
-        const now = c.currentTime;
-        const osc = c.createOscillator();
-        const gain = c.createGain();
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(165 + Math.random() * 35, now);
-        osc.frequency.exponentialRampToValueAtTime(75, now + 0.045);
-        gain.gain.setValueAtTime(0.055, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
-        osc.connect(gain).connect(c.destination);
-        osc.start(now);
-        osc.stop(now + 0.055);
-
-        const n = c.createBufferSource();
-        n.buffer = noiseBuf(c, 0.04);
-        const f = c.createBiquadFilter();
-        f.type = 'bandpass';
-        f.frequency.value = 2600 + Math.random() * 700;
-        const ng = c.createGain();
-        ng.gain.setValueAtTime(0.04, now);
-        ng.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
-        n.connect(f).connect(ng).connect(c.destination);
-        n.start(now);
+        const t = c.currentTime;
+        tone(c, t, 'sawtooth', 165 + Math.random() * 35, 75, 0.045, 0.055, 0.05, 0.055);
+        noise(c, t, 0.04, 2600 + Math.random() * 700, null, 0, null, 0.04, null, 0, 0.04);
       },
-
       tear() {
         const c = getCtx(); if (!c) return;
-        const now = c.currentTime;
-        const src = c.createBufferSource();
-        src.buffer = noiseBuf(c, 0.19);
-        const bp = c.createBiquadFilter();
-        bp.type = 'bandpass';
-        bp.frequency.setValueAtTime(1800, now);
-        bp.frequency.exponentialRampToValueAtTime(4200, now + 0.16);
-        bp.Q.value = 1.6;
-        const g = c.createGain();
-        g.gain.setValueAtTime(0.001, now);
-        g.gain.linearRampToValueAtTime(0.22, now + 0.025);
-        g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
-        src.connect(bp).connect(g).connect(c.destination);
-        src.start(now);
+        noise(c, c.currentTime, 0.19, 1800, 4200, 0.16, 1.6, 0.001, 0.22, 0.025, 0.18);
       },
-
       impale() {
         const c = getCtx(); if (!c) return;
-        const now = c.currentTime;
-        const n = c.createBufferSource();
-        n.buffer = noiseBuf(c, 0.09);
-        const bp = c.createBiquadFilter();
-        bp.type = 'bandpass';
-        bp.frequency.setValueAtTime(1500, now);
-        bp.frequency.exponentialRampToValueAtTime(600, now + 0.08);
-        const ng = c.createGain();
-        ng.gain.setValueAtTime(0.24, now);
-        ng.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
-        n.connect(bp).connect(ng).connect(c.destination);
-        n.start(now);
-
-        const osc = c.createOscillator();
-        const g = c.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(1850, now + 0.07);
-        osc.frequency.exponentialRampToValueAtTime(720, now + 0.17);
-        g.gain.setValueAtTime(0.08, now + 0.07);
-        g.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
-        osc.connect(g).connect(c.destination);
-        osc.start(now + 0.07);
-        osc.stop(now + 0.22);
+        const t = c.currentTime;
+        noise(c, t, 0.09, 1500, 600, 0.08, null, 0.24, null, 0, 0.085);
+        tone(c, t + 0.07, 'triangle', 1850, 720, 0.10, 0.08, 0.13, 0.15);
       },
-
       shred() {
         const c = getCtx(); if (!c) return;
         const now = c.currentTime;
-        // 4 rapid reverse-feed & paper-shred mechanical pulses
         for (let i = 0; i < 4; i++) {
           const t = now + i * 0.082;
-          const osc = c.createOscillator();
-          const g = c.createGain();
-          osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(115 + i * 16, t);
-          osc.frequency.exponentialRampToValueAtTime(62, t + 0.068);
-          g.gain.setValueAtTime(0.065, t);
-          g.gain.exponentialRampToValueAtTime(0.001, t + 0.072);
-          osc.connect(g).connect(c.destination);
-          osc.start(t);
-          osc.stop(t + 0.076);
-
-          const n = c.createBufferSource();
-          n.buffer = noiseBuf(c, 0.075);
-          const bp = c.createBiquadFilter();
-          bp.type = 'bandpass';
-          bp.frequency.setValueAtTime(2400 - i * 210, t);
-          bp.Q.value = 1.4;
-          const ng = c.createGain();
-          ng.gain.setValueAtTime(0.001, t);
-          ng.gain.linearRampToValueAtTime(0.11, t + 0.014);
-          ng.gain.exponentialRampToValueAtTime(0.001, t + 0.074);
-          n.connect(bp).connect(ng).connect(c.destination);
-          n.start(t);
+          tone(c, t, 'sawtooth', 115 + i * 16, 62, 0.068, 0.065, 0.072, 0.076);
+          noise(c, t, 0.075, 2400 - i * 210, null, 0, 1.4, 0.001, 0.11, 0.014, 0.074);
         }
       }
     };
   })();
 
-  /* =========================================================
-     LOCAL FILE AUTO-SAVE (INDEXEDDB HANDLE + FILE SYSTEM ACCESS API)
-     ========================================================= */
+  /* === LOCAL FILE AUTO-SAVE (INDEXEDDB HANDLE + FILE SYSTEM ACCESS API) === */
   const saveHandleToIDB = handle => idbPut(FS_IDB_NAME, FS_IDB_STORE, FS_IDB_KEY, handle);
   const loadHandleFromIDB = () => idbGet(FS_IDB_NAME, FS_IDB_STORE, FS_IDB_KEY);
 
@@ -5545,6 +5090,7 @@
 
   function syncBackupUI() {
     backupBtn.classList.remove('fs-linked', 'fs-pending');
+    hudMenuBtn.classList.remove('fs-pending');
     backupLed.classList.remove('linked', 'pending');
     backupReconnectBtn.style.display = 'none';
 
@@ -5553,7 +5099,7 @@
       fsOpenBtn.disabled = true;
       fsCreateBtn.style.opacity = '0.42';
       fsOpenBtn.style.opacity = '0.42';
-      fsNote.textContent = 'Dein aktueller Browser (z. B. Safari / Mobile) unterstützt kein direktes Dateischreiben. Nutze einfach den JSON-Export & Import unten.';
+      $('fs-note').textContent = 'Dein aktueller Browser (z. B. Safari / Mobile) unterstützt kein direktes Dateischreiben. Nutze einfach den JSON-Export & Import unten.';
     }
 
     if (fsFileHandle && fsPermissionGranted) {
@@ -5565,6 +5111,7 @@
         : 'Direkt mit lokaler Datei verbunden';
     } else if (fsFileHandle && !fsPermissionGranted) {
       backupBtn.classList.add('fs-pending');
+      hudMenuBtn.classList.add('fs-pending');
       backupLed.classList.add('pending');
       backupStatusTitle.textContent = `Getrennt: ${fsFileHandle.name}`;
       backupStatusSub.textContent = 'Klicke „Verbinden“ um Auto-Save wieder zu aktivieren';
@@ -5575,11 +5122,9 @@
     }
   }
 
-  const flashBackupToast = msg => flashStatusMsg(backupToast, msg, 3200);
+  const flashBackupToast = msg => flashStatusMsg($('backup-toast'), msg, 3200);
 
-  /* =========================================================
-     PERSISTENCE, MIGRATION & SEED DATA
-     ========================================================= */
+  /* === PERSISTENCE & STATE === */
   function createBon(overrides) {
     return {
       id: uid(),
@@ -5725,9 +5270,7 @@
     saveState();
   }
 
-  /* =========================================================
-     STOPWATCH ENGINE (STARTS AT 0, AUTO-PAUSE OTHER BONS, SURVIVES RELOAD)
-     ========================================================= */
+  /* === STOPWATCH ENGINE (STARTS AT 0, AUTO-PAUSE OTHER BONS, SURVIVES RELOAD) === */
   function pauseBonTimer(bon) {
     if (!bon || !bon.timerStartedAt) return false;
     bon.elapsedMs = (bon.elapsedMs || 0) + Math.max(0, Date.now() - bon.timerStartedAt);
@@ -5813,12 +5356,8 @@
     if (anyRunning) updateRunningTabTitle();
   }
 
-  /* =========================================================
-     SVG GENERATORS (BARCODE, 3D WIRE TRAYS, PUNCTURE HOLE)
-     ========================================================= */
-  /* =========================================================
-     REAL OFFLINE CODE-128 ENCODER (ISO/IEC 15417, SETS B & C)
-     ========================================================= */
+  /* === SVG GENERATORS (BARCODE, 3D WIRE TRAYS, PUNCTURE HOLE) === */
+  /* === REAL OFFLINE CODE-128 ENCODER (ISO/IEC 15417, SETS B & C) === */
   const CODE128 = (() => {
     const PATTERNS = [
       '212222','222122','222221','121223','121322','131222','122213','122312','132212','221213','221312','231212',
@@ -5905,106 +5444,44 @@
     return h >>> 0;
   }
 
-  // Deterministic hand-drawn strike-through generator (8 distinct natural pen styles per to-do ID)
+  // Deterministic hand-drawn strike-through generator (8 natural pen styles per to-do ID)
   function getTodoStrikeSpec(todoId, salt = 0) {
     const h0 = hashString32(`${todoId || 't'}:${salt}`);
     const h1 = Math.imul(h0 ^ (h0 >>> 15), 2246822519) >>> 0;
     const h2 = Math.imul(h1 ^ (h1 >>> 13), 3266489917) >>> 0;
-    const r = (val, shift) => ((val >>> shift) & 255) / 255;
+    const r = (v, s) => ((v >>> s) & 255) / 255;
 
     const style = h0 % 8;
     const dy = (r(h1, 0) - 0.5) * 1.9;
-    const x0 = 1 + r(h1, 8) * 3.2;
-    const x1 = 238 + r(h1, 16) * 5.2;
+    const x0 = 1 + r(h1, 8) * 3.2, x1 = 238 + r(h1, 16) * 5.2;
     const xm = (x0 + x1) * 0.5 + (r(h2, 0) - 0.5) * 26;
-    const strokeWidth = +(1.78 + r(h2, 8) * 0.72).toFixed(2);
-    const opacity = +(0.78 + r(h2, 16) * 0.17).toFixed(2);
-    const inks = ['#1a1b1f', '#222328', '#2a2b31', '#16181c'];
-    const stroke = inks[(h0 >>> 3) % inks.length];
-
+    const sw = +(1.78 + r(h2, 8) * 0.72).toFixed(2);
+    const op = +(0.78 + r(h2, 16) * 0.17).toFixed(2);
+    const stroke = ['#1a1b1f', '#222328', '#2a2b31', '#16181c'][(h0 >>> 3) % 4];
     const y = v => +(clamp(v + dy, 1.4, 12.6)).toFixed(2);
     const f = v => +v.toFixed(1);
-    const paths = [];
+    const add = (type, pts, w = sw, o = op, sec = false) => ({ type, pts, width: w, opacity: o, ...(sec ? { secondary: true } : {}) });
+    const qx = t => x0 + (x1 - x0) * t;
 
-    if (style === 0) {
-      // Gentle upward arch (quick ballpoint pull)
-      const bow = 2.2 + r(h0, 8) * 1.5;
-      paths.push({
-        pts: [[x0, y(7.6)], [xm, y(7.6 - bow)], [x1, y(7.2)]],
-        type: 'Q', width: strokeWidth, opacity
-      });
-    } else if (style === 1) {
-      // Relaxed downward dip
-      const bow = 2.0 + r(h0, 8) * 1.6;
-      paths.push({
-        pts: [[x0, y(6.2)], [xm, y(6.2 + bow)], [x1, y(6.6)]],
-        type: 'Q', width: strokeWidth, opacity
-      });
-    } else if (style === 2) {
-      // Brisk ascending slash (lower-left -> upper-right)
-      paths.push({
-        pts: [[x0, y(9.1)], [xm, y(6.3)], [x1, y(4.5)]],
-        type: 'Q', width: strokeWidth, opacity
-      });
-    } else if (style === 3) {
-      // Brisk descending slash (upper-left -> lower-right)
-      paths.push({
-        pts: [[x0, y(4.7)], [xm, y(7.2)], [x1, y(9.0)]],
-        type: 'Q', width: strokeWidth, opacity
-      });
-    } else if (style === 4) {
-      // Double-stroke felt-tip pass (confident stroke + slightly offset shorter second flick)
-      paths.push({
-        pts: [[x0, y(6.6)], [xm - 10, y(5.0)], [x1, y(6.9)]],
-        type: 'Q', width: strokeWidth, opacity
-      });
-      paths.push({
-        pts: [[x0 + 8, y(8.7)], [xm + 14, y(7.4)], [x1 - 10, y(8.2)]],
-        type: 'Q', width: +(strokeWidth * 0.78).toFixed(2), opacity: +(opacity * 0.72).toFixed(2), secondary: true
-      });
-    } else if (style === 5) {
-      // Organic S-wave (up then down)
-      const q1 = x0 + (x1 - x0) * 0.32;
-      const q2 = x0 + (x1 - x0) * 0.68;
-      paths.push({
-        pts: [[x0, y(7.4)], [q1, y(4.1)], [q2, y(9.7)], [x1, y(6.4)]],
-        type: 'C', width: strokeWidth, opacity
-      });
-    } else if (style === 6) {
-      // Reverse S-wave (down then up)
-      const q1 = x0 + (x1 - x0) * 0.34;
-      const q2 = x0 + (x1 - x0) * 0.66;
-      paths.push({
-        pts: [[x0, y(6.3)], [q1, y(9.8)], [q2, y(4.2)], [x1, y(7.3)]],
-        type: 'C', width: strokeWidth, opacity
-      });
-    } else {
-      // Slightly jittery hand-drawn double-pass with flick
-      const q1 = x0 + (x1 - x0) * 0.36;
-      const q2 = x0 + (x1 - x0) * 0.72;
-      paths.push({
-        pts: [[x0, y(7.2)], [q1, y(5.6)], [q2, y(8.3)], [x1, y(5.9)]],
-        type: 'C', width: strokeWidth, opacity
-      });
-      paths.push({
-        pts: [[x0 + 18, y(5.4)], [xm, y(7.9)], [x1 - 6, y(7.0)]],
-        type: 'Q', width: +(strokeWidth * 0.72).toFixed(2), opacity: +(opacity * 0.64).toFixed(2), secondary: true
-      });
-    }
+    const specs = [
+      () => [add('Q', [[x0, y(7.6)], [xm, y(7.6 - (2.2 + r(h0, 8) * 1.5))], [x1, y(7.2)]])],
+      () => [add('Q', [[x0, y(6.2)], [xm, y(6.2 + (2.0 + r(h0, 8) * 1.6))], [x1, y(6.6)]])],
+      () => [add('Q', [[x0, y(9.1)], [xm, y(6.3)], [x1, y(4.5)]])],
+      () => [add('Q', [[x0, y(4.7)], [xm, y(7.2)], [x1, y(9.0)]])],
+      () => [add('Q', [[x0, y(6.6)], [xm - 10, y(5.0)], [x1, y(6.9)]]), add('Q', [[x0 + 8, y(8.7)], [xm + 14, y(7.4)], [x1 - 10, y(8.2)]], +(sw * 0.78).toFixed(2), +(op * 0.72).toFixed(2), true)],
+      () => [add('C', [[x0, y(7.4)], [qx(0.32), y(4.1)], [qx(0.68), y(9.7)], [x1, y(6.4)]])],
+      () => [add('C', [[x0, y(6.3)], [qx(0.34), y(9.8)], [qx(0.66), y(4.2)], [x1, y(7.3)]])],
+      () => [add('C', [[x0, y(7.2)], [qx(0.36), y(5.6)], [qx(0.72), y(8.3)], [x1, y(5.9)]]), add('Q', [[x0 + 18, y(5.4)], [xm, y(7.9)], [x1 - 6, y(7.0)]], +(sw * 0.72).toFixed(2), +(op * 0.64).toFixed(2), true)]
+    ];
 
-    const svgPaths = paths.map(p => {
-      let d;
-      if (p.type === 'Q') {
-        const [[ax, ay], [bx, by], [cx, cy]] = p.pts;
-        d = `M ${f(ax)},${ay} Q ${f(bx)},${by} ${f(cx)},${cy}`;
-      } else {
-        const [[ax, ay], [bx, by], [cx, cy], [dx, dy2]] = p.pts;
-        d = `M ${f(ax)},${ay} C ${f(bx)},${by} ${f(cx)},${cy} ${f(dx)},${dy2}`;
-      }
-      return { ...p, d };
-    });
+    const paths = specs[style]().map(p => ({
+      ...p,
+      d: p.type === 'Q'
+        ? `M ${f(p.pts[0][0])},${p.pts[0][1]} Q ${f(p.pts[1][0])},${p.pts[1][1]} ${f(p.pts[2][0])},${p.pts[2][1]}`
+        : `M ${f(p.pts[0][0])},${p.pts[0][1]} C ${f(p.pts[1][0])},${p.pts[1][1]} ${f(p.pts[2][0])},${p.pts[2][1]} ${f(p.pts[3][0])},${p.pts[3][1]}`
+    }));
 
-    return { stroke, paths: svgPaths };
+    return { stroke, paths };
   }
 
   function buildTodoStrikeSVG(todoId) {
@@ -6151,9 +5628,7 @@
     `;
   }
 
-  /* =========================================================
-     BON HTML BUILDER (REGULAR WITH STOPWATCH + GOLD-CREAM TAGESFAZIT)
-     ========================================================= */
+  /* === BON HTML BUILDER (REGULAR WITH STOPWATCH + GOLD-CREAM TAGESFAZIT) === */
   function exportTriggerHTML(bonId) {
     return `
       <button type="button" class="bon-export-trigger" data-export-bon="${bonId}" data-no-drag="1" title="Bon exportieren / kopieren" aria-label="Bon exportieren">
@@ -6312,13 +5787,10 @@
 
     if (bon.type === 'summary' && bon.summaryData) {
       const sd = bon.summaryData;
-      const totalSec = typeof sd.totalSeconds === 'number' ? sd.totalSeconds : (sd.totalMinutes || 0) * 60;
-      const avgSec = typeof sd.avgSeconds === 'number' ? sd.avgSeconds : (sd.avgMinutes || 0) * 60;
-      const maxSec = typeof sd.maxBlockSec === 'number' ? sd.maxBlockSec : (sd.maxBlockMin || 0) * 60;
-
+      const totalSec = sd.totalSeconds || 0, avgSec = sd.avgSeconds || 0, maxSec = sd.maxBlockSec || 0;
       const isWeek = sd.period === 'week';
       const renderEntryItem = e => {
-        const eSec = typeof e.durationSec === 'number' ? e.durationSec : (e.durationMin || 0) * 60;
+        const eSec = e.durationSec || 0;
         return `
           <div class="sum-entry">
             <div class="sum-entry-head">
@@ -6343,7 +5815,7 @@
       let analyticsHtml = '';
       if (totalSec > 0) {
         const barsHtml = (sd.topBlocks || []).map(tb => {
-          const tbSec = typeof tb.durationSec === 'number' ? tb.durationSec : (tb.durationMin || 0) * 60;
+          const tbSec = tb.durationSec || 0;
           const filled = clamp(Math.round((tb.pct / 100) * 10), 1, 10);
           const bar = '█'.repeat(filled) + '░'.repeat(10 - filled);
           return `
@@ -6404,7 +5876,7 @@
       `;
     }
 
-    // Regular Work Bon: Store Header -> Content (Title + Plan + To-dos) -> Stopwatch -> TSE-QR Footer
+    // Regular Work Bon: Store Header -> Content -> Stopwatch -> Barcode Footer
     const todos = bon.todos || [];
     const doneCount = todos.filter(t => t.done).length;
     const allDone = todos.length > 0 && doneCount === todos.length;
@@ -6489,9 +5961,7 @@
     `;
   }
 
-  /* =========================================================
-     RENDERING: DESK, WIRE TRAYS, TRUE PIERCED SPIKE PILE
-     ========================================================= */
+  /* === RENDERING: DESK, WIRE TRAYS, TRUE PIERCED SPIKE PILE === */
   function renderAll() {
     renderDeskBons();
     renderWireTrays();
@@ -6686,12 +6156,10 @@
   function addWireTray() {
     if (state.trays.length >= MAX_TRAYS) return;
     commitActiveEdit();
-    const usedColors = new Set(state.trays.map(t => t.color.toLowerCase()));
-    const nextColor = TRAY_COLORS.find(c => !usedColors.has(c.toLowerCase())) || TRAY_COLORS[state.trays.length % TRAY_COLORS.length];
     const newTray = {
       id: 't_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 5),
       label: `KORB ${state.trays.length + 1}`,
-      color: nextColor
+      color: DEFAULT_TRAY_COLOR
     };
     state.trays.unshift(newTray);
     editingTrayId = newTray.id;
@@ -6705,7 +6173,7 @@
   function openTrayDeleteModal(tray, bonCount) {
     pendingDeleteTrayId = tray.id;
     const bonLabel = bonCount === 1 ? '1 Bon' : `${bonCount} Bons`;
-    trayDelMsg.innerHTML = `Der Korb <strong>„${escHtml(tray.label)}“</strong> enthält noch <strong>${bonLabel}</strong>. Was soll damit passieren?`;
+    $('tray-del-msg').innerHTML = `Der Korb <strong>„${escHtml(tray.label)}“</strong> enthält noch <strong>${bonLabel}</strong>. Was soll damit passieren?`;
     trayDeleteModal.classList.add('open');
   }
 
@@ -6773,23 +6241,20 @@
     openTrayDeleteModal(tray, contained.length);
   }
 
-  trayDelCloseBtn.addEventListener('click', closeTrayDeleteModal);
-  trayDelCancelBtn.addEventListener('click', closeTrayDeleteModal);
-  trayDeleteModal.addEventListener('click', e => {
-    if (e.target === trayDeleteModal) closeTrayDeleteModal();
-  });
-  trayDelToDeskBtn.addEventListener('click', () => {
+  bindModal(trayDeleteModal, 'tray-del-close', closeTrayDeleteModal);
+  $('tray-del-cancel').addEventListener('click', closeTrayDeleteModal);
+  $('tray-del-to-desk').addEventListener('click', () => {
     const id = pendingDeleteTrayId;
     closeTrayDeleteModal();
     if (id) executeDeleteWireTray(id, 'desk');
   });
-  trayDelWithBonsBtn.addEventListener('click', () => {
+  $('tray-del-with-bons').addEventListener('click', () => {
     const id = pendingDeleteTrayId;
     closeTrayDeleteModal();
     if (id) executeDeleteWireTray(id, 'delete');
   });
 
-  trayAddBtn.addEventListener('click', e => {
+  $('tray-add-btn').addEventListener('click', e => {
     e.stopPropagation();
     addWireTray();
   });
@@ -6797,7 +6262,7 @@
   // Unified SVG rendering so the steel needle ALWAYS emerges cleanly OUT OF the top sheet's center hole!
   function renderSpikePile() {
     const spiked = state.bons.filter(b => b.location === 'spike');
-    spikeCountBadge.textContent = spiked.length;
+    $('spike-count').textContent = spiked.length;
 
     const visible = spiked.slice(-14);
     let papersSvg = '';
@@ -6834,7 +6299,7 @@
       `;
     });
 
-    spikeLayerPapers.innerHTML = papersSvg;
+    $('spike-layer-papers').innerHTML = papersSvg;
 
     // Now render the emerging steel needle ABOVE all sheets, starting EXACTLY from the puncture hole!
     if (visible.length === 0) {
@@ -6870,9 +6335,7 @@
     }
   }
 
-  /* =========================================================
-     BON INNER CONTROLS (STOPWATCH, STRIKE-THROUGH, PLAN TIME)
-     ========================================================= */
+  /* === BON INNER CONTROLS (STOPWATCH, STRIKE-THROUGH, PLAN TIME) === */
   function bindBonInnerControls(containerEl, bon) {
     const expBtn = containerEl.querySelector('[data-export-bon]');
     if (expBtn) {
@@ -7089,9 +6552,7 @@
     }
   }
 
-  /* =========================================================
-     STEPPER-MOTOR PRINTING & ZERO-GLITCH TEAR-OFF ENGINE
-     ========================================================= */
+  /* === STEPPER-MOTOR PRINTING & ZERO-GLITCH TEAR-OFF ENGINE === */
   function finishActiveFeedIn() {
     if (!activeFeedIn) return;
     const f = activeFeedIn;
@@ -7331,7 +6792,7 @@
         sourceWrapEl.style.top = cy.toFixed(1) + 'px';
         sourceWrapEl.style.transform = 'rotate(0deg)';
         if (cardEl) {
-          cardEl.style.transform = `scale(${sc.toFixed(3)}) rotateZ(${rZ.toFixed(2)}deg) rotateX(${rX.toFixed(2)}deg) rotateY(${rY.toFixed(2)}deg)`;
+          setCardPose(cardEl, sc, rZ, rX, rY);
           cardEl.style.boxShadow = '';
         }
         if (sheenEl) sheenEl.style.background = '';
@@ -7372,7 +6833,6 @@
     printStage.appendChild(carrier);
 
     const fullHeight = Math.max(180, carrier.getBoundingClientRect().height || 260);
-    let progress = 0;
     const totalSteps = clamp(Math.round(fullHeight / 17), 10, 26);
     let step = 0;
 
@@ -7401,8 +6861,7 @@
 
     activePrint.timer = setInterval(() => {
       step++;
-      progress = Math.min(1, step / totalSteps);
-      const y = -fullHeight * (1 - progress);
+      const y = -fullHeight * (1 - Math.min(1, step / totalSteps));
       carrier.style.transform = `translateY(${y.toFixed(1)}px)`;
       SFX.printStep();
       if (step >= totalSteps) finishPrinting();
@@ -7545,9 +7004,7 @@
     beginGlobalDrag(bon, el, pointerEvent, rect);
   }
 
-  /* =========================================================
-     60FPS SPRING-DAMPER PAPER FLUTTER DRAG ENGINE
-     ========================================================= */
+  /* === 60FPS SPRING-DAMPER PAPER FLUTTER DRAG ENGINE === */
   let dragCtx = null;
   let deskLayerResetTimer = null;
   let suppressTodoClickUntil = 0;
@@ -7634,7 +7091,6 @@
       offsetY: e.clientY - initialRect.top,
       originX: initialRect.left,
       originY: initialRect.top,
-      originRot: bon.rot || 0,
       clickedTitle: !!e.target.closest('[data-bon-title]'),
       targetX: initialRect.left,
       targetY: initialRect.top,
@@ -7768,8 +7224,7 @@
 
     if (d.cardEl) {
       d.cardEl.style.transformOrigin = (d.hoverSpike || d.hoverTray) ? '50% 50%' : '50% 8%';
-      const skewX = clamp(-dx * 0.14, -5, 5);
-      d.cardEl.style.transform = `scale(${d.curScale.toFixed(3)}) rotateZ(${d.rotZ.toFixed(2)}deg) rotateX(${d.tiltX.toFixed(2)}deg) rotateY(${d.tiltY.toFixed(2)}deg) skewX(${skewX.toFixed(2)}deg)`;
+      setCardPose(d.cardEl, d.curScale, d.rotZ, d.tiltX, d.tiltY, clamp(-dx * 0.14, -5, 5));
       const shX = clamp(-dx * 0.6, -22, 22);
       const shY = clamp(24 + Math.abs(dy) * 0.4, 18, 42);
       d.cardEl.style.boxShadow = `${shX.toFixed(1)}px ${shY.toFixed(1)}px 38px -4px rgba(0,0,0,0.68), 0 6px 14px rgba(0,0,0,0.38)`;
@@ -7894,13 +7349,15 @@
     settleDraggedBon(finalX, finalY, settleRot, 240);
   }
 
-  /* =========================================================
-     REAL 3D WIRE-TRAY DROP ANIMATION (SLIDES BEHIND WIRE MESH!)
-     ========================================================= */
+  /* === REAL 3D WIRE-TRAY DROP ANIMATION (SLIDES BEHIND WIRE MESH!) === */
   function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
   function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
   function easeInQuad(t) { return t * t; }
   function lerp(a, b, t) { return a + (b - a) * t; }
+  function setCardPose(cardEl, sc, rZ, rX, rY, skewX = 0) {
+    if (!cardEl) return;
+    cardEl.style.transform = `scale(${sc.toFixed(3)}) rotateZ(${rZ.toFixed(2)}deg) rotateX(${rX.toFixed(2)}deg) rotateY(${rY.toFixed(2)}deg)` + (skewX ? ` skewX(${skewX.toFixed(2)}deg)` : '');
+  }
 
   function createTrayFrontMaskOverlay(trayEl, trayKey, tr) {
     const mask = document.createElement('div');
@@ -7927,7 +7384,7 @@
       mask.appendChild(plateEl.cloneNode(true));
     }
 
-    document.getElementById('desk').appendChild(mask);
+    deskEl.appendChild(mask);
     return mask;
   }
 
@@ -7961,7 +7418,7 @@
     const clipLayer = document.createElement('div');
     clipLayer.className = 'tray-drop-clip-layer';
     clipLayer.style.height = window.innerHeight + 'px';
-    document.getElementById('desk').appendChild(clipLayer);
+    deskEl.appendChild(clipLayer);
     clipLayer.appendChild(wrapEl);
 
     // Clone the target tray's front wire mesh + metal nameplate ABOVE the receipt (z-index 9460)
@@ -7994,8 +7451,6 @@
 
     if (cardEl) {
       cardEl.style.transition = '';
-      cardEl.style.clipPath = '';
-      cardEl.style.webkitClipPath = '';
       cardEl.style.transformOrigin = '50% 0%';
     }
 
@@ -8069,7 +7524,7 @@
       wrapEl.style.opacity = opacity.toFixed(3);
 
       if (cardEl) {
-        cardEl.style.transform = `scale(${sc.toFixed(3)}) rotateZ(${rZ.toFixed(2)}deg) rotateX(${rX.toFixed(2)}deg) rotateY(${rY.toFixed(2)}deg)`;
+        setCardPose(cardEl, sc, rZ, rX, rY);
         const shAlpha = 0.44 * opacity * clamp(1 - elapsed / T_LAND, 0.15, 1);
         cardEl.style.boxShadow = `0 ${(14 * opacity).toFixed(1)}px ${(22 * opacity).toFixed(1)}px rgba(0,0,0,${shAlpha.toFixed(2)})`;
       }
@@ -8100,9 +7555,7 @@
     requestAnimationFrame(frame);
   }
 
-  /* =========================================================
-     FLUID 60FPS "SLAM & DROP" SPIKE PIERCING ANIMATION
-     ========================================================= */
+  /* === FLUID 60FPS "SLAM & DROP" SPIKE PIERCING ANIMATION === */
   function animateImpaleOntoSpike(bon, wrapEl, snap) {
     const sr = spikeZone.getBoundingClientRect();
     const cardEl = wrapEl.querySelector('.bon-card');
@@ -8230,7 +7683,7 @@
       wrapEl.style.opacity = opacity.toFixed(3);
 
       if (cardEl) {
-        cardEl.style.transform = `scale(${sc.toFixed(3)}) rotateZ(${rZ.toFixed(2)}deg) rotateX(${rX.toFixed(2)}deg) rotateY(${rY.toFixed(2)}deg)`;
+        setCardPose(cardEl, sc, rZ, rX, rY);
         cardEl.style.boxShadow = `0 ${(14 * opacity).toFixed(1)}px ${(22 * opacity).toFixed(1)}px rgba(0,0,0,${(0.45 * opacity).toFixed(2)})`;
       }
 
@@ -8249,9 +7702,7 @@
     requestAnimationFrame(frame);
   }
 
-  /* =========================================================
-     TRAY FAN-OUT RAIL (SCROLLABLE + BUG-FREE DIRECT PULL-OUT)
-     ========================================================= */
+  /* === TRAY FAN-OUT RAIL (SCROLLABLE + BUG-FREE DIRECT PULL-OUT) === */
   let trayFilter = { query: '', type: 'all', onlyOpen: false, sortOrder: 'newest' };
 
   function resetTrayFilter() {
@@ -8276,7 +7727,7 @@
   function updateTrayRailTitle(trayKey, shownCount, totalCount) {
     const meta = getTrayById(trayKey) || { label: 'KORB', color: '#94a3b8' };
     const countTxt = shownCount === totalCount ? `${totalCount}` : `${shownCount} / ${totalCount}`;
-    trayRailTitle.innerHTML = `<span class="plate-dot" style="background:${meta.color}; width:8px; height:8px;"></span><span>${escHtml(meta.label)}</span><span class="tray-filter-count">${countTxt}</span>`;
+    $('tray-rail-title').innerHTML = `<span class="plate-dot" style="background:${meta.color}"></span><span>${escHtml(meta.label)}</span><span class="tray-filter-count">${countTxt}</span>`;
   }
 
   function openTrayRail(trayKey) {
@@ -8308,17 +7759,7 @@
     let items = allItems.filter(b => {
       if (trayFilter.type !== 'all' && (b.type || 'work') !== trayFilter.type) return false;
       if (trayFilter.onlyOpen && !isBonOpenInTray(b)) return false;
-      if (q) {
-        const hayParts = [b.title || '', `#${String(b.num).padStart(4, '0')}`];
-        (b.todos || []).forEach(t => hayParts.push(t.text || ''));
-        if (b.calcData && Array.isArray(b.calcData.lines)) {
-          b.calcData.lines.forEach(l => {
-            if (l.note) hayParts.push(l.note);
-            if (l.valText) hayParts.push(l.valText);
-          });
-        }
-        if (!hayParts.join(' ').toLowerCase().includes(q)) return false;
-      }
+      if (q && !bonMatchesQuery(b, q)) return false;
       return true;
     });
 
@@ -8355,34 +7796,7 @@
     });
   }
 
-  trayFilterSearch.addEventListener('input', () => {
-    trayFilter.query = trayFilterSearch.value;
-    trayFilterClear.classList.toggle('show', trayFilter.query.length > 0);
-    if (openTrayKey) renderTrayRailContent(openTrayKey, false);
-  });
-
-  trayFilterSearch.addEventListener('keydown', e => {
-    if (e.key === 'Escape') {
-      e.preventDefault();
-      if (trayFilterSearch.value) {
-        trayFilterSearch.value = '';
-        trayFilter.query = '';
-        trayFilterClear.classList.remove('show');
-        if (openTrayKey) renderTrayRailContent(openTrayKey, false);
-      } else {
-        trayFilterSearch.blur();
-        closeTrayRail();
-      }
-    }
-  });
-
-  trayFilterClear.addEventListener('click', () => {
-    trayFilterSearch.value = '';
-    trayFilter.query = '';
-    trayFilterClear.classList.remove('show');
-    trayFilterSearch.focus();
-    if (openTrayKey) renderTrayRailContent(openTrayKey, false);
-  });
+  bindSearchInput(trayFilterSearch, trayFilterClear, v => { trayFilter.query = v; }, () => { if (openTrayKey) renderTrayRailContent(openTrayKey, false); }, closeTrayRail);
 
   trayTypeChips.querySelectorAll('.tray-filter-chip').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -8491,14 +7905,12 @@
     });
   }
 
-  trayRailClose.addEventListener('click', closeTrayRail);
+  $('tray-rail-close').addEventListener('click', closeTrayRail);
   trayRailBackdrop.addEventListener('click', e => {
     if (e.target === trayRailBackdrop || e.target === trayRailTrack) closeTrayRail();
   });
 
-  /* =========================================================
-     COMPOSER LOGIC (BON MODE + VERTRIEBS-RECHNER: STREIFEN & KALK)
-     ========================================================= */
+  /* === COMPOSER LOGIC (BON MODE + VERTRIEBS-RECHNER: STREIFEN & KALK) === */
   let composerMode = 'bon';   // 'bon' | 'calc'
   let calcSubMode = 'tape';   // 'tape' | 'kalk'
 
@@ -8540,8 +7952,8 @@
     composerMode = mode === 'calc' ? 'calc' : 'bon';
     modeBonBtn.classList.toggle('active', composerMode === 'bon');
     modeCalcBtn.classList.toggle('active', composerMode === 'calc');
-    compBonPanel.style.display = composerMode === 'bon' ? 'block' : 'none';
-    compCalcPanel.style.display = composerMode === 'calc' ? 'block' : 'none';
+    $('comp-bon-panel').style.display = composerMode === 'bon' ? 'block' : 'none';
+    $('comp-calc-panel').style.display = composerMode === 'calc' ? 'block' : 'none';
 
     if (composerMode === 'bon') {
       setTimeout(() => compTitle.focus(), 60);
@@ -8557,8 +7969,8 @@
     calcSubMode = sub === 'kalk' ? 'kalk' : 'tape';
     calcTabTapeBtn.classList.toggle('active', calcSubMode === 'tape');
     calcTabKalkBtn.classList.toggle('active', calcSubMode === 'kalk');
-    calcTapeView.style.display = calcSubMode === 'tape' ? 'block' : 'none';
-    calcKalkView.style.display = calcSubMode === 'kalk' ? 'block' : 'none';
+    $('calc-tape-view').style.display = calcSubMode === 'tape' ? 'block' : 'none';
+    $('calc-kalk-view').style.display = calcSubMode === 'kalk' ? 'block' : 'none';
     if (calcSubMode === 'kalk') {
       setTimeout(() => kalkEpInput.focus(), 50);
     } else if (document.activeElement && document.activeElement.blur) {
@@ -8573,7 +7985,7 @@
 
   function setComposerOpen(open, forceMode = null) {
     composerCard.classList.toggle('collapsed', !open);
-    printerPowerBtn.classList.toggle('active', open);
+    $('printer-power-btn').classList.toggle('active', open);
     if (open) {
       updateClock();
       if (forceMode) setComposerMode(forceMode);
@@ -8583,19 +7995,19 @@
 
   function updateClock() {
     const now = new Date();
-    compClock.textContent = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+    $('comp-clock').textContent = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
   }
 
   function syncCarriedTimeUI() {
     if (carriedElapsedMs >= 1000) {
-      compCarryText.textContent = `⏱ Stoppuhr: ${formatStopwatchHMS(carriedElapsedMs)}`;
+      $('comp-carry-text').textContent = `⏱ Stoppuhr: ${formatStopwatchHMS(carriedElapsedMs)}`;
       compCarryRow.classList.add('visible');
     } else {
       compCarryRow.classList.remove('visible');
     }
   }
 
-  compCarryClear.addEventListener('click', () => {
+  $('comp-carry-clear').addEventListener('click', () => {
     carriedElapsedMs = 0;
     syncCarriedTimeUI();
   });
@@ -8705,7 +8117,7 @@
     selectedMinutes = n > 0 ? n : null;
   });
 
-  compTodoAddBtn.addEventListener('click', addComposerTodo);
+  $('comp-todo-add-btn').addEventListener('click', addComposerTodo);
   compTodoInput.addEventListener('keydown', e => {
     if (e.key === 'Enter' && !e.metaKey && !e.ctrlKey) {
       e.preventDefault();
@@ -8749,8 +8161,8 @@
     const opText = calcLcdFlash || (calcPendingOp
       ? `${formatDENumber(calcAcc || 0)} ${opSymbol(calcPendingOp)}`
       : (calcAcc !== null ? 'SUMME' : 'BEREIT'));
-    calcLcdOp.textContent = opText;
-    calcLcdVal.textContent = calcEntry;
+    $('calc-lcd-op').textContent = opText;
+    $('calc-lcd-val').textContent = calcEntry;
 
     if (!tapeLines.length) {
       calcTapePreview.innerHTML = `<div class="calc-tape-empty">Zahlen eingeben (Tastatur oder Tasten)</div>`;
@@ -8998,7 +8410,7 @@
     return true;
   }
 
-  [calcKeypadTop, calcKeypad].forEach(pad => {
+  [$('calc-keypad-top'), $('calc-keypad')].forEach(pad => {
     if (!pad) return;
     pad.querySelectorAll('.calc-key').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -9237,7 +8649,7 @@
     startPrintingBon(newBon);
   }
 
-  compPrintBtn.addEventListener('click', submitComposerPrint);
+  $('comp-print-btn').addEventListener('click', submitComposerPrint);
 
   composerCard.addEventListener('keydown', e => {
     if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
@@ -9254,16 +8666,14 @@
     setComposerOpen(isCollapsed);
   });
 
-  /* =========================================================
-     SINGLE-BON EXPORT ENGINE (RETINA CANVAS PNG + PLAIN TEXT)
-     ========================================================= */
+  /* === SINGLE-BON EXPORT ENGINE (RETINA CANVAS PNG + PLAIN TEXT) === */
   let exportTargetBonId = null;
 
   function openBonExportMenu(bonId, clientX, clientY) {
     const bon = state.bons.find(b => b.id === bonId);
     if (!bon) return;
     exportTargetBonId = bonId;
-    exportMenuHead.textContent = `#${String(bon.num).padStart(4, '0')} · ${bon.title}`;
+    $('export-menu-head').textContent = `#${String(bon.num).padStart(4, '0')} · ${bon.title}`;
     const isWorkEditable = bon.type !== 'summary' && bon.type !== 'calc' && bon.location !== 'spike';
     const canFeedFromLive = isBonFeedable(bon) && bon.location !== 'spike';
     const canLoadSpikedCalc = bon.type === 'calc' && !!bon.calcData && bon.location === 'spike';
@@ -9277,7 +8687,7 @@
 
     expSetTimeBtn.style.display = isWorkEditable ? 'flex' : 'none';
     if (isWorkEditable) {
-      expSetTimeLbl.textContent = bon.durationMin > 0 ? 'Planzeit ändern' : 'Planzeit setzen';
+      $('exp-set-time-lbl').textContent = bon.durationMin > 0 ? 'Planzeit ändern' : 'Planzeit setzen';
     }
     bonExportMenu.classList.add('open');
 
@@ -9329,15 +8739,14 @@
 
     if (bon.type === 'summary' && bon.summaryData) {
       const sd = bon.summaryData;
-      const isWeek = sd.period === 'week';
-      const totalSec = typeof sd.totalSeconds === 'number' ? sd.totalSeconds : (sd.totalMinutes || 0) * 60;
+      const isWeek = sd.period === 'week', totalSec = sd.totalSeconds || 0;
       lines.push(isWeek
         ? `★ WOCHENFAZIT KW ${sd.kw} (${formatDE(sd.startDate)}–${formatDE(sd.endDate)}) ★ (${numStr})`
         : `★ TAGESFAZIT ${formatDE(sd.date)} ★ (${numStr})`);
       lines.push(`Bons: ${sd.bonCount} | To-dos: ${sd.doneTodoCount} | Gesamtzeit: ${formatDurationSec(totalSec)}`);
       lines.push('----------------------------');
       const pushEntry = e => {
-        const eSec = typeof e.durationSec === 'number' ? e.durationSec : (e.durationMin || 0) * 60;
+        const eSec = e.durationSec || 0;
         lines.push(`• ${e.title}${eSec > 0 ? ' — ' + formatDurationSec(eSec) : ''}`);
         (e.doneTodos || []).forEach(t => lines.push(`  ✓ ${t}`));
       };
@@ -9364,18 +8773,13 @@
     return lines.join('\n');
   }
 
-  // Pure offline Canvas 2D Receipt Renderer (2x Retina PNG — zero clipping for long numbers & titles!)
+  // Offline Canvas 2D Receipt Renderer (2x Retina PNG)
   function renderBonToCanvasBlob(bon) {
     return new Promise((resolve, reject) => {
-      const scale = 2;
-      const padOuter = 20;
-      const paperW = 290;
-      const padX = 20;
-      const innerW = paperW - padX * 2;
+      const scale = 2, padOuter = 20, paperW = 290, padX = 20, innerW = paperW - padX * 2;
       const fontMono = 'ui-monospace, "SF Mono", Menlo, Consolas, monospace';
-
-      const measureCanvas = document.createElement('canvas');
-      const mctx = measureCanvas.getContext('2d');
+      const mkFont = (w, sz) => `${w} ${sz.toFixed(1)}px ${fontMono}`;
+      const mctx = document.createElement('canvas').getContext('2d');
 
       function wrapText(text, font, maxW) {
         mctx.font = font;
@@ -9383,32 +8787,17 @@
         if (!words.length) return [''];
         const out = [];
         let cur = '';
-
-        function pushBrokenToken(tok) {
-          let chunk = '';
-          for (const ch of tok) {
-            if (mctx.measureText(chunk + ch).width > maxW && chunk) {
-              out.push(chunk);
-              chunk = ch;
-            } else {
-              chunk += ch;
-            }
-          }
-          return chunk;
-        }
-
         for (const w of words) {
           const test = cur ? cur + ' ' + w : w;
-          if (mctx.measureText(test).width <= maxW) {
-            cur = test;
-          } else {
-            if (cur) out.push(cur);
-            if (mctx.measureText(w).width <= maxW) {
-              cur = w;
-            } else {
-              cur = pushBrokenToken(w);
-            }
+          if (mctx.measureText(test).width <= maxW) { cur = test; continue; }
+          if (cur) out.push(cur);
+          if (mctx.measureText(w).width <= maxW) { cur = w; continue; }
+          let chunk = '';
+          for (const ch of w) {
+            if (mctx.measureText(chunk + ch).width > maxW && chunk) { out.push(chunk); chunk = ch; }
+            else chunk += ch;
           }
+          cur = chunk;
         }
         if (cur) out.push(cur);
         return out.length ? out : [''];
@@ -9416,7 +8805,6 @@
 
       const ops = [];
       let y = 22;
-
       const isSummary = bon.type === 'summary' && bon.summaryData;
       const isCalc = bon.type === 'calc' && bon.calcData;
       const inkMain = isSummary ? '#2b2112' : '#1b1d20';
@@ -9424,83 +8812,33 @@
       const inkRed = '#b82924';
       const ruleCol = isSummary ? 'rgba(140,98,34,0.38)' : 'rgba(30,31,34,0.24)';
 
-      // Smart Left-Right row placer: guarantees clean gap, auto-shrinks long numbers,
-      // and stacks onto 2 lines (adjusting paper height cleanly) if still too wide!
-      function pushLR(left, right, opts) {
-        const {
-          weight = 700,
-          size = 11.5,
-          minSize = 8.5,
-          color = inkMain,
-          rightColor = color,
-          dots = false,
-          lineH = 17,
-          minGap = 10
-        } = opts || {};
-
-        const leftStr = String(left || '');
-        const rightStr = String(right || '');
-
-        const mkFont = (w, sz) => `${w} ${sz.toFixed(1)}px ${fontMono}`;
-
-        // 1. Try single line at nominal size, stepping down cleanly if needed
-        let chosenLeftSz = size;
-        let chosenRightSz = size;
-        let fitsOneLine = false;
-
+      function pushLR(left, right, { weight = 700, size = 11.5, minSize = 8.5, color = inkMain, rightColor = color, dots = false, lineH = 17, minGap = 10 } = {}) {
+        const lStr = String(left || ''), rStr = String(right || '');
         for (let rSz = size; rSz >= minSize - 0.01; rSz -= 0.5) {
           const lSz = Math.min(size, Math.max(minSize, rSz + 0.5));
           mctx.font = mkFont(weight, lSz);
-          const lw = leftStr ? mctx.measureText(leftStr).width : 0;
+          const lw = lStr ? mctx.measureText(lStr).width : 0;
           mctx.font = mkFont(weight, rSz);
-          const rw = rightStr ? mctx.measureText(rightStr).width : 0;
-          const gapNeeded = (leftStr && rightStr) ? minGap : 0;
-          if (lw + rw + gapNeeded <= innerW) {
-            chosenLeftSz = lSz;
-            chosenRightSz = rSz;
-            fitsOneLine = true;
-            break;
+          const rw = rStr ? mctx.measureText(rStr).width : 0;
+          if (lw + rw + (lStr && rStr ? minGap : 0) <= innerW) {
+            ops.push({ k: 'lr', y, left: lStr, right: rStr, font: mkFont(weight, lSz), rightFont: mkFont(weight, rSz), color, rightColor, dots });
+            y += lineH;
+            return;
           }
         }
-
-        if (fitsOneLine) {
-          ops.push({
-            k: 'lr',
-            y,
-            left: leftStr,
-            right: rightStr,
-            font: mkFont(weight, chosenLeftSz),
-            rightFont: mkFont(weight, chosenRightSz),
-            color,
-            rightColor,
-            dots
-          });
-          y += lineH;
-          return;
-        }
-
-        // 2. Stack onto 2 clean lines: Label on top (wrapped if needed), Value right-aligned below!
-        if (leftStr) {
+        if (lStr) {
           const lblSz = Math.max(9.5, Math.min(size - 1.5, 11.5));
           const lblFont = mkFont(Math.min(weight, 800), lblSz);
-          const lLines = wrapText(leftStr, lblFont, innerW);
-          lLines.forEach(ll => {
+          wrapText(lStr, lblFont, innerW).forEach(ll => {
             ops.push({ k: 'left', y, xOff: 0, text: ll, font: lblFont, color });
             y += Math.max(13, Math.round(lblSz * 1.32));
           });
         }
-
-        if (rightStr) {
-          let rSz = size;
-          let rFont = mkFont(weight, rSz);
+        if (rStr) {
+          let rSz = size, rFont = mkFont(weight, rSz);
           mctx.font = rFont;
-          while (rSz > 8.2 && mctx.measureText(rightStr).width > innerW) {
-            rSz -= 0.5;
-            rFont = mkFont(weight, rSz);
-            mctx.font = rFont;
-          }
-          const rLines = wrapText(rightStr, rFont, innerW);
-          rLines.forEach(rl => {
+          while (rSz > 8.2 && mctx.measureText(rStr).width > innerW) { rSz -= 0.5; rFont = mkFont(weight, rSz); mctx.font = rFont; }
+          wrapText(rStr, rFont, innerW).forEach(rl => {
             ops.push({ k: 'right', y, text: rl, font: rFont, color: rightColor });
             y += Math.max(14, Math.round(rSz * 1.38));
           });
@@ -9508,19 +8846,15 @@
         y += 2;
       }
 
-      // 1) Top centered oldschool store header on EVERY bon
+      // 1) Store Header
       ops.push({ k: 'center', y, text: 'T A S K   P R I N T - O - M A T', font: `800 9.5px ${fontMono}`, color: isSummary ? '#7a5820' : '#4b4942' });
       y += 9;
       ops.push({ k: 'doubleRule', y, color: isSummary ? 'rgba(140,98,34,0.42)' : 'rgba(30,31,34,0.34)' });
       y += 18;
 
       if (isSummary) {
-        const sd = bon.summaryData;
-        const isWeek = sd.period === 'week';
-        const totalSec = typeof sd.totalSeconds === 'number' ? sd.totalSeconds : (sd.totalMinutes || 0) * 60;
-        const avgSec = typeof sd.avgSeconds === 'number' ? sd.avgSeconds : (sd.avgMinutes || 0) * 60;
-        const maxSec = typeof sd.maxBlockSec === 'number' ? sd.maxBlockSec : (sd.maxBlockMin || 0) * 60;
-
+        const sd = bon.summaryData, isWeek = sd.period === 'week';
+        const totalSec = sd.totalSeconds || 0, avgSec = sd.avgSeconds || 0, maxSec = sd.maxBlockSec || 0;
         ops.push({ k: 'center', y, text: isWeek ? '★ WOCHENFAZIT ★' : '★ TAGESFAZIT ★', font: `900 15.5px ${fontMono}`, color: '#5c3e10' });
         y += 19;
         ops.push({ k: 'center', y, text: isWeek ? `KW ${sd.kw} · ${formatDE(sd.startDate).slice(0, 6)}–${formatDE(sd.endDate)}` : formatDE(sd.date), font: `700 11.5px ${fontMono}`, color: '#8c6222' });
@@ -9531,25 +8865,18 @@
         y += 46;
 
         const pushCanvasEntry = e => {
-          const eSec = typeof e.durationSec === 'number' ? e.durationSec : (e.durationMin || 0) * 60;
-          pushLR(`• ${e.title}`, eSec > 0 ? formatDurationSec(eSec) : '—', {
-            weight: 800, size: 11.5, minSize: 9.5, color: inkMain, rightColor: '#6b4712', dots: true, lineH: 17
-          });
-          (e.doneTodos || []).forEach(t => {
-            const wLines = wrapText(`✓ ${t}`, `500 10.5px ${fontMono}`, innerW - 14);
-            wLines.forEach(wl => {
-              ops.push({ k: 'left', y, xOff: 12, text: wl, font: `500 10.5px ${fontMono}`, color: '#5b4828' });
-              y += 14;
-            });
-          });
+          const eSec = e.durationSec || 0;
+          pushLR(`• ${e.title}`, eSec > 0 ? formatDurationSec(eSec) : '—', { weight: 800, size: 11.5, minSize: 9.5, rightColor: '#6b4712', dots: true });
+          (e.doneTodos || []).forEach(t => wrapText(`✓ ${t}`, `500 10.5px ${fontMono}`, innerW - 14).forEach(wl => {
+            ops.push({ k: 'left', y, xOff: 12, text: wl, font: `500 10.5px ${fontMono}`, color: '#5b4828' });
+            y += 14;
+          }));
           y += 4;
         };
 
         if (isWeek && Array.isArray(sd.dayGroups)) {
           sd.dayGroups.forEach(dg => {
-            pushLR(dg.dayLabel, dg.totalSec > 0 ? formatDurationSec(dg.totalSec) : '—', {
-              weight: 900, size: 10, minSize: 9, color: '#7a5216', rightColor: '#7a5216', lineH: 15
-            });
+            pushLR(dg.dayLabel, dg.totalSec > 0 ? formatDurationSec(dg.totalSec) : '—', { weight: 900, size: 10, minSize: 9, color: '#7a5216', lineH: 15 });
             (dg.entries || []).forEach(pushCanvasEntry);
             y += 2;
           });
@@ -9558,26 +8885,16 @@
         }
 
         if (totalSec > 0) {
-          ops.push({ k: 'dashed', y, color: '#8c6222' });
-          y += 14;
-          pushLR('LÄNGSTER BLOCK:', `${sd.maxBlockTitle || '—'} (${formatDurationSec(maxSec)})`, {
-            weight: 700, size: 10.5, minSize: 9, color: '#4b3616', lineH: 15
-          });
-          pushLR(isWeek ? 'Ø PRO TAG:' : 'Ø PRO BON:', formatDurationSec(isWeek ? (sd.avgPerDaySec || 0) : avgSec), {
-            weight: 700, size: 10.5, minSize: 9, color: '#4b3616', lineH: 16
-          });
+          ops.push({ k: 'dashed', y, color: '#8c6222' }); y += 14;
+          pushLR('LÄNGSTER BLOCK:', `${sd.maxBlockTitle || '—'} (${formatDurationSec(maxSec)})`, { size: 10.5, minSize: 9, color: '#4b3616', lineH: 15 });
+          pushLR(isWeek ? 'Ø PRO TAG:' : 'Ø PRO BON:', formatDurationSec(isWeek ? (sd.avgPerDaySec || 0) : avgSec), { size: 10.5, minSize: 9, color: '#4b3616', lineH: 16 });
           (sd.topBlocks || []).forEach(tb => {
-            const tbSec = typeof tb.durationSec === 'number' ? tb.durationSec : (tb.durationMin || 0) * 60;
             const filled = clamp(Math.round((tb.pct / 100) * 10), 1, 10);
-            const bar = '█'.repeat(filled) + '░'.repeat(10 - filled);
-            pushLR(tb.title, formatDurationSec(tbSec), {
-              weight: 700, size: 10, minSize: 8.8, color: '#4b3616', lineH: 13
-            });
-            ops.push({ k: 'left', y, xOff: 0, text: `${bar} ${tb.pct}%`, font: `700 10.5px ${fontMono}`, color: '#7c5111' });
+            pushLR(tb.title, formatDurationSec(tb.durationSec || 0), { size: 10, minSize: 8.8, color: '#4b3616', lineH: 13 });
+            ops.push({ k: 'left', y, xOff: 0, text: `${'█'.repeat(filled)}${'░'.repeat(10 - filled)} ${tb.pct}%`, font: `700 10.5px ${fontMono}`, color: '#7c5111' });
             y += 15;
           });
         }
-
         y += 8;
         ops.push({ k: 'stamp', y, text: isWeek ? 'WOCHE ABGESCHLOSSEN' : 'TAG ABGESCHLOSSEN', color: '#9e3223', rot: -0.05, centered: true });
         y += 26;
@@ -9585,338 +8902,174 @@
         const cd = bon.calcData;
         ops.push({ k: 'badge', y, text: cd.mode === 'kalk' ? 'PREISKALKULATION' : 'RECHENSTREIFEN' });
         y += 22;
-        const titleLines = wrapText(bon.title, `800 15px ${fontMono}`, innerW);
-        titleLines.forEach(tl => {
+        wrapText(bon.title, `800 15px ${fontMono}`, innerW).forEach(tl => {
           ops.push({ k: 'left', y, xOff: 0, text: tl, font: `800 15px ${fontMono}`, color: inkMain });
           y += 19;
         });
         y += 2;
-        ops.push({ k: 'dashed', y, color: ruleCol });
-        y += 14;
+        ops.push({ k: 'dashed', y, color: ruleCol }); y += 14;
 
         if (cd.mode === 'kalk') {
-          const negCol = cd.dbUnit < 0 ? inkRed : inkMain;
-          const negLbl = cd.dbUnit < 0 ? inkRed : inkMuted;
-          pushLR('EP (NETTO)', `${formatDECurrency(cd.ep)} €`, { weight: 700, size: 11.5, minSize: 8.8, color: inkMuted, rightColor: inkMain, dots: true, lineH: 17 });
-          pushLR('VK (NETTO)', `${formatDECurrency(cd.vk)} €`, { weight: 700, size: 11.5, minSize: 8.8, color: inkMuted, rightColor: inkMain, dots: true, lineH: 17 });
+          const negCol = cd.dbUnit < 0 ? inkRed : inkMain, negLbl = cd.dbUnit < 0 ? inkRed : inkMuted;
+          const kOpt = (c, rc, lh = 17) => ({ minSize: 8.8, color: c, rightColor: rc, dots: true, lineH: lh });
+          pushLR('EP (NETTO)', `${formatDECurrency(cd.ep)} €`, kOpt(inkMuted, inkMain));
+          pushLR('VK (NETTO)', `${formatDECurrency(cd.vk)} €`, kOpt(inkMuted, inkMain));
           ops.push({ k: 'dashed', y, color: ruleCol }); y += 14;
-          pushLR('DB / STÜCK', `${formatDECurrency(cd.dbUnit)} €`, { weight: 700, size: 11.5, minSize: 8.8, color: negLbl, rightColor: negCol, dots: true, lineH: 17 });
-          pushLR('MARGE (SPANNE)', `${formatDECurrency(cd.marge, 1)} %`, { weight: 700, size: 11.5, minSize: 8.8, color: negLbl, rightColor: negCol, dots: true, lineH: 17 });
-          pushLR('AUFSCHLAG', Number.isFinite(cd.aufschlag) ? `${formatDECurrency(cd.aufschlag, 1)} %` : '—', { weight: 700, size: 11.5, minSize: 8.8, color: negLbl, rightColor: negCol, dots: true, lineH: 16 });
+          pushLR('DB / STÜCK', `${formatDECurrency(cd.dbUnit)} €`, kOpt(negLbl, negCol));
+          pushLR('MARGE (SPANNE)', `${formatDECurrency(cd.marge, 1)} %`, kOpt(negLbl, negCol));
+          pushLR('AUFSCHLAG', Number.isFinite(cd.aufschlag) ? `${formatDECurrency(cd.aufschlag, 1)} %` : '—', kOpt(negLbl, negCol, 16));
           if (cd.qty > 1) {
             ops.push({ k: 'dashed', y, color: ruleCol }); y += 14;
-            pushLR('MENGE', `${cd.qty} Stk`, { weight: 700, size: 11.5, minSize: 8.8, color: inkMuted, rightColor: inkMain, dots: true, lineH: 17 });
-            pushLR('GESAMT-VK', `${formatDECurrency(cd.totalVk)} €`, { weight: 700, size: 11.5, minSize: 8.8, color: inkMuted, rightColor: inkMain, dots: true, lineH: 17 });
+            pushLR('MENGE', `${cd.qty} Stk`, kOpt(inkMuted, inkMain));
+            pushLR('GESAMT-VK', `${formatDECurrency(cd.totalVk)} €`, kOpt(inkMuted, inkMain));
           }
           ops.push({ k: 'doubleRule', y, color: 'rgba(30,31,34,0.55)' }); y += 18;
-          pushLR(cd.qty > 1 ? 'GESAMT-DB' : 'DB / STÜCK', `${formatDECurrency(cd.qty > 1 ? cd.totalDb : cd.dbUnit)} €`, {
-            weight: 900, size: 14.5, minSize: 10, color: negCol, rightColor: negCol, lineH: 18, minGap: 12
-          });
+          pushLR(cd.qty > 1 ? 'GESAMT-DB' : 'DB / STÜCK', `${formatDECurrency(cd.qty > 1 ? cd.totalDb : cd.dbUnit)} €`, { weight: 900, size: 14.5, minSize: 10, color: negCol, lineH: 18, minGap: 12 });
         } else {
           (cd.lines || []).forEach(l => {
-            if (l.isSub) {
-              ops.push({ k: 'dashed', y: y - 7, color: ruleCol });
-              y += 3;
-            }
-            const col = l.isNeg ? inkRed : inkMain;
-            const rStr = `${l.valText}${l.op ? ' ' + l.op : ''}`;
-            pushLR(l.note || '', rStr, {
-              weight: 700, size: 11.5, minSize: 8.5, color: l.isNeg ? inkRed : inkMuted, rightColor: col, lineH: 17
-            });
+            if (l.isSub) { ops.push({ k: 'dashed', y: y - 7, color: ruleCol }); y += 3; }
+            pushLR(l.note || '', `${l.valText}${l.op ? ' ' + l.op : ''}`, { color: l.isNeg ? inkRed : inkMuted, rightColor: l.isNeg ? inkRed : inkMain });
           });
           ops.push({ k: 'doubleRule', y, color: 'rgba(30,31,34,0.55)' }); y += 18;
-          const tCol = cd.total < 0 ? inkRed : inkMain;
-          pushLR('SUMME', formatDECurrency(cd.total), {
-            weight: 900, size: 15, minSize: 10, color: tCol, rightColor: tCol, lineH: 18, minGap: 12
-          });
+          pushLR('SUMME', formatDECurrency(cd.total), { weight: 900, size: 15, minSize: 10, color: cd.total < 0 ? inkRed : inkMain, lineH: 18, minGap: 12 });
         }
       } else {
-        // Regular Work Bon: Content -> Stopwatch below
-        const titleLines = wrapText(bon.title, `800 15.5px ${fontMono}`, innerW);
-        titleLines.forEach(tl => {
+        wrapText(bon.title, `800 15.5px ${fontMono}`, innerW).forEach(tl => {
           ops.push({ k: 'left', y, xOff: 0, text: tl, font: `800 15.5px ${fontMono}`, color: inkMain });
           y += 20;
         });
+        if (bon.durationMin > 0) pushLR('PLAN', formatDuration(bon.durationMin), { weight: 600, size: 10.5, minSize: 9, color: inkMuted, rightColor: inkMain, dots: true, lineH: 15 });
 
-        if (bon.durationMin > 0) {
-          pushLR('PLAN', formatDuration(bon.durationMin), {
-            weight: 600, size: 10.5, minSize: 9, color: inkMuted, rightColor: inkMain, dots: true, lineH: 15
-          });
-        }
-
-        const todos = bon.todos || [];
-        const doneCount = todos.filter(t => t.done).length;
-        const allDone = todos.length > 0 && doneCount === todos.length;
+        const todos = bon.todos || [], doneCount = todos.filter(t => t.done).length, allDone = todos.length > 0 && doneCount === todos.length;
         if (todos.length) {
-          y += 3;
-          ops.push({ k: 'dashed', y, color: ruleCol });
-          y += 15;
+          y += 3; ops.push({ k: 'dashed', y, color: ruleCol }); y += 15;
           todos.forEach(t => {
-            const tLines = wrapText(t.text, `600 12px ${fontMono}`, innerW - 20);
-            tLines.forEach((tl, idx) => {
+            wrapText(t.text, `600 12px ${fontMono}`, innerW - 20).forEach((tl, idx) => {
               ops.push({ k: 'todo', y, text: tl, done: t.done, todoId: t.id, lineIdx: idx, showBox: idx === 0, font: `600 12px ${fontMono}` });
               y += 17;
             });
             y += 3;
           });
           y += 4;
-          pushLR(`${doneCount} / ${todos.length} ERLEDIGT`, allDone ? 'READY ★' : '', {
-            weight: 700, size: 10, minSize: 8.5, color: inkMuted, lineH: 14
-          });
+          pushLR(`${doneCount} / ${todos.length} ERLEDIGT`, allDone ? 'READY ★' : '', { size: 10, color: inkMuted, lineH: 14 });
         }
-
-        // Stopwatch block underneath content
-        const liveMs = getLiveElapsedMs(bon);
-        y += 6;
-        ops.push({ k: 'dashed', y, color: ruleCol });
-        y += 15;
-        pushLR('ZEIT', formatStopwatchHMS(liveMs), {
-          weight: 800, size: 12, minSize: 9.5, color: inkMuted, rightColor: inkMain, dots: true, lineH: 14
-        });
-
-        if (allDone) {
-          ops.push({ k: 'stamp', y: y - 34, text: 'ERLEDIGT', color: inkRed, rot: -0.18, centered: false });
-        }
+        y += 6; ops.push({ k: 'dashed', y, color: ruleCol }); y += 15;
+        pushLR('ZEIT', formatStopwatchHMS(getLiveElapsedMs(bon)), { weight: 800, size: 12, minSize: 9.5, color: inkMuted, rightColor: inkMain, dots: true, lineH: 14 });
+        if (allDone) ops.push({ k: 'stamp', y: y - 34, text: 'ERLEDIGT', color: inkRed, rot: -0.18, centered: false });
       }
 
-      // 4) Bottom Oldschool Code-128 Barcode + Single-Line Footer
-      const tseDividerY = y + 6;
-      const bcTopY = tseDividerY + 12;
-      const bcH = 38;
-      const metaY = bcTopY + bcH + 14;
-      const paperH = metaY + 12;
-      const toothH = 7;
-
+      // 2) Canvas Setup & Sawtooth Paper
+      const tseDividerY = y + 6, bcTopY = tseDividerY + 12, bcH = 38, metaY = bcTopY + bcH + 14;
+      const paperH = metaY + 12, toothH = 7, ox = padOuter, oy = padOuter + toothH;
       const canvas = document.createElement('canvas');
       canvas.width = (paperW + padOuter * 2) * scale;
       canvas.height = (paperH + padOuter * 2 + toothH * 2) * scale;
       const ctx = canvas.getContext('2d');
       ctx.scale(scale, scale);
-
       ctx.fillStyle = '#181a1f';
       ctx.fillRect(0, 0, canvas.width / scale, canvas.height / scale);
 
-      const ox = padOuter;
-      const oy = padOuter + toothH;
+      const drawText = (text, x, py, font, color, align = 'left') => {
+        ctx.font = font; ctx.fillStyle = color; ctx.textAlign = align;
+        ctx.fillText(text, x, py);
+        ctx.textAlign = 'left';
+      };
+      const drawRule = (x0, x1, py, color, dash = null, lw = 1, dbl = false) => {
+        ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = lw;
+        if (dash) ctx.setLineDash(dash);
+        ctx.beginPath(); ctx.moveTo(x0, py); ctx.lineTo(x1, py);
+        if (dbl) { ctx.moveTo(x0, py + 3.5); ctx.lineTo(x1, py + 3.5); }
+        ctx.stroke(); ctx.restore();
+      };
 
-      // Sawtooth paper path
+      // Sawtooth paper card
       ctx.save();
-      ctx.shadowColor = 'rgba(0,0,0,0.52)';
-      ctx.shadowBlur = 18;
-      ctx.shadowOffsetY = 8;
-
+      ctx.shadowColor = 'rgba(0,0,0,0.52)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 8;
       ctx.beginPath();
-      const teeth = 29;
-      const tw = paperW / teeth;
+      const teeth = 29, tw = paperW / teeth;
       ctx.moveTo(ox, oy);
-      for (let i = 0; i < teeth; i++) {
-        ctx.lineTo(ox + (i + 0.5) * tw, oy - toothH);
-        ctx.lineTo(ox + (i + 1) * tw, oy);
-      }
+      for (let i = 0; i < teeth; i++) { ctx.lineTo(ox + (i + 0.5) * tw, oy - toothH); ctx.lineTo(ox + (i + 1) * tw, oy); }
       ctx.lineTo(ox + paperW, oy + paperH);
-      for (let i = teeth; i > 0; i--) {
-        ctx.lineTo(ox + (i - 0.5) * tw, oy + paperH + toothH);
-        ctx.lineTo(ox + (i - 1) * tw, oy + paperH);
-      }
+      for (let i = teeth; i > 0; i--) { ctx.lineTo(ox + (i - 0.5) * tw, oy + paperH + toothH); ctx.lineTo(ox + (i - 1) * tw, oy + paperH); }
       ctx.closePath();
-
       const grad = ctx.createLinearGradient(0, oy, 0, oy + paperH);
-      if (isSummary) {
-        grad.addColorStop(0, '#faf2df');
-        grad.addColorStop(0.5, '#f6ecd4');
-        grad.addColorStop(1, '#ebd9b4');
-      } else if (isCalc) {
-        grad.addColorStop(0, '#f8f7f2');
-        grad.addColorStop(1, '#e8e5dc');
-      } else {
-        grad.addColorStop(0, '#f7f4ec');
-        grad.addColorStop(1, '#eeeae0');
-      }
-      ctx.fillStyle = grad;
-      ctx.fill();
+      const stops = isSummary ? [[0, '#faf2df'], [0.5, '#f6ecd4'], [1, '#ebd9b4']]
+        : isCalc ? [[0, '#f8f7f2'], [1, '#e8e5dc']] : [[0, '#f7f4ec'], [1, '#eeeae0']];
+      stops.forEach(([p, c]) => grad.addColorStop(p, c));
+      ctx.fillStyle = grad; ctx.fill();
       ctx.restore();
 
-      // Draw content ops
+      // 3) Draw content ops
       ctx.textBaseline = 'alphabetic';
       ops.forEach(op => {
         const py = oy + op.y;
-        if (op.k === 'center') {
-          ctx.font = op.font;
-          ctx.fillStyle = op.color;
-          ctx.textAlign = 'center';
-          ctx.fillText(op.text, ox + paperW / 2, py);
-          ctx.textAlign = 'left';
-        } else if (op.k === 'left') {
-          ctx.font = op.font;
-          ctx.fillStyle = op.color;
-          ctx.textAlign = 'left';
-          ctx.fillText(op.text, ox + padX + (op.xOff || 0), py);
-        } else if (op.k === 'right') {
-          ctx.font = op.font;
-          ctx.fillStyle = op.color;
-          ctx.textAlign = 'right';
-          ctx.fillText(op.text, ox + paperW - padX, py);
-          ctx.textAlign = 'left';
-        } else if (op.k === 'lr') {
-          ctx.font = op.font;
-          ctx.fillStyle = op.color;
-          ctx.textAlign = 'left';
-          ctx.fillText(op.left, ox + padX, py);
+        if (op.k === 'center') drawText(op.text, ox + paperW / 2, py, op.font, op.color, 'center');
+        else if (op.k === 'left') drawText(op.text, ox + padX + (op.xOff || 0), py, op.font, op.color);
+        else if (op.k === 'right') drawText(op.text, ox + paperW - padX, py, op.font, op.color, 'right');
+        else if (op.k === 'lr') {
+          drawText(op.left, ox + padX, py, op.font, op.color);
           const lw = op.left ? ctx.measureText(op.left).width : 0;
-
-          ctx.font = op.rightFont || op.font;
-          ctx.fillStyle = op.rightColor || op.color;
-          ctx.textAlign = 'right';
-          ctx.fillText(op.right, ox + paperW - padX, py);
+          drawText(op.right, ox + paperW - padX, py, op.rightFont || op.font, op.rightColor || op.color, 'right');
           const rw = op.right ? ctx.measureText(op.right).width : 0;
-          ctx.textAlign = 'left';
-
-          if (op.dots && op.left && op.right && lw + rw + 14 < innerW) {
-            ctx.save();
-            ctx.strokeStyle = ruleCol;
-            ctx.setLineDash([1.5, 3]);
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(ox + padX + lw + 5, py - 2);
-            ctx.lineTo(ox + paperW - padX - rw - 5, py - 2);
-            ctx.stroke();
-            ctx.restore();
-          }
-        } else if (op.k === 'dashed') {
-          ctx.save();
-          ctx.strokeStyle = op.color;
-          ctx.setLineDash([4, 3]);
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(ox + padX, py);
-          ctx.lineTo(ox + paperW - padX, py);
-          ctx.stroke();
-          ctx.restore();
-        } else if (op.k === 'doubleRule') {
-          ctx.save();
-          ctx.strokeStyle = op.color;
-          ctx.lineWidth = 1.2;
-          ctx.beginPath();
-          ctx.moveTo(ox + padX, py);
-          ctx.lineTo(ox + paperW - padX, py);
-          ctx.moveTo(ox + padX, py + 3.5);
-          ctx.lineTo(ox + paperW - padX, py + 3.5);
-          ctx.stroke();
-          ctx.restore();
-        } else if (op.k === 'badge') {
-          ctx.save();
-          ctx.font = `800 9.5px ${fontMono}`;
-          const bw = ctx.measureText(op.text).width + 12;
-          ctx.strokeStyle = 'rgba(30,31,34,0.38)';
-          ctx.lineWidth = 1;
-          ctx.strokeRect(ox + padX, py - 11, bw, 15);
-          ctx.fillStyle = '#3a3934';
-          ctx.fillText(op.text, ox + padX + 6, py);
-          ctx.restore();
+          if (op.dots && op.left && op.right && lw + rw + 14 < innerW) drawRule(ox + padX + lw + 5, ox + paperW - padX - rw - 5, py - 2, ruleCol, [1.5, 3]);
+        } else if (op.k === 'dashed') drawRule(ox + padX, ox + paperW - padX, py, op.color, [4, 3]);
+        else if (op.k === 'doubleRule') drawRule(ox + padX, ox + paperW - padX, py, op.color, null, 1.2, true);
+        else if (op.k === 'badge') {
+          ctx.save(); ctx.font = `800 9.5px ${fontMono}`;
+          ctx.strokeStyle = 'rgba(30,31,34,0.38)'; ctx.lineWidth = 1;
+          ctx.strokeRect(ox + padX, py - 11, ctx.measureText(op.text).width + 12, 15);
+          ctx.fillStyle = '#3a3934'; ctx.fillText(op.text, ox + padX + 6, py); ctx.restore();
         } else if (op.k === 'kpi') {
           ctx.save();
-          ctx.fillStyle = 'rgba(140, 98, 34, 0.09)';
-          ctx.strokeStyle = 'rgba(140, 98, 34, 0.28)';
-          ctx.lineWidth = 1;
-          ctx.fillRect(ox + padX, py - 10, innerW, 38);
-          ctx.strokeRect(ox + padX, py - 10, innerW, 38);
-          const colW = innerW / 3;
+          ctx.fillStyle = 'rgba(140, 98, 34, 0.09)'; ctx.strokeStyle = 'rgba(140, 98, 34, 0.28)'; ctx.lineWidth = 1;
+          ctx.fillRect(ox + padX, py - 10, innerW, 38); ctx.strokeRect(ox + padX, py - 10, innerW, 38);
           op.items.forEach(([lbl, val], idx) => {
-            const cx = ox + padX + colW * (idx + 0.5);
-            ctx.textAlign = 'center';
-            ctx.font = `700 8.5px ${fontMono}`;
-            ctx.fillStyle = '#7c5c2a';
-            ctx.fillText(lbl, cx, py + 4);
-            ctx.font = `900 12.5px ${fontMono}`;
-            ctx.fillStyle = idx === 2 ? '#7a4b09' : '#2f210b';
-            ctx.fillText(val, cx, py + 21);
+            const cx = ox + padX + (innerW / 3) * (idx + 0.5);
+            drawText(lbl, cx, py + 4, `700 8.5px ${fontMono}`, '#7c5c2a', 'center');
+            drawText(val, cx, py + 21, `900 12.5px ${fontMono}`, idx === 2 ? '#7a4b09' : '#2f210b', 'center');
           });
-          ctx.textAlign = 'left';
           ctx.restore();
         } else if (op.k === 'todo') {
           const bx = ox + padX;
           if (op.showBox) {
-            ctx.save();
-            ctx.strokeStyle = '#3f3d37';
-            ctx.lineWidth = 1.4;
+            ctx.save(); ctx.strokeStyle = '#3f3d37'; ctx.lineWidth = 1.4;
             ctx.strokeRect(bx, py - 10, 11, 11);
             if (op.done) {
-              ctx.fillStyle = 'rgba(30,31,34,0.1)';
-              ctx.fillRect(bx, py - 10, 11, 11);
-              ctx.font = `800 9.5px ${fontMono}`;
-              ctx.fillStyle = '#1c1e22';
-              ctx.fillText('✓', bx + 2, py - 1);
+              ctx.fillStyle = 'rgba(30,31,34,0.1)'; ctx.fillRect(bx, py - 10, 11, 11);
+              drawText('✓', bx + 2, py - 1, `800 9.5px ${fontMono}`, '#1c1e22');
             }
             ctx.restore();
           }
-          ctx.font = op.font;
-          ctx.fillStyle = op.done ? '#7c786f' : inkMain;
-          ctx.fillText(op.text, bx + 18, py);
-          if (op.done) {
-            const twText = ctx.measureText(op.text).width;
-            drawCanvasTodoStrike(ctx, bx + 16, py - 4.2, twText + 4, op.todoId, op.lineIdx);
-          }
+          drawText(op.text, bx + 18, py, op.font, op.done ? '#7c786f' : inkMain);
+          if (op.done) drawCanvasTodoStrike(ctx, bx + 16, py - 4.2, ctx.measureText(op.text).width + 4, op.todoId, op.lineIdx);
         } else if (op.k === 'stamp') {
-          ctx.save();
-          ctx.font = `900 11.5px ${fontMono}`;
+          ctx.save(); ctx.font = `900 11.5px ${fontMono}`;
           const sw = ctx.measureText(op.text).width + 18;
-          const cx = op.centered ? (ox + paperW / 2) : (ox + paperW - padX - sw / 2 - 4);
-          ctx.translate(cx, py);
+          ctx.translate(op.centered ? ox + paperW / 2 : ox + paperW - padX - sw / 2 - 4, py);
           ctx.rotate(op.rot);
-          ctx.strokeStyle = op.color;
-          ctx.lineWidth = 2.2;
-          ctx.strokeRect(-sw / 2, -11, sw, 22);
-          ctx.fillStyle = op.color;
-          ctx.textAlign = 'center';
-          ctx.fillText(op.text, 0, 4);
+          ctx.strokeStyle = op.color; ctx.lineWidth = 2.2; ctx.strokeRect(-sw / 2, -11, sw, 22);
+          drawText(op.text, 0, 4, `900 11.5px ${fontMono}`, op.color, 'center');
           ctx.restore();
         }
       });
 
-      // Draw Oldschool Code-128 Barcode Footer divider
-      ctx.save();
-      ctx.strokeStyle = ruleCol;
-      ctx.setLineDash([4, 3]);
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(ox + padX, oy + tseDividerY);
-      ctx.lineTo(ox + paperW - padX, oy + tseDividerY);
-      ctx.stroke();
-      ctx.restore();
-
-      // Direct thermal-ink Code-128 barcode printed straight onto receipt paper (no white box)
-      const bcX = ox + padX;
-      const bcY = oy + bcTopY;
-      ctx.save();
-      const bcWidths = CODE128.encodeWidths(getBonBarcodeText(bon));
-      const bcQuiet = 6;
+      // 4) Bottom Code-128 Barcode + Metadata Footer
+      drawRule(ox + padX, ox + paperW - padX, oy + tseDividerY, ruleCol, [4, 3]);
+      const bcWidths = CODE128.encodeWidths(getBonBarcodeText(bon)), bcQuiet = 6;
       let bcTotalMod = bcQuiet * 2;
       for (let i = 0; i < bcWidths.length; i++) bcTotalMod += Number(bcWidths[i]);
       const modW = innerW / bcTotalMod;
-      let mxPos = bcX + bcQuiet * modW;
+      let mxPos = ox + padX + bcQuiet * modW;
       ctx.fillStyle = isSummary ? '#2f210b' : '#1b1d20';
       for (let i = 0; i < bcWidths.length; i++) {
         const mw = Number(bcWidths[i]) * modW;
-        if ((i & 1) === 0) {
-          ctx.fillRect(mxPos, bcY + 3, Math.max(0.6, mw), bcH - 6);
-        }
+        if ((i & 1) === 0) ctx.fillRect(mxPos, oy + bcTopY + 3, Math.max(0.6, mw), bcH - 6);
         mxPos += mw;
       }
-      ctx.restore();
-
-      // Compact single-line oldschool receipt metadata
       const metaLine = `#${String(bon.num).padStart(4, '0')} · ${formatDateShortDE(bon.createdAt)} · ${formatTimeHM(bon.createdAt)} · TSE OK`;
-      ctx.save();
-      ctx.font = `700 8.8px ${fontMono}`;
-      ctx.fillStyle = isSummary ? '#6b4e1e' : inkMuted;
-      ctx.textAlign = 'center';
-      ctx.fillText(metaLine, ox + paperW / 2, oy + metaY);
-      ctx.restore();
+      drawText(metaLine, ox + paperW / 2, oy + metaY, `700 8.8px ${fontMono}`, isSummary ? '#6b4e1e' : inkMuted, 'center');
 
-      canvas.toBlob(blob => {
-        if (blob) resolve(blob);
-        else reject(new Error('PNG export failed'));
-      }, 'image/png');
+      canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('PNG export failed')), 'image/png');
     });
   }
 
@@ -9941,7 +9094,7 @@
     return `bon-${String(bon.num).padStart(4, '0')}-${slug}.png`;
   }
 
-  expCopyImgBtn.addEventListener('click', async () => {
+  $('exp-copy-img').addEventListener('click', async () => {
     const bon = state.bons.find(b => b.id === exportTargetBonId);
     closeBonExportMenu();
     if (!bon) return;
@@ -9965,7 +9118,7 @@
     }
   });
 
-  expSaveImgBtn.addEventListener('click', async () => {
+  $('exp-save-img').addEventListener('click', async () => {
     const bon = state.bons.find(b => b.id === exportTargetBonId);
     closeBonExportMenu();
     if (!bon) return;
@@ -9978,24 +9131,15 @@
     }
   });
 
-  expCopyTxtBtn.addEventListener('click', async () => {
+  $('exp-copy-txt').addEventListener('click', async () => {
     const bon = state.bons.find(b => b.id === exportTargetBonId);
     closeBonExportMenu();
     if (!bon) return;
-    const text = formatBonAsPlainText(bon);
     try {
-      await navigator.clipboard.writeText(text);
+      await navigator.clipboard.writeText(formatBonAsPlainText(bon));
       showGlobalToast('Text in Zwischenablage kopiert');
     } catch (_) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); } catch (__) {}
-      ta.remove();
-      showGlobalToast('Text kopiert');
+      showGlobalToast('Kopieren fehlgeschlagen');
     }
   });
 
@@ -10034,14 +9178,11 @@
   });
 
   window.addEventListener('pointerdown', e => {
-    if (bonExportMenu.classList.contains('open') && !e.target.closest('#bon-export-menu') && !e.target.closest('[data-export-bon]') && !e.target.closest('[data-arch-exp-id]')) {
-      closeBonExportMenu();
-    }
+    if (bonExportMenu.classList.contains('open') && !e.target.closest('#bon-export-menu, [data-export-bon], [data-arch-exp-id]')) closeBonExportMenu();
+    if (hudMenuWrap.classList.contains('open') && !e.target.closest('#hud-menu-wrap')) closeHudMenu();
   });
 
-  /* =========================================================
-     SPIKE ARCHIVE & TAGESFAZIT ANALYTICS (EXACT STOPWATCH TIMES)
-     ========================================================= */
+  /* === SPIKE ARCHIVE & TAGESFAZIT ANALYTICS (EXACT STOPWATCH TIMES) === */
   let armedCleanBtn = null;
   let armedCleanTimer = null;
 
@@ -10094,7 +9235,7 @@
     const week1Mon = new Date(yearStart);
     week1Mon.setDate(yearStart.getDate() - ysDayIdx);
     const kw = 1 + Math.round((mon - week1Mon) / (7 * 86400000));
-    return { startISO: toISODate(mon), endISO: toISODate(sun), kw, year: thu.getFullYear() };
+    return { startISO: toISODate(mon), endISO: toISODate(sun), kw };
   }
 
   function getAllSpikedDatesSorted() {
@@ -10194,18 +9335,9 @@
     let shownBons;
     let statBons;
     if (isSearching) {
-      shownBons = state.bons.filter(b => {
-        if (b.location !== 'spike') return false;
-        const hay = [b.title || '', `#${String(b.num).padStart(4, '0')}`, formatDE(getBonSpikeISO(b))];
-        (b.todos || []).forEach(t => hay.push(t.text || ''));
-        if (b.calcData && Array.isArray(b.calcData.lines)) {
-          b.calcData.lines.forEach(l => {
-            if (l.note) hay.push(l.note);
-            if (l.valText) hay.push(l.valText);
-          });
-        }
-        return hay.join(' ').toLowerCase().includes(q);
-      }).sort((a, b) => getBonSpikeISO(b).localeCompare(getBonSpikeISO(a)) || ((b.createdAt || 0) - (a.createdAt || 0)));
+      shownBons = state.bons
+        .filter(b => b.location === 'spike' && bonMatchesQuery(b, q, formatDE(getBonSpikeISO(b))))
+        .sort((a, b) => getBonSpikeISO(b).localeCompare(getBonSpikeISO(a)) || ((b.createdAt || 0) - (a.createdAt || 0)));
       statBons = shownBons.filter(b => b.type !== 'summary' && b.type !== 'calc');
     } else {
       shownBons = getAllSpikedBonsForDate(isoDate);
@@ -10219,9 +9351,9 @@
       totalSec += getBonEffectiveSeconds(b);
     });
 
-    archStatBons.textContent = isSearching ? shownBons.length : statBons.length;
-    archStatTodos.textContent = doneTodos;
-    archStatTime.textContent = formatDurationSec(totalSec);
+    $('arch-stat-bons').textContent = isSearching ? shownBons.length : statBons.length;
+    $('arch-stat-todos').textContent = doneTodos;
+    $('arch-stat-time').textContent = formatDurationSec(totalSec);
 
     const dayWorkBons = getWorkBonsForDate(isoDate);
     archPrintBtn.disabled = dayWorkBons.length === 0;
@@ -10355,51 +9487,53 @@
     renderArchiveForDate(archDateInput.value);
   }
 
-  function computeSummaryTopBlocks(timedBlocks, totalSeconds) {
-    timedBlocks.sort((a, b) => b.durationSec - a.durationSec);
-    const maxBlock = timedBlocks[0] || { title: '—', durationSec: 0 };
-    const topBlocks = timedBlocks.slice(0, 3).map(tb => ({
-      title: tb.title,
-      durationSec: tb.durationSec,
-      pct: totalSeconds > 0 ? Math.round((tb.durationSec / totalSeconds) * 100) : 0
-    }));
-    return { maxBlock, topBlocks };
-  }
-
-  function printDailySummary(isoDate) {
-    const workBons = getWorkBonsForDate(isoDate);
+  function printSummary(isoDate, period = 'day') {
+    const isWeek = period === 'week';
+    const wk = isWeek ? getISOWeekBounds(isoDate) : null;
+    const workBons = isWeek ? getWorkBonsForRange(wk.startISO, wk.endISO) : getWorkBonsForDate(isoDate);
     if (!workBons.length) return;
 
-    let totalSeconds = 0;
-    let doneTodoCount = 0;
+    let totalSeconds = 0, doneTodoCount = 0;
     const timedBlocks = [];
-
-    const entries = workBons.map(b => {
+    const buildEntry = b => {
       const durSec = getBonEffectiveSeconds(b);
       totalSeconds += durSec;
       const doneTodos = (b.todos || []).filter(t => t.done).map(t => t.text);
       doneTodoCount += doneTodos.length;
       if (durSec > 0) timedBlocks.push({ title: b.title, durationSec: durSec });
       return { title: b.title, durationSec: durSec, doneTodos };
-    });
+    };
 
-    const { maxBlock, topBlocks } = computeSummaryTopBlocks(timedBlocks, totalSeconds);
-    const avgSeconds = timedBlocks.length ? Math.round(totalSeconds / timedBlocks.length) : 0;
+    let entries, dayGroups;
+    if (isWeek) {
+      const byDate = new Map();
+      workBons.forEach(b => { const d = getBonSpikeISO(b); (byDate.get(d) || byDate.set(d, []).get(d)).push(b); });
+      dayGroups = Array.from(byDate.keys()).sort().map(dISO => {
+        const dt = new Date(dISO + 'T12:00:00');
+        const list = byDate.get(dISO).map(buildEntry);
+        return { date: dISO, dayLabel: `${WEEKDAY_SHORT_DE[dt.getDay()]} ${formatDE(dISO).slice(0, 6)}`, totalSec: list.reduce((s, e) => s + e.durationSec, 0), entries: list };
+      });
+    } else {
+      entries = workBons.map(buildEntry);
+    }
+
+    timedBlocks.sort((a, b) => b.durationSec - a.durationSec);
+    const maxBlock = timedBlocks[0] || { title: '—', durationSec: 0 };
+    const topBlocks = timedBlocks.slice(0, 3).map(tb => ({
+      title: tb.title, durationSec: tb.durationSec,
+      pct: totalSeconds > 0 ? Math.round((tb.durationSec / totalSeconds) * 100) : 0
+    }));
 
     const summaryBon = createBon({
       type: 'summary',
-      title: `Tagesfazit ${formatDE(isoDate)}`,
+      title: isWeek ? `Wochenfazit KW ${wk.kw} (${formatDE(wk.startISO).slice(0, 6)}–${formatDE(wk.endISO)})` : `Tagesfazit ${formatDE(isoDate)}`,
       durationMin: totalSeconds ? Math.round(totalSeconds / 60) : null,
       summaryData: {
-        date: isoDate,
-        bonCount: workBons.length,
-        doneTodoCount,
-        totalSeconds,
-        avgSeconds,
-        maxBlockTitle: maxBlock.title,
-        maxBlockSec: maxBlock.durationSec,
-        topBlocks,
-        entries
+        date: isoDate, bonCount: workBons.length, doneTodoCount, totalSeconds,
+        maxBlockTitle: maxBlock.title, maxBlockSec: maxBlock.durationSec, topBlocks,
+        ...(isWeek
+          ? { period: 'week', kw: wk.kw, startDate: wk.startISO, endDate: wk.endISO, avgPerDaySec: dayGroups.length ? Math.round(totalSeconds / dayGroups.length) : 0, dayGroups }
+          : { avgSeconds: timedBlocks.length ? Math.round(totalSeconds / timedBlocks.length) : 0, entries })
       }
     });
 
@@ -10408,105 +9542,16 @@
     startPrintingBon(summaryBon);
   }
 
-  function printWeeklySummary(isoDate) {
-    const wk = getISOWeekBounds(isoDate);
-    const workBons = getWorkBonsForRange(wk.startISO, wk.endISO);
-    if (!workBons.length) return;
-
-    let totalSeconds = 0;
-    let doneTodoCount = 0;
-    const timedBlocks = [];
-    const byDate = new Map();
-
-    workBons.forEach(b => {
-      const dISO = getBonSpikeISO(b);
-      if (!byDate.has(dISO)) byDate.set(dISO, []);
-      byDate.get(dISO).push(b);
-    });
-
-    const dayGroups = Array.from(byDate.keys()).sort().map(dISO => {
-      const dt = new Date(dISO + 'T12:00:00');
-      const dayLabel = `${WEEKDAY_SHORT_DE[dt.getDay()]} ${formatDE(dISO).slice(0, 6)}`;
-      let daySec = 0;
-      const entries = byDate.get(dISO).map(b => {
-        const durSec = getBonEffectiveSeconds(b);
-        daySec += durSec;
-        totalSeconds += durSec;
-        const doneTodos = (b.todos || []).filter(t => t.done).map(t => t.text);
-        doneTodoCount += doneTodos.length;
-        if (durSec > 0) timedBlocks.push({ title: b.title, durationSec: durSec });
-        return { title: b.title, durationSec: durSec, doneTodos };
-      });
-      return { date: dISO, dayLabel, totalSec: daySec, entries };
-    });
-
-    const { maxBlock, topBlocks } = computeSummaryTopBlocks(timedBlocks, totalSeconds);
-    const avgPerDaySec = dayGroups.length ? Math.round(totalSeconds / dayGroups.length) : 0;
-
-    const weeklyBon = createBon({
-      type: 'summary',
-      title: `Wochenfazit KW ${wk.kw} (${formatDE(wk.startISO).slice(0, 6)}–${formatDE(wk.endISO)})`,
-      durationMin: totalSeconds ? Math.round(totalSeconds / 60) : null,
-      summaryData: {
-        period: 'week',
-        kw: wk.kw,
-        startDate: wk.startISO,
-        endDate: wk.endISO,
-        date: isoDate,
-        bonCount: workBons.length,
-        doneTodoCount,
-        totalSeconds,
-        avgPerDaySec,
-        maxBlockTitle: maxBlock.title,
-        maxBlockSec: maxBlock.durationSec,
-        topBlocks,
-        dayGroups
-      }
-    });
-
-    saveState();
-    closeArchiveModal();
-    startPrintingBon(weeklyBon);
-  }
-
   spikeZone.addEventListener('click', () => openArchiveModal(toISODate(new Date())));
-  archCloseBtn.addEventListener('click', closeArchiveModal);
-  archiveModal.addEventListener('click', e => {
-    if (e.target === archiveModal) closeArchiveModal();
-  });
+  bindModal(archiveModal, 'arch-close', closeArchiveModal);
   archJumpPrevBtn.addEventListener('click', () => jumpArchiveDate(-1));
-  archPrevBtn.addEventListener('click', () => shiftArchiveDate(-1));
-  archNextBtn.addEventListener('click', () => shiftArchiveDate(1));
+  $('arch-prev').addEventListener('click', () => shiftArchiveDate(-1));
+  $('arch-next').addEventListener('click', () => shiftArchiveDate(1));
   archJumpNextBtn.addEventListener('click', () => jumpArchiveDate(1));
   archDateInput.addEventListener('change', () => renderArchiveForDate(archDateInput.value));
-  archSearchInput.addEventListener('input', () => {
-    archSearchQuery = archSearchInput.value;
-    archSearchClear.classList.toggle('show', archSearchQuery.length > 0);
-    renderArchiveForDate(archDateInput.value);
-  });
-  archSearchInput.addEventListener('keydown', e => {
-    if (e.key === 'Escape') {
-      e.preventDefault();
-      if (archSearchInput.value) {
-        archSearchQuery = '';
-        archSearchInput.value = '';
-        archSearchClear.classList.remove('show');
-        renderArchiveForDate(archDateInput.value);
-      } else {
-        archSearchInput.blur();
-        closeArchiveModal();
-      }
-    }
-  });
-  archSearchClear.addEventListener('click', () => {
-    archSearchQuery = '';
-    archSearchInput.value = '';
-    archSearchClear.classList.remove('show');
-    archSearchInput.focus();
-    renderArchiveForDate(archDateInput.value);
-  });
-  archPrintBtn.addEventListener('click', () => printDailySummary(archDateInput.value));
-  archPrintWeekBtn.addEventListener('click', () => printWeeklySummary(archDateInput.value));
+  bindSearchInput(archSearchInput, archSearchClear, v => { archSearchQuery = v; }, () => renderArchiveForDate(archDateInput.value), closeArchiveModal);
+  archPrintBtn.addEventListener('click', () => printSummary(archDateInput.value, 'day'));
+  archPrintWeekBtn.addEventListener('click', () => printSummary(archDateInput.value, 'week'));
 
   function bindBulkCleanup(btn, getMatchesFn, labelFn) {
     btn.addEventListener('click', () => {
@@ -10535,10 +9580,24 @@
   bindBulkCleanup(archClean30Btn, () => getSpikedOlderThanDays(30), n => `${n} Bon${n === 1 ? '' : 's'} (> 30 Tage) gelöscht`);
   bindBulkCleanup(archCleanDayBtn, d => getAllSpikedBonsForDate(d), n => `${n} Bon${n === 1 ? '' : 's'} vom Tag gelöscht`);
 
-  /* =========================================================
-     BACKUP MODAL INTERACTIONS (JSON EXPORT/IMPORT + AUTO-SAVE FILE)
-     ========================================================= */
+  /* === BACKUP MODAL INTERACTIONS (JSON EXPORT/IMPORT + AUTO-SAVE FILE) === */
+  function setHudMenuOpen(open) {
+    hudMenuWrap.classList.toggle('open', !!open);
+    hudMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    $('corner-controls').setAttribute('aria-hidden', open ? 'false' : 'true');
+  }
+
+  function closeHudMenu() {
+    setHudMenuOpen(false);
+  }
+
+  hudMenuBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    setHudMenuOpen(!hudMenuWrap.classList.contains('open'));
+  });
+
   function openBackupModal() {
+    closeHudMenu();
     syncBackupUI();
     backupModal.classList.add('open');
   }
@@ -10548,10 +9607,7 @@
   }
 
   backupBtn.addEventListener('click', openBackupModal);
-  backupCloseBtn.addEventListener('click', closeBackupModal);
-  backupModal.addEventListener('click', e => {
-    if (e.target === backupModal) closeBackupModal();
-  });
+  bindModal(backupModal, 'backup-close', closeBackupModal);
 
   fsCreateBtn.addEventListener('click', async () => {
     if (!supportsFS) return;
@@ -10600,7 +9656,7 @@
     syncBackupUI();
   });
 
-  jsonExportBtn.addEventListener('click', () => {
+  $('json-export-btn').addEventListener('click', () => {
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -10613,7 +9669,7 @@
     flashBackupToast('Backup heruntergeladen');
   });
 
-  jsonImportBtn.addEventListener('click', () => {
+  $('json-import-btn').addEventListener('click', () => {
     jsonImportInput.value = '';
     jsonImportInput.click();
   });
@@ -10635,9 +9691,7 @@
     }
   });
 
-  /* =========================================================
-     MACOS DESKTOP NOTIFICATIONS & DOCK ICON BADGE (DESK ONLY)
-     ========================================================= */
+  /* === MACOS DESKTOP NOTIFICATIONS & DOCK ICON BADGE (DESK ONLY) === */
   const supportsNotifications = typeof window.Notification === 'function';
   const supportsAppBadge = typeof navigator.setAppBadge === 'function';
 
@@ -10832,11 +9886,11 @@
     toggleBannerNotify.classList.toggle('on', !!cfg.enabled);
 
     // Schedule box
-    notifyScheduleBox.classList.toggle('dimmed', !cfg.enabled);
+    $('notify-schedule-box').classList.toggle('dimmed', !cfg.enabled);
     modeTimesBtn.classList.toggle('active', cfg.mode === 'times');
     modeIntervalBtn.classList.toggle('active', cfg.mode === 'interval');
-    notifyTimesPanel.style.display = cfg.mode === 'times' ? 'block' : 'none';
-    notifyIntervalPanel.style.display = cfg.mode === 'interval' ? 'block' : 'none';
+    $('notify-times-panel').style.display = cfg.mode === 'times' ? 'block' : 'none';
+    $('notify-interval-panel').style.display = cfg.mode === 'interval' ? 'block' : 'none';
 
     // Render fixed time chips
     if (!cfg.times.length) {
@@ -10865,6 +9919,7 @@
   }
 
   function openNotifyModal() {
+    closeHudMenu();
     notifyToast.textContent = '';
     syncNotifyUI();
     notifyModal.classList.add('open');
@@ -10874,11 +9929,8 @@
     notifyModal.classList.remove('open');
   }
 
-  notifyBtn.addEventListener('click', openNotifyModal);
-  notifyCloseBtn.addEventListener('click', closeNotifyModal);
-  notifyModal.addEventListener('click', e => {
-    if (e.target === notifyModal) closeNotifyModal();
-  });
+  $('notify-btn').addEventListener('click', openNotifyModal);
+  bindModal(notifyModal, 'notify-close', closeNotifyModal);
 
   notifyActionBtn.addEventListener('click', async () => {
     const perm = getNotificationPermission();
@@ -10957,8 +10009,8 @@
     syncNotifyUI();
   });
 
-  notifyAddTimeBtn.addEventListener('click', () => {
-    const val = (notifyNewTime.value || '').trim();
+  $('notify-add-time-btn').addEventListener('click', () => {
+    const val = ($('notify-new-time').value || '').trim();
     if (!/^\d{2}:\d{2}$/.test(val)) return;
     if (!state.notify.times.includes(val)) {
       state.notify.times.push(val);
@@ -11026,9 +10078,7 @@
     }, 120);
   });
 
-  /* =========================================================
-     PROCEDURAL 3D BUMP-MAPPED DESK SURFACES (GRAPHIT · WOLLFILZ · DUNKELHOLZ)
-     ========================================================= */
+  /* === PROCEDURAL 3D BUMP-MAPPED DESK SURFACES (GRAPHIT · WOLLFILZ · DUNKELHOLZ) === */
   const deskTextureCache = {};
 
   function makePRNG(seed) {
@@ -11056,51 +10106,34 @@
     return p;
   }
 
+  function bilerp(a, b, c, d, fx, fy) {
+    const ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy);
+    return (a + (b - a) * ux) + ((c + (d - c) * ux) - (a + (b - a) * ux)) * uy;
+  }
+
   function fastNoise2D(x, y, perm) {
-    const ix = Math.floor(x);
-    const iy = Math.floor(y);
-    const fx = x - ix;
-    const fy = y - iy;
-    const ux = fx * fx * (3 - 2 * fx);
-    const uy = fy * fy * (3 - 2 * fy);
-    const X = ix & 255;
-    const Y = iy & 255;
-    const a = perm[perm[X] + Y];
-    const b = perm[perm[(X + 1) & 255] + Y];
-    const c = perm[perm[X] + ((Y + 1) & 255)];
-    const d = perm[perm[(X + 1) & 255] + ((Y + 1) & 255)];
-    const ab = a + (b - a) * ux;
-    const cd = c + (d - c) * ux;
-    return (ab + (cd - ab) * uy) * 0.0039215686; // / 255
+    const ix = Math.floor(x), iy = Math.floor(y), X = ix & 255, Y = iy & 255;
+    const X1 = (X + 1) & 255, Y1 = (Y + 1) & 255;
+    return bilerp(perm[perm[X] + Y], perm[perm[X1] + Y], perm[perm[X] + Y1], perm[perm[X1] + Y1], x - ix, y - iy) * 0.0039215686;
   }
 
   function hashTile2D(ix, iy, px, py, seed) {
-    const x = ((ix % px) + px) % px;
-    const y = ((iy % py) + py) % py;
+    const x = ((ix % px) + px) % px, y = ((iy % py) + py) % py;
     let n = (Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(seed, 1442695041)) | 0;
     n = Math.imul(n ^ (n >>> 13), 1274126177);
     return ((n ^ (n >>> 16)) >>> 0) / 4294967296;
   }
 
   function tileValueNoise(x, y, px, py, seed) {
-    const ix = Math.floor(x);
-    const iy = Math.floor(y);
-    const fx = x - ix;
-    const fy = y - iy;
-    const ux = fx * fx * (3 - 2 * fx);
-    const uy = fy * fy * (3 - 2 * fy);
-    const a = hashTile2D(ix, iy, px, py, seed);
-    const b = hashTile2D(ix + 1, iy, px, py, seed);
-    const c = hashTile2D(ix, iy + 1, px, py, seed);
-    const d = hashTile2D(ix + 1, iy + 1, px, py, seed);
-    const ab = a + (b - a) * ux;
-    const cd = c + (d - c) * ux;
-    return ab + (cd - ab) * uy;
+    const ix = Math.floor(x), iy = Math.floor(y);
+    return bilerp(
+      hashTile2D(ix, iy, px, py, seed), hashTile2D(ix + 1, iy, px, py, seed),
+      hashTile2D(ix, iy + 1, px, py, seed), hashTile2D(ix + 1, iy + 1, px, py, seed),
+      x - ix, y - iy
+    );
   }
 
-  /* ---------------------------------------------------------
-     SURFACE 2: TACTILE 4MM MERINO WOOL FELT (512x512 BUMP-MAPPED)
-     --------------------------------------------------------- */
+  /* --- SURFACE 2: TACTILE 4MM MERINO WOOL FELT (512x512 BUMP-MAPPED) --- */
   function generateWoolFeltDataURL() {
     const W = 512, H = 512;
     const canvas = document.createElement('canvas');
@@ -11471,13 +10504,11 @@
     showGlobalToast(`Desk: ${DESK_THEME_META[next].label}`);
   });
 
-  /* =========================================================
-     SOUND MUTE & KEYBOARD SHORTCUTS
-     ========================================================= */
+  /* === SOUND MUTE & KEYBOARD SHORTCUTS === */
   function syncMuteUI() {
     muteBtn.classList.toggle('muted', state.muted);
-    muteIconOn.style.display = state.muted ? 'none' : 'block';
-    muteIconOff.style.display = state.muted ? 'block' : 'none';
+    $('mute-icon-on').style.display = state.muted ? 'none' : 'block';
+    $('mute-icon-off').style.display = state.muted ? 'block' : 'none';
   }
 
   muteBtn.addEventListener('click', () => {
@@ -11487,6 +10518,7 @@
   });
 
   function openInfoModal() {
+    closeHudMenu();
     closeBonExportMenu();
     infoModal.classList.add('open');
   }
@@ -11495,11 +10527,8 @@
     infoModal.classList.remove('open');
   }
 
-  infoBtn.addEventListener('click', openInfoModal);
-  infoCloseBtn.addEventListener('click', closeInfoModal);
-  infoModal.addEventListener('click', e => {
-    if (e.target === infoModal) closeInfoModal();
-  });
+  $('info-btn').addEventListener('click', openInfoModal);
+  bindModal(infoModal, 'info-close', closeInfoModal);
 
   function tidyDeskBons() {
     const deskBons = state.bons
@@ -11527,7 +10556,7 @@
 
     const counterVisible = deskPlanCounter && deskPlanCounter.classList.contains('visible');
     const counterRect = counterVisible ? deskPlanCounter.getBoundingClientRect() : null;
-    const controlsRect = !mobile && cornerControls ? cornerControls.getBoundingClientRect() : null;
+    const controlsRect = !mobile && hudMenuBtn ? hudMenuBtn.getBoundingClientRect() : null;
     const hudLeft = (controlsRect && counterRect)
       ? Math.min(controlsRect.left, counterRect.left)
       : (controlsRect ? controlsRect.left : (counterRect ? counterRect.left : Infinity));
@@ -11649,6 +10678,7 @@
         closeNotifyModal();
         closeInfoModal();
         closeTrayDeleteModal();
+        closeHudMenu();
         if (editingTrayId) commitTrayPlateEdit(true);
       }
       return;
@@ -11718,9 +10748,7 @@
     }
   });
 
-  /* =========================================================
-     BOOT
-     ========================================================= */
+  /* === BOOT === */
   loadState();
   syncDeskThemeUI();
   syncMuteUI();
