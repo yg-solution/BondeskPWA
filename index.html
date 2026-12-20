@@ -5520,7 +5520,9 @@
 
   function buildWireTrayMarkup(tray) {
     const key = tray.id;
-    const items = state.bons.filter(b => b.location === key);
+    const items = state.bons
+      .filter(b => b.location === key)
+      .sort((a, b) => (a.trayedAt || a.createdAt || 0) - (b.trayedAt || b.createdAt || 0));
     const isEditing = editingTrayId === key;
     const hasRunningTimer = items.some(b => !!b.timerStartedAt);
 
@@ -7384,6 +7386,7 @@
     const trayEl = trayEls.get(trayKey);
     if (!trayEl) {
       bon.location = trayKey;
+      bon.trayedAt = Date.now();
       saveState();
       wrapEl.remove();
       renderWireTrays();
@@ -7401,6 +7404,7 @@
     const curVisRect = (cardEl || wrapEl).getBoundingClientRect();
 
     bon.location = trayKey;
+    bon.trayedAt = Date.now();
     saveState();
 
     const bonW = wrapEl.offsetWidth || 232;
@@ -7757,7 +7761,7 @@
     });
 
     items = items.slice().sort((a, b) => {
-      const diff = (a.createdAt || 0) - (b.createdAt || 0);
+      const diff = (a.trayedAt || a.createdAt || 0) - (b.trayedAt || b.createdAt || 0);
       return trayFilter.sortOrder === 'oldest' ? diff : -diff;
     });
 
