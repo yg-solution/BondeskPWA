@@ -12,8 +12,6 @@
 <link rel="apple-touch-icon" href="./icon-192.png" />
 <style>
   :root {
-    --desk-bg-1: #23262b;
-    --desk-bg-2: #16181c;
     --desk-bg-3: #0e1013;
 
     --paper-bg: #f7f4ec;
@@ -61,9 +59,9 @@
     position: fixed;
     inset: 0;
     overflow: hidden;
-    background:
-      radial-gradient(ellipse 68% 58% at 24% 16%, rgba(255, 241, 218, 0.085) 0%, rgba(255, 241, 218, 0.02) 45%, transparent 72%),
-      radial-gradient(ellipse 90% 85% at 50% 45%, var(--desk-bg-1) 0%, var(--desk-bg-2) 60%, var(--desk-bg-3) 100%);
+    background-color: #131519;
+    background-image:
+      radial-gradient(ellipse 76% 88% at 50% -6%, rgba(255, 236, 206, 0.13) 0%, rgba(255, 236, 206, 0.045) 40%, transparent 86%);
   }
 
   #desk::before {
@@ -90,13 +88,9 @@
   /* Surface 2: Tactile 4mm Dark Slate Merino Wool Felt Desk Mat */
   #desk[data-theme="felt"] {
     background-color: #343840;
-    background-image:
-      radial-gradient(ellipse 70% 60% at 22% 15%, rgba(255, 247, 232, 0.13) 0%, rgba(255, 247, 232, 0.035) 45%, transparent 74%),
-      radial-gradient(ellipse 56% 48% at 76% 74%, rgba(255, 255, 255, 0.04) 0%, transparent 68%),
-      radial-gradient(ellipse 94% 90% at 50% 48%, rgba(0, 0, 0, 0) 38%, rgba(10, 12, 16, 0.60) 100%),
-      var(--desk-tex-felt);
-    background-repeat: no-repeat, no-repeat, no-repeat, repeat;
-    background-size: 100% 100%, 100% 100%, 100% 100%, 512px 512px;
+    background-image: var(--desk-tex-felt);
+    background-repeat: repeat;
+    background-size: 512px 512px;
   }
 
   #desk[data-theme="felt"]::before { opacity: 0; }
@@ -111,14 +105,10 @@
   /* Surface 3: Full-Width Brushed Charcoal / Smoked Oak Tabletop (Zero Repetition) */
   #desk[data-theme="wood"] {
     background-color: #1f2022;
-    background-image:
-      linear-gradient(128deg, rgba(255, 248, 236, 0.085) 0%, rgba(255, 248, 236, 0.025) 32%, transparent 56%),
-      radial-gradient(ellipse 68% 58% at 22% 15%, rgba(255, 242, 220, 0.095) 0%, rgba(255, 242, 220, 0.025) 44%, transparent 72%),
-      radial-gradient(ellipse 96% 92% at 50% 48%, rgba(0, 0, 0, 0) 38%, rgba(5, 6, 8, 0.66) 100%),
-      var(--desk-tex-wood);
-    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
-    background-position: center, center, center, center;
-    background-size: 100% 100%, 100% 100%, 100% 100%, cover;
+    background-image: var(--desk-tex-wood);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
   }
 
   #desk[data-theme="wood"]::before { opacity: 0; }
@@ -4599,20 +4589,20 @@
 
   const TEX_IDB_NAME = 'bondesk_cache_db';
   const TEX_IDB_STORE = 'textures';
-  const TEX_CACHE_VERSION = 'v15_relief_1';
+  const TEX_CACHE_VERSION = 'v16_nolamp_1';
 
   const MAX_TRAYS = 5;
   const MAX_TRAY_LABEL = 18;
   const DEFAULT_TRAY_COLOR = '#ece7db';
   const TRAY_COLORS = [
     '#ece7db', // Standard Beige
-    '#e3d3b4', // Sand / Ocker
-    '#ced9e5', // Staubblau
-    '#cde0d5', // Salbeigrün
-    '#dfd3e6', // Rauchviolett
-    '#e8d0ca', // Altrosa
-    '#cbe0e1', // Petrol-Nebel
-    '#d3d7dc'  // Kühles Grau
+    '#e6c27a', // Ocker / Senf
+    '#9ec1e3', // Stahlblau
+    '#95cca8', // Salbeigrün
+    '#c1a7dc', // Rauchviolett
+    '#e3a39b', // Altrosa / Koralle
+    '#8ec8cd', // Petrol-Matt
+    '#b3bac4'  // Schiefergrau
   ];
 
   function defaultTrays() {
@@ -10424,9 +10414,8 @@
         if (bump < -1.4) bump = -1.4;
         else if (bump > 1.4) bump = 1.4;
 
-        // Subtle satin sheen strongest on upper-left half under the warm lamp
-        const lampFactor = 1.15 - (x / W) * 0.35 - (y / H) * 0.35;
-        const spec = bump > 0.08 ? bump * bump * 7.5 * lampFactor : 0;
+        // Uniform subtle satin oiled-oak sheen (no directional lamp hotspot)
+        const spec = bump > 0.08 ? bump * bump * 5.2 : 0;
 
         const lum = aMap[y0 + x] + bump * 12.5 + spec;
         const idx = (y0 + x) * 4;
