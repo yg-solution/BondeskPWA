@@ -158,8 +158,45 @@
     z-index: 6100;
   }
 
+  #shred-stage {
+    position: absolute;
+    left: -14px;
+    right: -14px;
+    top: -12px;
+    height: 240px;
+    z-index: 0;
+    pointer-events: none;
+    overflow: visible;
+  }
+
+  .shred-strip {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 1px;
+    background: linear-gradient(180deg, #faf7ef 0%, #ede8db 62%, #dfd8c7 100%);
+    box-shadow: 0 3px 7px rgba(0, 0, 0, 0.45);
+    will-change: transform, opacity;
+  }
+
+  .shred-strip.is-calc {
+    background: linear-gradient(180deg, #f8f7f2 0%, #e7e4db 100%);
+  }
+
+  .shred-strip::after {
+    content: '';
+    position: absolute;
+    left: 2px;
+    right: 2px;
+    top: 5px;
+    height: 1.5px;
+    background: rgba(30, 31, 34, 0.24);
+    box-shadow: 0 4px 0 rgba(30, 31, 34, 0.16), 0 8px 0 rgba(30, 31, 34, 0.12);
+  }
+
   .printer-chassis {
     position: relative;
+    z-index: 2;
     width: 284px;
     height: 154px;
     border-radius: 5px 5px 6px 6px;
@@ -423,7 +460,7 @@
     transform: translateY(1px);
   }
 
-  .printer-chassis.calc-drop-hover {
+  .printer-chassis.feed-drop-hover {
     box-shadow:
       0 26px 46px -8px rgba(0, 0, 0, 0.78),
       0 0 0 2px rgba(235, 190, 102, 0.85),
@@ -432,7 +469,7 @@
     transform: scale(1.025);
   }
 
-  #composer-card.calc-drop-hover {
+  #composer-card.feed-drop-hover {
     box-shadow:
       0 28px 56px -10px rgba(0, 0, 0, 0.72),
       0 0 0 2px rgba(235, 190, 102, 0.9),
@@ -1345,20 +1382,83 @@
     overflow-y: auto;
   }
 
-  .comp-todo-item {
-    display: flex;
+  .comp-carry-row {
+    display: none;
     align-items: center;
     justify-content: space-between;
     gap: 6px;
-    font-size: 13.5px;
-    padding: 3px 0;
+    margin: 2px 0 8px;
+    padding: 4px 7px;
+    border-radius: 4px;
+    background: rgba(201, 70, 29, 0.09);
+    border: 1px dashed rgba(201, 70, 29, 0.35);
+    font-size: 11px;
+    font-weight: 700;
+    color: #7c260a;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .comp-carry-row.visible { display: flex; }
+
+  .comp-carry-clear {
+    border: none;
+    background: transparent;
+    color: #9e3d1e;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1;
+    padding: 0 3px;
+    cursor: pointer;
+  }
+
+  .comp-carry-clear:hover { color: var(--stamp-red); }
+
+  .comp-todo-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    padding: 2.5px 0;
     color: #27282c;
   }
 
-  .comp-todo-item span {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  .comp-todo-chk {
+    border: none;
+    background: transparent;
+    color: #3f3d37;
+    font-family: var(--font-mono);
+    font-size: 13.5px;
+    line-height: 1;
+    padding: 0 2px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .comp-todo-item.done .comp-todo-chk { color: #7c786f; }
+
+  .comp-todo-item-input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    border-bottom: 1px solid transparent;
+    background: transparent;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: #27282c;
+    outline: none;
+    padding: 1px 2px;
+  }
+
+  .comp-todo-item-input:focus {
+    border-bottom-color: rgba(30, 31, 34, 0.35);
+    background: rgba(255, 255, 255, 0.72);
+    border-radius: 2px;
+  }
+
+  .comp-todo-item.done .comp-todo-item-input {
+    color: #8b867b;
+    text-decoration: line-through;
   }
 
   .comp-todo-del {
@@ -1536,7 +1636,6 @@
   .sum-kpi-grid,
   .sum-seal,
   .bon-progress,
-  .bon-add-todo-row,
   .bon-stopwatch-wrap,
   .bon-barcode-footer {
     flex-shrink: 0;
@@ -1617,80 +1716,6 @@
     outline: none;
     position: relative;
     z-index: 7;
-  }
-
-  .bon-add-todo-row {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    margin-top: 4px;
-    height: 24px;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.16s ease;
-    position: relative;
-    z-index: 6;
-  }
-
-  .bon-wrapper:hover .bon-add-todo-row,
-  .tray-rail-slot:hover .bon-add-todo-row,
-  .bon-add-todo-row:focus-within {
-    opacity: 1;
-    pointer-events: auto;
-  }
-
-  .bon-wrapper.dragging .bon-add-todo-row {
-    opacity: 0 !important;
-    pointer-events: none !important;
-  }
-
-  @media (hover: none) {
-    .bon-add-todo-row { opacity: 0.58; pointer-events: auto; }
-  }
-
-  .bon-add-todo-input {
-    flex: 1;
-    min-width: 0;
-    height: 22px;
-    border: none;
-    border-bottom: 1px dashed rgba(30, 31, 34, 0.25);
-    background: transparent;
-    padding: 1px 3px;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: #1e1f22;
-    outline: none;
-  }
-
-  .bon-add-todo-input:focus {
-    border-bottom-color: #1e1f22;
-    background: rgba(255, 255, 255, 0.55);
-  }
-
-  .bon-add-todo-input::placeholder {
-    color: #9b978d;
-    font-size: 11px;
-  }
-
-  .bon-add-todo-btn {
-    width: 21px;
-    height: 21px;
-    padding: 0;
-    border: 1px solid rgba(30, 31, 34, 0.22);
-    border-radius: 3px;
-    background: rgba(255, 253, 248, 0.8);
-    color: #2b2c30;
-    font-family: var(--font-mono);
-    font-size: 13.5px;
-    font-weight: 800;
-    line-height: 1;
-    cursor: pointer;
-    flex-shrink: 0;
-  }
-
-  .bon-add-todo-btn:hover {
-    background: #1c1e22;
-    color: #faf8f2;
   }
 
   .bon-divider {
@@ -1942,56 +1967,6 @@
 
   .bon-todo.done .bon-todo-text { color: #7c786f; }
 
-  .bon-todo.editing { cursor: default; }
-
-  .bon-todo-edit {
-    flex: 1;
-    min-width: 0;
-    border: 1px solid rgba(30, 31, 34, 0.36);
-    background: #fffdf8;
-    border-radius: 3px;
-    padding: 1px 4px;
-    font-family: var(--font-mono);
-    font-size: 12.5px;
-    line-height: 1.3;
-    color: #16171a;
-    outline: none;
-  }
-
-  .bon-todo-del {
-    border: none;
-    background: transparent;
-    color: #9b978d;
-    font-family: var(--font-mono);
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 1;
-    padding: 0 3px;
-    margin-top: 1px;
-    border-radius: 3px;
-    cursor: pointer;
-    flex-shrink: 0;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.14s ease, color 0.12s ease, background 0.12s ease;
-  }
-
-  .bon-todo:hover .bon-todo-del,
-  .bon-todo-del:focus {
-    opacity: 0.85;
-    pointer-events: auto;
-  }
-
-  .bon-todo-del:hover {
-    opacity: 1 !important;
-    color: var(--stamp-red);
-    background: rgba(184, 41, 36, 0.09);
-  }
-
-  @media (hover: none) {
-    .bon-todo-del { opacity: 0.48; pointer-events: auto; }
-  }
-
   .strike-svg {
     position: absolute;
     left: -3px;
@@ -2094,50 +2069,6 @@
     pointer-events: none;
   }
 
-  .bon-barcode-qr-pill {
-    position: absolute;
-    right: 2px;
-    top: 50%;
-    transform: translateY(-50%);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    background: rgba(20, 22, 26, 0.9);
-    color: #f6f2e8;
-    font-family: var(--font-mono);
-    font-size: 8.5px;
-    font-weight: 800;
-    letter-spacing: 0.1em;
-    padding: 3px 6px;
-    border-radius: 3px;
-    cursor: pointer;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.14s ease, background 0.12s ease;
-  }
-
-  .bon-wrapper:hover .bon-barcode-qr-pill,
-  .tray-rail-slot:hover .bon-barcode-qr-pill,
-  .bon-barcode-qr-pill:focus {
-    opacity: 0.92;
-    pointer-events: auto;
-  }
-
-  .bon-barcode-qr-pill:hover {
-    opacity: 1 !important;
-    background: #0d0e11;
-  }
-
-  .bon-wrapper.dragging .bon-barcode-qr-pill {
-    opacity: 0 !important;
-    pointer-events: none !important;
-  }
-
-  @media (hover: none) {
-    .bon-barcode-qr-pill {
-      opacity: 0.62;
-      pointer-events: auto;
-    }
-  }
-
   .bon-barcode-meta {
     font-family: var(--font-mono);
     font-size: 8.2px;
@@ -2152,58 +2083,6 @@
 
   .bon-card.summary .bon-barcode-meta {
     color: #6b4e1e;
-  }
-
-  /* QR Zoom Modal */
-  .qr-zoom-panel {
-    width: 100%;
-    max-width: 310px;
-    background: linear-gradient(175deg, #24272d 0%, #17191e 100%);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 16px;
-    box-shadow: 0 32px 64px rgba(0, 0, 0, 0.82);
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    font-family: var(--font-mono);
-  }
-
-  .qr-zoom-frame {
-    width: 244px;
-    height: 244px;
-    background: #ffffff;
-    border-radius: 8px;
-    padding: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
-  }
-
-  .qr-zoom-frame svg {
-    width: 100%;
-    height: 100%;
-    display: block;
-    shape-rendering: crispEdges;
-  }
-
-  .qr-zoom-title {
-    font-size: 12.5px;
-    font-weight: 800;
-    color: #f4f1e8;
-    text-align: center;
-    max-width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .qr-zoom-sub {
-    font-size: 11px;
-    color: rgba(230, 232, 238, 0.55);
-    text-align: center;
   }
 
   .bon-stamp {
@@ -2435,7 +2314,7 @@
   }
 
   /* =========================================================
-     COMPACT 3-TIER 3D METAL WIRE TRAY TOWER
+     MODULAR 3D METAL WIRE TRAY TOWER (0–5 TRAYS)
      ========================================================= */
   #tray-tower {
     position: fixed;
@@ -2445,8 +2324,110 @@
     z-index: 40;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    align-items: stretch;
+    pointer-events: auto;
+  }
+
+  #tray-tower.empty {
+    width: auto;
+  }
+
+  .tray-add-slot {
+    display: flex;
+    justify-content: center;
+    padding-bottom: 6px;
+    opacity: 0;
     pointer-events: none;
+    transition: opacity 0.16s ease;
+    position: relative;
+    z-index: 10;
+  }
+
+  #tray-tower:hover .tray-add-slot,
+  #tray-tower:focus-within .tray-add-slot,
+  #tray-tower.empty .tray-add-slot {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  #tray-tower.empty .tray-add-slot {
+    padding-bottom: 0;
+  }
+
+  #tray-tower.at-max .tray-add-slot {
+    display: none;
+  }
+
+  @media (hover: none) {
+    .tray-add-slot {
+      opacity: 0.72;
+      pointer-events: auto;
+    }
+  }
+
+  .tray-add-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 24px;
+    padding: 0 10px;
+    border-radius: 99px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(25, 28, 34, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: rgba(240, 238, 232, 0.84);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+  }
+
+  .tray-add-btn:hover {
+    background: rgba(42, 46, 55, 0.94);
+    border-color: rgba(255, 255, 255, 0.34);
+    color: #fff;
+  }
+
+  .tray-add-btn:active { transform: scale(0.96); }
+
+  #tray-tower:not(.empty) .tray-add-lbl {
+    display: none;
+  }
+
+  #tray-tower:not(.empty) .tray-add-btn {
+    width: 28px;
+    padding: 0;
+    font-size: 14px;
+  }
+
+  #tray-tower.empty .tray-add-btn {
+    height: 32px;
+    padding: 0 13px;
+    font-size: 10.5px;
+    color: rgba(235, 237, 242, 0.72);
+    background: rgba(25, 28, 33, 0.62);
+  }
+
+  .tray-stack-wrap {
+    position: relative;
+    width: 206px;
+  }
+
+  #tray-tower.empty .tray-stack-wrap {
+    display: none;
+  }
+
+  .tray-list {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 2;
   }
 
   .tower-rails {
@@ -2454,6 +2435,10 @@
     inset: 12px 3px 10px 3px;
     pointer-events: none;
     z-index: 1;
+  }
+
+  #tray-tower.single .tower-rails {
+    display: none;
   }
 
   .wire-tray {
@@ -2466,7 +2451,69 @@
     transition: transform 0.22s cubic-bezier(.22,1,.36,1), filter 0.2s ease;
   }
 
+  #tray-tower[data-density="compact"] .tray-list { gap: 6px; }
+  #tray-tower[data-density="compact"] .wire-tray { height: 80px; }
+  #tray-tower[data-density="compact"] .tray-mini-sheet { height: 42px; }
+
+  #tray-tower[data-density="tight"] .tray-list { gap: 5px; }
+  #tray-tower[data-density="tight"] .wire-tray { height: 70px; }
+  #tray-tower[data-density="tight"] .tray-paper-stack { top: 8px; bottom: 16px; }
+  #tray-tower[data-density="tight"] .tray-mini-sheet { height: 35px; font-size: 8.2px; padding: 3.5px 7px; }
+  #tray-tower[data-density="tight"] .tray-metal-plate { bottom: 6px; }
+
   .wire-tray:hover { transform: translateY(-2px); }
+  .wire-tray.editing-plate { z-index: 25; transform: none !important; }
+
+  .tray-del-btn {
+    position: absolute;
+    top: 4px;
+    right: 5px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(18, 20, 25, 0.86);
+    color: rgba(235, 237, 242, 0.72);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    cursor: pointer;
+    z-index: 8;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.14s ease, color 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+  }
+
+  .wire-tray:hover .tray-del-btn,
+  .tray-del-btn:focus {
+    opacity: 0.88;
+    pointer-events: auto;
+  }
+
+  .tray-del-btn:hover {
+    opacity: 1 !important;
+    color: #fff;
+    background: #b91c1c;
+    border-color: rgba(239, 68, 68, 0.75);
+  }
+
+  .wire-tray.drop-hover .tray-del-btn,
+  .wire-tray.editing-plate .tray-del-btn {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  @media (hover: none) {
+    .tray-del-btn {
+      opacity: 0.56;
+      pointer-events: auto;
+    }
+  }
 
   .wire-tray.drop-hover {
     transform: translateY(-4px) scale(1.03);
@@ -2578,7 +2625,106 @@
     box-shadow:
       0 3px 8px rgba(0, 0, 0, 0.72),
       inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    pointer-events: auto;
+    cursor: pointer;
+    max-width: calc(100% - 18px);
+  }
+
+  .tray-drop-front-mask .tray-metal-plate {
     pointer-events: none;
+  }
+
+  .plate-label-text {
+    max-width: 122px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .tray-plate-editor {
+    position: absolute;
+    left: 50%;
+    bottom: 6px;
+    transform: translateX(-50%);
+    width: 196px;
+    z-index: 16;
+    padding: 7px 8px;
+    border-radius: 7px;
+    background: linear-gradient(175deg, #272b33 0%, #17191f 100%);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    cursor: default;
+  }
+
+  .tray-plate-edit-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .tray-plate-input {
+    flex: 1;
+    min-width: 0;
+    background: #ece7db;
+    color: #18191c;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 3px;
+    padding: 3px 6px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    outline: none;
+  }
+
+  .tray-plate-ok {
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.12);
+    color: #f4f1e8;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .tray-plate-ok:hover {
+    background: #22c55e;
+    border-color: #22c55e;
+    color: #0b1910;
+  }
+
+  .tray-color-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    padding: 1px 2px 0;
+  }
+
+  .tray-color-swatch {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    padding: 0;
+    cursor: pointer;
+    transition: transform 0.12s ease, border-color 0.12s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+  }
+
+  .tray-color-swatch:hover { transform: scale(1.16); }
+
+  .tray-color-swatch.active {
+    border-color: #ffffff;
+    transform: scale(1.14);
   }
 
   .plate-rivet {
@@ -3913,11 +4059,22 @@
       transform: translateY(-14px) scale(0.95);
     }
 
-    /* Compact Mobile 3-Tier Wire Tray Tower */
+    /* Compact Mobile Modular Wire Tray Tower */
     #tray-tower {
       right: 12px;
       bottom: 14px;
       width: 164px;
+    }
+
+    #tray-tower.empty {
+      width: auto;
+    }
+
+    .tray-stack-wrap {
+      width: 164px;
+    }
+
+    .tray-list {
       gap: 6px;
     }
 
@@ -3925,6 +4082,15 @@
       width: 164px;
       height: 72px;
     }
+
+    #tray-tower[data-density="compact"] .tray-list { gap: 5px; }
+    #tray-tower[data-density="compact"] .wire-tray { height: 64px; }
+    #tray-tower[data-density="tight"] .tray-list { gap: 4px; }
+    #tray-tower[data-density="tight"] .wire-tray { height: 58px; }
+    #tray-tower[data-density="tight"] .tray-mini-sheet { height: 28px; }
+
+    .plate-label-text { max-width: 92px; }
+    .tray-plate-editor { width: 164px; }
 
     .tray-paper-stack {
       left: 15px;
@@ -4010,6 +4176,9 @@
   <!-- PRINTER & COMPOSER ANCHOR -->
   <div id="printer-anchor">
     <div id="printer-unit">
+      <!-- SHRED STAGE: Paper confetti snippets falling behind the printer chassis -->
+      <div id="shred-stage" aria-hidden="true"></div>
+
       <div class="printer-chassis" id="printer-chassis" title="Eingabe öffnen / schließen">
         <div class="printer-hood"></div>
         <div class="printer-vents" aria-hidden="true">
@@ -4092,6 +4261,11 @@
         <div class="comp-custom-time" id="comp-custom-wrap">
           <span>Minuten:</span>
           <input type="number" id="comp-custom-min" min="5" max="600" step="5" placeholder="45" />
+        </div>
+
+        <div class="comp-carry-row" id="comp-carry-row">
+          <span id="comp-carry-text">⏱ Zeit: 00:00:00</span>
+          <button type="button" class="comp-carry-clear" id="comp-carry-clear" title="Übernommene Stoppuhr-Zeit zurücksetzen">×</button>
         </div>
 
         <div class="comp-todo-box">
@@ -4188,24 +4362,28 @@
   <!-- DESK RECEIPTS LAYER -->
   <div id="desk-layer"></div>
 
-  <!-- COMPACT 3-TIER 3D METAL WIRE TRAY TOWER -->
+  <!-- MODULAR 3D METAL WIRE TRAY TOWER (0–5 TRAYS) -->
   <div id="tray-tower">
-    <svg class="tower-rails" viewBox="0 0 200 290" preserveAspectRatio="none">
-      <defs>
-        <linearGradient id="riserMetal" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#3c4149"/>
-          <stop offset="40%" stop-color="#9aa2ae"/>
-          <stop offset="68%" stop-color="#535963"/>
-          <stop offset="100%" stop-color="#22252b"/>
-        </linearGradient>
-      </defs>
-      <rect x="0" y="0" width="4.5" height="290" rx="2.2" fill="url(#riserMetal)"/>
-      <rect x="195.5" y="0" width="4.5" height="290" rx="2.2" fill="url(#riserMetal)"/>
-    </svg>
-
-    <div class="wire-tray" id="tray-wip"></div>
-    <div class="wire-tray" id="tray-todo"></div>
-    <div class="wire-tray" id="tray-note"></div>
+    <div class="tray-add-slot">
+      <button type="button" id="tray-add-btn" class="tray-add-btn" title="Neuen Drahtkorb hinzufügen" aria-label="Neuen Drahtkorb hinzufügen">
+        <span>+</span><span class="tray-add-lbl">KORB</span>
+      </button>
+    </div>
+    <div class="tray-stack-wrap">
+      <svg class="tower-rails" viewBox="0 0 200 290" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="riserMetal" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#3c4149"/>
+            <stop offset="40%" stop-color="#9aa2ae"/>
+            <stop offset="68%" stop-color="#535963"/>
+            <stop offset="100%" stop-color="#22252b"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="4.5" height="290" rx="2.2" fill="url(#riserMetal)"/>
+        <rect x="195.5" y="0" width="4.5" height="290" rx="2.2" fill="url(#riserMetal)"/>
+      </svg>
+      <div class="tray-list" id="tray-list"></div>
+    </div>
   </div>
 
   <!-- PHOTOREALISTIC RECEIPT SPIKE (UNIFIED SVG: BASE -> PIERCED PAPER STACK -> EMERGING NEEDLE!) -->
@@ -4487,19 +4665,6 @@
     </div>
   </div>
 
-  <!-- QR CODE SCAN ZOOM MODAL -->
-  <div id="qr-zoom-modal" class="modal-backdrop">
-    <div class="qr-zoom-panel">
-      <div style="width:100%; display:flex; align-items:center; justify-content:space-between; gap:8px;">
-        <div class="tray-rail-title" style="font-size:12px;">TSE-QR SCANNEN</div>
-        <button type="button" class="tray-rail-close" id="qr-zoom-close" aria-label="Schließen">×</button>
-      </div>
-      <div class="qr-zoom-frame" id="qr-zoom-frame"></div>
-      <div class="qr-zoom-title" id="qr-zoom-title"></div>
-      <div class="qr-zoom-sub">Handy-Kamera draufhalten — kompletter Bon als Text</div>
-    </div>
-  </div>
-
   <!-- COMPACT INFO / HELP MODAL -->
   <div id="info-modal" class="modal-backdrop">
     <div class="archive-panel">
@@ -4525,16 +4690,16 @@
           <div class="info-sec-title">DESK &amp; BONS</div>
           <ul class="info-list">
             <li><strong>Aufräumen:</strong> Doppelklick auf den freien Desk ordnet alle Bons sauber an.</li>
-            <li><strong>Bearbeiten:</strong> Doppelklick auf Titel oder To-do. Klick auf To-do hakt ab — ab 6 px Ziehen bewegst du direkt den Bon.</li>
-            <li><strong>Planzeit &amp; Zeitzähler:</strong> Über <span class="info-kbd">↗</span> oder Rechtsklick nachträglich setzen/ändern. Oben rechts summiert sich live alle offene Desk-Planzeit (erledigte Bons zählen raus).</li>
-            <li><strong>Export &amp; QR:</strong> Rechtsklick oder <span class="info-kbd">↗</span> für PNG, Text oder scanbaren QR-Code (auch per <span class="info-kbd">QR</span> am Barcode).</li>
+            <li><strong>Überarbeiten im Drucker:</strong> Arbeits- oder Rechen-Bon einfach zurück auf den Drucker ziehen (oder per Menü). Der alte Bon wird eingezogen &amp; geschreddert; alle Daten, Haken und gestoppte Zeit landen direkt im Eingabefenster.</li>
+            <li><strong>Schnell-Aktionen am Bon:</strong> Doppelklick auf Titel zum Umbenennen; Planzeit per Klick oder <span class="info-kbd">↗</span>/Rechtsklick ändern; Klick auf To-do hakt ab (ab 6 px Ziehen bewegst du den Bon).</li>
+            <li><strong>Zeitzähler &amp; Export:</strong> Oben rechts summiert sich live alle offene Desk-Planzeit. Rechtsklick oder <span class="info-kbd">↗</span> exportiert als PNG oder Text.</li>
           </ul>
         </div>
 
         <div class="info-section">
           <div class="info-sec-title">KÖRBE, SPIEß &amp; FAZIT</div>
           <ul class="info-list">
-            <li><strong>Ablagekörbe:</strong> Bons per Drag &amp; Drop ablegen; Klick öffnet die Übersicht mit Suche, Typ-/Offen-Filter &amp; Sortierung.</li>
+            <li><strong>Ablagekörbe (0–5):</strong> Bons per Drag &amp; Drop ablegen; Klick öffnet Suche &amp; Filter. Per Hover <span class="info-kbd">+</span>/<span class="info-kbd">×</span> Körbe anlegen/entfernen, per Doppelklick aufs Schild Name &amp; Farbe ändern.</li>
             <li><strong>Spieß-Archiv:</strong> Erledigte Bons aufspießen. Klick auf den Spieß bietet Gesamtsuche, Aufräumen sowie <strong>Tages- &amp; Wochenbon</strong>.</li>
           </ul>
         </div>
@@ -4543,7 +4708,7 @@
           <div class="info-sec-title">VERTRIEBS-RECHNER</div>
           <ul class="info-list">
             <li><strong>Streifen &amp; Kalk:</strong> Rechenstreifen (inkl. Rabatt/Prozent) oder Kalkulation aus <strong>EP, VK, Marge % &amp; Menge</strong>.</li>
-            <li><strong>Weiterrechnen:</strong> Gedruckten Rechen- oder Kalk-Bon einfach zurück auf den Drucker ziehen (oder per Menü laden).</li>
+            <li><strong>Weiterrechnen:</strong> Gedruckten Rechen- oder Kalk-Bon einfach zurück auf den Drucker ziehen — er wird eingezogen und direkt im Rechner geöffnet.</li>
           </ul>
         </div>
 
@@ -4561,6 +4726,9 @@
   <!-- FLOATING SINGLE-BON EXPORT MENU -->
   <div id="bon-export-menu" role="menu">
     <div class="export-menu-head" id="export-menu-head">BON EXPORTIEREN</div>
+    <button type="button" class="export-menu-item" id="exp-feed-edit" style="display:none;">
+      <span>↩</span><span id="exp-feed-edit-lbl">Im Drucker bearbeiten</span>
+    </button>
     <button type="button" class="export-menu-item" id="exp-set-time" style="display:none;">
       <span>⏱</span><span id="exp-set-time-lbl">Planzeit setzen</span>
     </button>
@@ -4572,12 +4740,6 @@
     </button>
     <button type="button" class="export-menu-item" id="exp-copy-txt">
       <span>📋</span><span>Als Text kopieren</span>
-    </button>
-    <button type="button" class="export-menu-item" id="exp-show-qr">
-      <span>▦</span><span>QR-Code anzeigen</span>
-    </button>
-    <button type="button" class="export-menu-item" id="exp-load-calc" style="display:none;">
-      <span>↩</span><span>In Rechner laden</span>
     </button>
   </div>
 
@@ -4654,11 +4816,48 @@
   const TEX_IDB_STORE = 'textures';
   const TEX_CACHE_VERSION = 'v15_relief_1';
 
-  const TRAY_META = {
-    wip:  { label: 'WORK IN PROGRESS', color: '#e59c2e' },
-    todo: { label: 'TO-DO',            color: '#4c8fe3' },
-    note: { label: 'NOTIZ',            color: '#9d7be8' }
-  };
+  const MAX_TRAYS = 5;
+  const TRAY_COLORS = [
+    '#e59c2e',
+    '#4c8fe3',
+    '#9d7be8',
+    '#38b27c',
+    '#e05d5d',
+    '#38b2c4',
+    '#d977a6',
+    '#94a3b8'
+  ];
+
+  function defaultTrays() {
+    return [
+      { id: 'wip',  label: 'WORK IN PROGRESS', color: '#e59c2e' },
+      { id: 'todo', label: 'TO-DO',            color: '#4c8fe3' },
+      { id: 'note', label: 'NOTIZ',            color: '#9d7be8' }
+    ];
+  }
+
+  function normalizeTrays(raw) {
+    if (!Array.isArray(raw)) return defaultTrays();
+    const seen = new Set();
+    const out = [];
+    for (const item of raw) {
+      if (!item || typeof item !== 'object') continue;
+      const id = String(item.id || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+      if (!id || id === 'desk' || id === 'spike' || id === 'printing' || seen.has(id)) continue;
+      seen.add(id);
+      const label = String(item.label || 'KORB').trim().slice(0, 22) || 'KORB';
+      const color = (typeof item.color === 'string' && /^#[0-9a-fA-F]{6}$/.test(item.color))
+        ? item.color
+        : TRAY_COLORS[out.length % TRAY_COLORS.length];
+      out.push({ id, label, color });
+      if (out.length >= MAX_TRAYS) break;
+    }
+    return out;
+  }
+
+  function getTrayById(id) {
+    return (state.trays || []).find(t => t.id === id) || null;
+  }
 
   function defaultNotifyConfig() {
     return {
@@ -4701,6 +4900,7 @@
     muted: false,
     deskTheme: 'graphite',
     notify: defaultNotifyConfig(),
+    trays: defaultTrays(),
     bons: []
   };
 
@@ -4708,12 +4908,15 @@
   let composerTodos = [];
   let selectedMinutes = null;
   let activePrint = null;
+  let activeFeedIn = null;
+  let carriedElapsedMs = 0;
   let openTrayKey = null;
   let editingTimeBonId = null;
   let editingTitleBonId = null;
-  let editingTodoRef = null;
+  let editingTrayId = null;
+  let editingTrayBackup = null;
+  let plateTapTimer = null;
   let lastTitleTap = { id: null, time: 0 };
-  let lastTodoTap = { key: null, time: 0 };
 
   const supportsFS = typeof window.showSaveFilePicker === 'function' && typeof window.showOpenFilePicker === 'function';
   let fsFileHandle = null;
@@ -4733,6 +4936,7 @@
   const printerPowerBtn = document.getElementById('printer-power-btn');
   const printerLed = document.getElementById('printer-led');
   const printStage = document.getElementById('print-stage');
+  const shredStage = document.getElementById('shred-stage');
 
   const composerCard = document.getElementById('composer-card');
   const compClock = document.getElementById('comp-clock');
@@ -4744,6 +4948,9 @@
   const compTimeRow = document.getElementById('comp-time-row');
   const compCustomWrap = document.getElementById('comp-custom-wrap');
   const compCustomMin = document.getElementById('comp-custom-min');
+  const compCarryRow = document.getElementById('comp-carry-row');
+  const compCarryText = document.getElementById('comp-carry-text');
+  const compCarryClear = document.getElementById('comp-carry-clear');
   const compTodoList = document.getElementById('comp-todo-list');
   const compTodoInput = document.getElementById('comp-todo-input');
   const compTodoAddBtn = document.getElementById('comp-todo-add-btn');
@@ -4770,24 +4977,19 @@
   const expCopyImgBtn = document.getElementById('exp-copy-img');
   const expSaveImgBtn = document.getElementById('exp-save-img');
   const expCopyTxtBtn = document.getElementById('exp-copy-txt');
+  const expFeedEditBtn = document.getElementById('exp-feed-edit');
+  const expFeedEditLbl = document.getElementById('exp-feed-edit-lbl');
   const expSetTimeBtn = document.getElementById('exp-set-time');
   const expSetTimeLbl = document.getElementById('exp-set-time-lbl');
-  const expShowQrBtn = document.getElementById('exp-show-qr');
-  const expLoadCalcBtn = document.getElementById('exp-load-calc');
   const infoBtn = document.getElementById('info-btn');
   const infoModal = document.getElementById('info-modal');
   const infoCloseBtn = document.getElementById('info-close');
   const globalToastEl = document.getElementById('global-toast');
-  const qrZoomModal = document.getElementById('qr-zoom-modal');
-  const qrZoomClose = document.getElementById('qr-zoom-close');
-  const qrZoomFrame = document.getElementById('qr-zoom-frame');
-  const qrZoomTitle = document.getElementById('qr-zoom-title');
 
-  const trayEls = {
-    wip:  document.getElementById('tray-wip'),
-    todo: document.getElementById('tray-todo'),
-    note: document.getElementById('tray-note')
-  };
+  const trayTower = document.getElementById('tray-tower');
+  const trayListEl = document.getElementById('tray-list');
+  const trayAddBtn = document.getElementById('tray-add-btn');
+  const trayEls = new Map();
 
   const trayRailBackdrop = document.getElementById('tray-rail-backdrop');
   const trayRailTitle = document.getElementById('tray-rail-title');
@@ -5127,6 +5329,38 @@
         osc.connect(g).connect(c.destination);
         osc.start(now + 0.07);
         osc.stop(now + 0.22);
+      },
+
+      shred() {
+        const c = getCtx(); if (!c) return;
+        const now = c.currentTime;
+        // 4 rapid reverse-feed & paper-shred mechanical pulses
+        for (let i = 0; i < 4; i++) {
+          const t = now + i * 0.082;
+          const osc = c.createOscillator();
+          const g = c.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(115 + i * 16, t);
+          osc.frequency.exponentialRampToValueAtTime(62, t + 0.068);
+          g.gain.setValueAtTime(0.065, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.072);
+          osc.connect(g).connect(c.destination);
+          osc.start(t);
+          osc.stop(t + 0.076);
+
+          const n = c.createBufferSource();
+          n.buffer = noiseBuf(c, 0.075);
+          const bp = c.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.frequency.setValueAtTime(2400 - i * 210, t);
+          bp.Q.value = 1.4;
+          const ng = c.createGain();
+          ng.gain.setValueAtTime(0.001, t);
+          ng.gain.linearRampToValueAtTime(0.11, t + 0.014);
+          ng.gain.exponentialRampToValueAtTime(0.001, t + 0.074);
+          n.connect(bp).connect(ng).connect(c.destination);
+          n.start(t);
+        }
       }
     };
   })();
@@ -5307,14 +5541,38 @@
     updateDeskPlanCounter();
   }
 
+  function rescueOrphanTrayBons() {
+    const validIds = new Set((state.trays || []).map(t => t.id));
+    let rescued = false;
+    let offset = 0;
+    state.bons.forEach(b => {
+      if (b.location === 'desk' || b.location === 'spike' || b.location === 'printing') return;
+      if (!validIds.has(b.location)) {
+        b.location = 'desk';
+        b.x = clamp((isMobile() ? 24 : 340) + offset * 22, 14, Math.max(14, window.innerWidth - 244));
+        b.y = clamp(120 + offset * 20, 60, Math.max(60, window.innerHeight - 220));
+        b.rot = (Math.random() * 5 - 2.5);
+        b.z = ++topZ;
+        offset++;
+        rescued = true;
+      }
+    });
+    return rescued;
+  }
+
   function applyImportedState(parsed, alsoWriteFile = true) {
+    editingTrayId = null;
+    editingTrayBackup = null;
     state = {
       nextNum: typeof parsed.nextNum === 'number' ? parsed.nextNum : 1,
       muted: !!parsed.muted,
       deskTheme: normalizeDeskTheme(parsed.deskTheme || state.deskTheme),
       notify: normalizeNotifyConfig(parsed.notify || state.notify),
+      trays: normalizeTrays(parsed.trays),
       bons: (parsed.bons || []).map(normalizeBon)
     };
+    rescueOrphanTrayBons();
+    if (openTrayKey && !getTrayById(openTrayKey)) closeTrayRail();
     topZ = Math.max(200, ...state.bons.map(b => b.z || 200)) + 2;
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
     if (alsoWriteFile) scheduleFileWrite();
@@ -5336,9 +5594,11 @@
           state = parsed;
           state.deskTheme = normalizeDeskTheme(parsed.deskTheme);
           state.notify = normalizeNotifyConfig(parsed.notify);
+          state.trays = normalizeTrays(parsed.trays);
           state.bons = state.bons.map(normalizeBon);
+          const rescued = rescueOrphanTrayBons();
           topZ = Math.max(200, ...state.bons.map(b => b.z || 200)) + 2;
-          if (hadPrinting) saveState();
+          if (hadPrinting || rescued || !Array.isArray(parsed.trays)) saveState();
           return;
         }
       }
@@ -5348,6 +5608,7 @@
     state.bons = [];
     state.nextNum = 1;
     state.deskTheme = 'graphite';
+    state.trays = defaultTrays();
     state.notify = defaultNotifyConfig();
     saveState();
   }
@@ -5383,7 +5644,7 @@
     }
 
     saveState();
-    changedIds.forEach(id => { syncStopwatchDomForBon(id); syncBonQrDom(id); });
+    changedIds.forEach(id => syncStopwatchDomForBon(id));
     if (affectedTray) renderWireTrays();
     updateRunningTabTitle();
   }
@@ -5395,7 +5656,6 @@
     target.timerStartedAt = null;
     saveState();
     syncStopwatchDomForBon(bonId);
-    syncBonQrDom(bonId);
     renderWireTrays();
     updateRunningTabTitle();
   }
@@ -5444,392 +5704,6 @@
   /* =========================================================
      SVG GENERATORS (BARCODE, 3D WIRE TRAYS, PUNCTURE HOLE)
      ========================================================= */
-  /* =========================================================
-     REAL OFFLINE QR CODE ENCODER (ISO/IEC 18004, EC-L, UTF-8, V1–V14)
-     ========================================================= */
-  const QR = (() => {
-    // [totalDataCodewords, ecPerBlock, blocksG1, dataG1, blocksG2, dataG2]
-    const SPECS = [
-      null,
-      [19,   7, 1,  19, 0,   0],
-      [34,  10, 1,  34, 0,   0],
-      [55,  15, 1,  55, 0,   0],
-      [80,  20, 1,  80, 0,   0],
-      [108, 26, 1, 108, 0,   0],
-      [136, 18, 2,  68, 0,   0],
-      [156, 20, 2,  78, 0,   0],
-      [194, 24, 2,  97, 0,   0],
-      [232, 30, 2, 116, 0,   0],
-      [274, 18, 2,  68, 2,  69],
-      [324, 20, 4,  81, 0,   0],
-      [370, 24, 2,  92, 2,  93],
-      [428, 26, 4, 107, 0,   0],
-      [461, 30, 3, 115, 1, 116]
-    ];
-
-    const ALIGN = [
-      [], [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34],
-      [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50],
-      [6, 30, 54], [6, 32, 58], [6, 34, 62], [6, 26, 46, 66]
-    ];
-
-    const GF_EXP = new Uint8Array(512);
-    const GF_LOG = new Uint8Array(256);
-    {
-      let x = 1;
-      for (let i = 0; i < 255; i++) {
-        GF_EXP[i] = x;
-        GF_LOG[x] = i;
-        x <<= 1;
-        if (x & 0x100) x ^= 0x11D;
-      }
-      for (let i = 255; i < 512; i++) GF_EXP[i] = GF_EXP[i - 255];
-    }
-
-    function gfMul(a, b) {
-      return (a === 0 || b === 0) ? 0 : GF_EXP[GF_LOG[a] + GF_LOG[b]];
-    }
-
-    function rsRemainder(data, ecLen) {
-      let gen = [1];
-      for (let i = 0; i < ecLen; i++) {
-        const nxt = new Array(gen.length + 1).fill(0);
-        const root = GF_EXP[i];
-        for (let j = 0; j < gen.length; j++) {
-          nxt[j] ^= gen[j];
-          nxt[j + 1] ^= gfMul(gen[j], root);
-        }
-        gen = nxt;
-      }
-      const rem = data.concat(new Array(ecLen).fill(0));
-      for (let i = 0; i < data.length; i++) {
-        const coef = rem[i];
-        if (coef !== 0) {
-          for (let j = 1; j < gen.length; j++) {
-            rem[i + j] ^= gfMul(gen[j], coef);
-          }
-        }
-      }
-      return rem.slice(data.length);
-    }
-
-    function utf8Bytes(str) {
-      if (typeof TextEncoder === 'function') {
-        return Array.from(new TextEncoder().encode(str));
-      }
-      const out = [];
-      const encoded = unescape(encodeURIComponent(str));
-      for (let i = 0; i < encoded.length; i++) out.push(encoded.charCodeAt(i));
-      return out;
-    }
-
-    function encodeMatrix(text) {
-      let raw = utf8Bytes(String(text || 'TASK PRINT-O-MAT'));
-      // Emit ECI 26 (UTF-8) header whenever non-ASCII chars (äöüß, €, etc.) are present
-      // so iOS/Android/macOS scanners never misread UTF-8 as ISO-8859-1!
-      const needsEci = raw.some(b => b >= 128);
-      const eciBits = needsEci ? 12 : 0;
-
-      let ver = 0;
-      for (let v = 1; v <= 14; v++) {
-        const cap = SPECS[v][0];
-        const hdrBits = eciBits + 4 + (v <= 9 ? 8 : 16);
-        const maxB = Math.floor((cap * 8 - hdrBits) / 8);
-        if (raw.length <= maxB) {
-          ver = v;
-          break;
-        }
-      }
-      if (!ver) {
-        ver = 14;
-        const maxB = Math.floor((SPECS[14][0] * 8 - (eciBits + 20)) / 8) - 3;
-        raw = raw.slice(0, maxB);
-        // Strip incomplete trailing UTF-8 continuation bytes
-        while (raw.length > 0 && (raw[raw.length - 1] & 0xC0) === 0x80) raw.pop();
-        if (raw.length > 0 && (raw[raw.length - 1] & 0x80)) raw.pop();
-        raw.push(46, 46, 46);
-      }
-
-      const [totalData, ecLen, g1Blocks, g1Data, g2Blocks, g2Data] = SPECS[ver];
-
-      const bits = [];
-      const pushBits = (val, len) => {
-        for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
-      };
-
-      if (needsEci) {
-        pushBits(0b0111, 4); // ECI Mode Indicator
-        pushBits(26, 8);     // ECI Assignment 26 = UTF-8
-      }
-
-      pushBits(0b0100, 4);
-      pushBits(raw.length, ver <= 9 ? 8 : 16);
-      for (let i = 0; i < raw.length; i++) pushBits(raw[i], 8);
-
-      const totalBits = totalData * 8;
-      pushBits(0, Math.min(4, totalBits - bits.length));
-      while (bits.length % 8 !== 0) bits.push(0);
-
-      const dataCw = [];
-      for (let i = 0; i < bits.length; i += 8) {
-        let v = 0;
-        for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j];
-        dataCw.push(v);
-      }
-      let pi = 0;
-      while (dataCw.length < totalData) {
-        dataCw.push((pi & 1) ? 0x11 : 0xEC);
-        pi++;
-      }
-
-      const dataBlocks = [];
-      const ecBlocks = [];
-      let off = 0;
-      for (let b = 0; b < g1Blocks; b++) {
-        const blk = dataCw.slice(off, off + g1Data);
-        off += g1Data;
-        dataBlocks.push(blk);
-        ecBlocks.push(rsRemainder(blk, ecLen));
-      }
-      for (let b = 0; b < g2Blocks; b++) {
-        const blk = dataCw.slice(off, off + g2Data);
-        off += g2Data;
-        dataBlocks.push(blk);
-        ecBlocks.push(rsRemainder(blk, ecLen));
-      }
-
-      const finalCw = [];
-      const maxD = Math.max(...dataBlocks.map(b => b.length));
-      for (let i = 0; i < maxD; i++) {
-        for (let b = 0; b < dataBlocks.length; b++) {
-          if (i < dataBlocks[b].length) finalCw.push(dataBlocks[b][i]);
-        }
-      }
-      for (let i = 0; i < ecLen; i++) {
-        for (let b = 0; b < ecBlocks.length; b++) {
-          finalCw.push(ecBlocks[b][i]);
-        }
-      }
-
-      const size = ver * 4 + 17;
-      const mat = Array.from({ length: size }, () => new Uint8Array(size));
-      const isFn = Array.from({ length: size }, () => new Uint8Array(size));
-
-      const setFn = (r, c, v) => {
-        if (r >= 0 && r < size && c >= 0 && c < size) {
-          mat[r][c] = v ? 1 : 0;
-          isFn[r][c] = 1;
-        }
-      };
-
-      const drawFinder = (r0, c0) => {
-        for (let dr = -1; dr <= 7; dr++) {
-          for (let dc = -1; dc <= 7; dc++) {
-            const inOuter = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
-            const onBorder = dr === 0 || dr === 6 || dc === 0 || dc === 6;
-            const inCore = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
-            setFn(r0 + dr, c0 + dc, inOuter && (onBorder || inCore));
-          }
-        }
-      };
-
-      drawFinder(0, 0);
-      drawFinder(0, size - 7);
-      drawFinder(size - 7, 0);
-
-      // Alignment patterns before timing lines, skipping only the 3 finder corners
-      const locs = ALIGN[ver];
-      for (let ir = 0; ir < locs.length; ir++) {
-        for (let ic = 0; ic < locs.length; ic++) {
-          if ((ir === 0 && ic === 0) || (ir === 0 && ic === locs.length - 1) || (ir === locs.length - 1 && ic === 0)) continue;
-          const r0 = locs[ir], c0 = locs[ic];
-          for (let dr = -2; dr <= 2; dr++) {
-            for (let dc = -2; dc <= 2; dc++) {
-              setFn(r0 + dr, c0 + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
-            }
-          }
-        }
-      }
-
-      for (let i = 8; i < size - 8; i++) {
-        if (!isFn[6][i]) setFn(6, i, i % 2 === 0);
-        if (!isFn[i][6]) setFn(i, 6, i % 2 === 0);
-      }
-
-      setFn(size - 8, 8, 1);
-
-      for (let i = 0; i < 9; i++) {
-        if (!isFn[8][i]) isFn[8][i] = 1;
-        if (!isFn[i][8]) isFn[i][8] = 1;
-      }
-      for (let i = 0; i < 8; i++) {
-        isFn[8][size - 1 - i] = 1;
-        isFn[size - 1 - i][8] = 1;
-      }
-
-      if (ver >= 7) {
-        let rem = ver << 12;
-        for (let i = 17; i >= 12; i--) {
-          if (rem & (1 << i)) rem ^= 0x1F25 << (i - 12);
-        }
-        const vbits = (ver << 12) | rem;
-        for (let i = 0; i < 18; i++) {
-          const bit = (vbits >> i) & 1;
-          const a = size - 11 + (i % 3);
-          const b = Math.floor(i / 3);
-          setFn(a, b, bit);
-          setFn(b, a, bit);
-        }
-      }
-
-      let bitIdx = 0;
-      const totalCwBits = finalCw.length * 8;
-      let up = true;
-      for (let col = size - 1; col > 0; col -= 2) {
-        if (col === 6) col--;
-        for (let step = 0; step < size; step++) {
-          const r = up ? (size - 1 - step) : step;
-          for (let dc = 0; dc >= -1; dc--) {
-            const c = col + dc;
-            if (!isFn[r][c]) {
-              let bit = 0;
-              if (bitIdx < totalCwBits) {
-                bit = (finalCw[bitIdx >> 3] >> (7 - (bitIdx & 7))) & 1;
-                bitIdx++;
-              }
-              mat[r][c] = bit;
-            }
-          }
-        }
-        up = !up;
-      }
-
-      const maskCond = (m, r, c) => {
-        if (m === 0) return (r + c) % 2 === 0;
-        if (m === 1) return r % 2 === 0;
-        if (m === 2) return c % 3 === 0;
-        if (m === 3) return (r + c) % 3 === 0;
-        if (m === 4) return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
-        if (m === 5) return ((r * c) % 2 + (r * c) % 3) === 0;
-        if (m === 6) return (((r * c) % 2 + (r * c) % 3) % 2) === 0;
-        return (((r + c) % 2 + (r * c) % 3) % 2) === 0;
-      };
-
-      const applyFormat = (grid, m) => {
-        const dataFmt = (0b01 << 3) | m; // EC Level L = 01
-        let rem = dataFmt << 10;
-        for (let i = 14; i >= 10; i--) {
-          if (rem & (1 << i)) rem ^= 0x537 << (i - 10);
-        }
-        const fbits = ((dataFmt << 10) | rem) ^ 0x5412;
-
-        for (let i = 0; i < 6; i++) grid[8][i] = (fbits >> (14 - i)) & 1;
-        grid[8][7] = (fbits >> 8) & 1;
-        grid[8][8] = (fbits >> 7) & 1;
-        grid[7][8] = (fbits >> 6) & 1;
-        for (let i = 0; i < 6; i++) grid[5 - i][8] = (fbits >> (5 - i)) & 1;
-
-        for (let i = 0; i < 7; i++) grid[size - 1 - i][8] = (fbits >> (14 - i)) & 1;
-        for (let i = 0; i < 8; i++) grid[8][size - 8 + i] = (fbits >> (7 - i)) & 1;
-        grid[size - 8][8] = 1;
-      };
-
-      const penalty = grid => {
-        let score = 0, dark = 0;
-        for (let r = 0; r < size; r++) {
-          let run = 1;
-          dark += grid[r][0];
-          for (let c = 1; c < size; c++) {
-            dark += grid[r][c];
-            if (grid[r][c] === grid[r][c - 1]) {
-              run++;
-              if (run === 5) score += 3;
-              else if (run > 5) score += 1;
-            } else run = 1;
-          }
-        }
-        for (let c = 0; c < size; c++) {
-          let run = 1;
-          for (let r = 1; r < size; r++) {
-            if (grid[r][c] === grid[r - 1][c]) {
-              run++;
-              if (run === 5) score += 3;
-              else if (run > 5) score += 1;
-            } else run = 1;
-          }
-        }
-        for (let r = 0; r < size - 1; r++) {
-          for (let c = 0; c < size - 1; c++) {
-            const s = grid[r][c] + grid[r][c + 1] + grid[r + 1][c] + grid[r + 1][c + 1];
-            if (s === 0 || s === 4) score += 3;
-          }
-        }
-        // Rule 3: penalize false finder-like patterns (10111010000 or 00001011101)
-        const isFPat = (arr, i) => (
-          (arr[i]===1 && arr[i+1]===0 && arr[i+2]===1 && arr[i+3]===1 && arr[i+4]===1 && arr[i+5]===0 && arr[i+6]===1 &&
-           arr[i+7]===0 && arr[i+8]===0 && arr[i+9]===0 && arr[i+10]===0) ||
-          (arr[i]===0 && arr[i+1]===0 && arr[i+2]===0 && arr[i+3]===0 && arr[i+4]===1 && arr[i+5]===0 && arr[i+6]===1 &&
-           arr[i+7]===1 && arr[i+8]===1 && arr[i+9]===0 && arr[i+10]===1)
-        );
-        for (let r = 0; r < size; r++) {
-          for (let c = 0; c <= size - 11; c++) {
-            if (isFPat(grid[r], c)) score += 40;
-          }
-        }
-        const colBuf = new Uint8Array(size);
-        for (let c = 0; c < size; c++) {
-          for (let r = 0; r < size; r++) colBuf[r] = grid[r][c];
-          for (let r = 0; r <= size - 11; r++) {
-            if (isFPat(colBuf, r)) score += 40;
-          }
-        }
-        const pct = Math.floor((dark * 100) / (size * size));
-        score += Math.floor(Math.abs(pct - 50) / 5) * 10;
-        return score;
-      };
-
-      let bestGrid = null;
-      let bestScore = Infinity;
-      for (let m = 0; m < 8; m++) {
-        const cand = mat.map(row => row.slice());
-        for (let r = 0; r < size; r++) {
-          for (let c = 0; c < size; c++) {
-            if (!isFn[r][c] && maskCond(m, r, c)) cand[r][c] ^= 1;
-          }
-        }
-        applyFormat(cand, m);
-        const sc = penalty(cand);
-        if (sc < bestScore) {
-          bestScore = sc;
-          bestGrid = cand;
-        }
-      }
-      return bestGrid;
-    }
-
-    function toSVG(text, quiet = 2, darkColor = '#111214') {
-      const grid = encodeMatrix(text);
-      const sz = grid.length;
-      const total = sz + quiet * 2;
-      let path = '';
-      for (let r = 0; r < sz; r++) {
-        let c = 0;
-        while (c < sz) {
-          if (grid[r][c]) {
-            const start = c;
-            while (c < sz && grid[r][c]) c++;
-            path += `M${start + quiet},${r + quiet}h${c - start}v1h-${c - start}z`;
-          } else {
-            c++;
-          }
-        }
-      }
-      return `<svg viewBox="0 0 ${total} ${total}" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges"><rect width="${total}" height="${total}" fill="#ffffff"/><path d="${path}" fill="${darkColor}"/></svg>`;
-    }
-
-    return { toSVG };
-  })();
-
   /* =========================================================
      REAL OFFLINE CODE-128 ENCODER (ISO/IEC 15417, SETS B & C)
      ========================================================= */
@@ -6065,9 +5939,10 @@
     `;
   }
 
-  function buildWireTrayMarkup(key) {
-    const meta = TRAY_META[key];
+  function buildWireTrayMarkup(tray) {
+    const key = tray.id;
     const items = state.bons.filter(b => b.location === key);
+    const isEditing = editingTrayId === key;
     const hasRunningTimer = items.some(b => !!b.timerStartedAt);
 
     const maxVisible = Math.min(items.length, 6);
@@ -6138,16 +6013,30 @@
               fill="none" stroke="rgba(255,255,255,0.52)" stroke-width="0.95"/>
       </svg>
 
-      <div class="tray-metal-plate">
-        <span class="plate-rivet"></span>
-        <span class="plate-cardstock">
-          <span class="plate-dot" style="background:${meta.color}"></span>
-          <span>${meta.label}</span>
-          ${hasRunningTimer ? '<span class="plate-running-pulse" title="Stoppuhr läuft"></span>' : ''}
-          <span class="plate-count">${items.length}</span>
-        </span>
-        <span class="plate-rivet"></span>
-      </div>
+      <button type="button" class="tray-del-btn" data-tray-del="${key}" title="Korb entfernen" aria-label="Korb entfernen">×</button>
+
+      ${isEditing ? `
+        <div class="tray-plate-editor" data-tray-editor="${key}">
+          <div class="tray-plate-edit-row">
+            <input type="text" class="tray-plate-input" data-tray-input="${key}" value="${escHtml(tray.label)}" maxlength="22" autocomplete="off" />
+            <button type="button" class="tray-plate-ok" data-tray-ok="${key}" title="Speichern">✓</button>
+          </div>
+          <div class="tray-color-row">
+            ${TRAY_COLORS.map(c => `<button type="button" class="tray-color-swatch ${tray.color.toLowerCase() === c.toLowerCase() ? 'active' : ''}" data-tray-color="${c}" style="background:${c}" aria-label="Farbe ${c}"></button>`).join('')}
+          </div>
+        </div>
+      ` : `
+        <div class="tray-metal-plate" data-tray-plate="${key}" title="Doppelklick: Name &amp; Farbe ändern">
+          <span class="plate-rivet"></span>
+          <span class="plate-cardstock">
+            <span class="plate-dot" style="background:${tray.color}"></span>
+            <span class="plate-label-text">${escHtml(tray.label)}</span>
+            ${hasRunningTimer ? '<span class="plate-running-pulse" title="Stoppuhr läuft"></span>' : ''}
+            <span class="plate-count">${items.length}</span>
+          </span>
+          <span class="plate-rivet"></span>
+        </div>
+      `}
     `;
   }
 
@@ -6166,36 +6055,25 @@
     `;
   }
 
-  function buildTseFooterHTML(bon, interactive) {
+  function buildTseFooterHTML(bon) {
     const codeText = getBonBarcodeText(bon);
     const barSvg = CODE128.toSVG(codeText, bon.type === 'summary' ? '#2f210b' : '#1b1d20', 6);
     const numStr = `#${String(bon.num).padStart(4, '0')}`;
     const dateStr = formatDateShortDE(bon.createdAt);
     const timeStr = formatTimeHM(bon.createdAt);
-    const pill = interactive
-      ? `<button type="button" class="bon-barcode-qr-pill" data-qr-zoom="${bon.id}" data-no-drag="1" title="Scanbaren QR-Code öffnen" aria-label="QR-Code öffnen">QR</button>`
-      : '';
 
     return `
       <div class="bon-barcode-footer">
-        <div class="bon-barcode-box">${barSvg}${pill}</div>
+        <div class="bon-barcode-box">${barSvg}</div>
         <div class="bon-barcode-meta">${numStr} · ${dateStr} · ${timeStr} · TSE OK</div>
       </div>
     `;
   }
 
-  function syncBonQrDom(bonId) {
-    // Only refresh the zoomed QR modal if it happens to be open for this exact bon
-    if (qrZoomModal.classList.contains('open') && qrZoomModal.dataset.bonId === bonId) {
-      const bon = state.bons.find(b => b.id === bonId);
-      if (bon) qrZoomFrame.innerHTML = QR.toSVG(formatBonForQr(bon), 3, '#111214');
-    }
-  }
-
   function buildBonCardHTML(bon, interactive = true) {
     const expBtn = interactive ? exportTriggerHTML(bon.id) : '';
     const storeHead = `<div class="bon-store-head">TASK PRINT-O-MAT</div>`;
-    const tseFooter = buildTseFooterHTML(bon, interactive);
+    const tseFooter = buildTseFooterHTML(bon);
     const titleHtml = (interactive && editingTitleBonId === bon.id)
       ? `<input type="text" class="bon-title-edit" data-title-edit="${bon.id}" data-no-drag="1" value="${escHtml(bon.title)}" autocomplete="off" />`
       : `<div class="bon-title" data-bon-title="${bon.id}" title="Doppelklick zum Bearbeiten">${escHtml(bon.title)}</div>`;
@@ -6445,27 +6323,15 @@
     const todosListHtml = todos.length ? `
       <hr class="bon-divider" />
       <ul class="bon-todos">
-        ${todos.map(t => {
-          const isEditingThis = !!(interactive && editingTodoRef && editingTodoRef.bonId === bon.id && editingTodoRef.todoId === t.id);
-          if (isEditingThis) {
-            return `
-              <li class="bon-todo editing ${t.done ? 'done' : ''}" data-todo-id="${t.id}" data-no-drag="1">
-                <span class="bon-todo-box" data-no-drag="1">${t.done ? '✓' : ''}</span>
-                <input type="text" class="bon-todo-edit" data-todo-edit="${t.id}" data-no-drag="1" value="${escHtml(t.text)}" autocomplete="off" />
-              </li>
-            `;
-          }
-          return `
-            <li class="bon-todo ${t.done ? 'done' : ''}" data-todo-id="${t.id}">
-              <span class="bon-todo-box" data-no-drag="1" title="Abhaken">${t.done ? '✓' : ''}</span>
-              <span class="bon-todo-text" data-todo-text="${t.id}" title="Klick: abhaken · Doppelklick: bearbeiten · Ziehen: Bon bewegen">
-                ${escHtml(t.text)}
-                ${buildTodoStrikeSVG(t.id)}
-              </span>
-              ${interactive ? `<button type="button" class="bon-todo-del" data-todo-del="${t.id}" data-no-drag="1" title="To-do löschen" aria-label="To-do löschen">×</button>` : ''}
-            </li>
-          `;
-        }).join('')}
+        ${todos.map(t => `
+          <li class="bon-todo ${t.done ? 'done' : ''}" data-todo-id="${t.id}">
+            <span class="bon-todo-box" data-no-drag="1" title="Abhaken">${t.done ? '✓' : ''}</span>
+            <span class="bon-todo-text" title="Klick: abhaken · Ziehen: Bon bewegen">
+              ${escHtml(t.text)}
+              ${buildTodoStrikeSVG(t.id)}
+            </span>
+          </li>
+        `).join('')}
       </ul>
     ` : '';
 
@@ -6505,12 +6371,6 @@
           ${todosListHtml}
         </div>
         ${todosProgressHtml}
-        ${interactive ? `
-          <form class="bon-add-todo-row" data-add-todo-form="${bon.id}">
-            <input type="text" class="bon-add-todo-input" data-no-drag="1" placeholder="+ To-do..." autocomplete="off" />
-            <button type="submit" class="bon-add-todo-btn" data-no-drag="1" title="To-do hinzufügen">+</button>
-          </form>
-        ` : ''}
         ${stopwatchHtml}
         <div class="bon-stamp ${allDone ? 'show' : ''}">ERLEDIGT</div>
         ${tseFooter}
@@ -6568,10 +6428,206 @@
   }
 
   function renderWireTrays() {
-    ['wip', 'todo', 'note'].forEach(k => {
-      trayEls[k].innerHTML = buildWireTrayMarkup(k);
+    const trays = state.trays || [];
+    const count = trays.length;
+
+    trayTower.classList.toggle('empty', count === 0);
+    trayTower.classList.toggle('single', count === 1);
+    trayTower.classList.toggle('at-max', count >= MAX_TRAYS);
+
+    if (count >= 5) trayTower.dataset.density = 'tight';
+    else if (count === 4) trayTower.dataset.density = 'compact';
+    else delete trayTower.dataset.density;
+
+    trayEls.clear();
+    trayListEl.innerHTML = '';
+
+    trays.forEach(tray => {
+      const el = document.createElement('div');
+      el.className = 'wire-tray' + (editingTrayId === tray.id ? ' editing-plate' : '');
+      el.innerHTML = buildWireTrayMarkup(tray);
+      trayEls.set(tray.id, el);
+      bindWireTrayElement(el, tray);
+      trayListEl.appendChild(el);
+    });
+
+    if (editingTrayId) {
+      const edEl = trayEls.get(editingTrayId);
+      const inp = edEl && edEl.querySelector(`[data-tray-input="${editingTrayId}"]`);
+      if (inp && document.activeElement !== inp) {
+        inp.focus();
+        inp.select();
+      }
+    }
+  }
+
+  function bindWireTrayElement(el, tray) {
+    const delBtn = el.querySelector('[data-tray-del]');
+    if (delBtn) {
+      delBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        deleteWireTray(tray.id);
+      });
+    }
+
+    const plateEl = el.querySelector('[data-tray-plate]');
+    if (plateEl) {
+      plateEl.addEventListener('click', e => {
+        e.stopPropagation();
+        if (plateTapTimer) {
+          clearTimeout(plateTapTimer);
+          plateTapTimer = null;
+          openTrayPlateEditor(tray.id);
+          return;
+        }
+        plateTapTimer = setTimeout(() => {
+          plateTapTimer = null;
+          openTrayRail(tray.id);
+        }, 230);
+      });
+    }
+
+    const editorEl = el.querySelector('[data-tray-editor]');
+    if (editorEl) {
+      editorEl.addEventListener('click', e => e.stopPropagation());
+      const inp = editorEl.querySelector('[data-tray-input]');
+      const okBtn = editorEl.querySelector('[data-tray-ok]');
+
+      if (okBtn) {
+        okBtn.addEventListener('pointerdown', e => e.preventDefault());
+        okBtn.addEventListener('click', e => {
+          e.stopPropagation();
+          commitTrayPlateEdit(false);
+        });
+      }
+
+      editorEl.querySelectorAll('[data-tray-color]').forEach(btn => {
+        btn.addEventListener('pointerdown', e => e.preventDefault());
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          const chosen = btn.dataset.trayColor;
+          if (!chosen) return;
+          tray.color = chosen;
+          editorEl.querySelectorAll('[data-tray-color]').forEach(s => s.classList.toggle('active', s === btn));
+          saveState();
+          if (openTrayKey === tray.id) renderTrayRailContent(openTrayKey, false);
+        });
+      });
+
+      if (inp) {
+        inp.addEventListener('keydown', e => {
+          e.stopPropagation();
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            commitTrayPlateEdit(false);
+          } else if (e.key === 'Escape') {
+            e.preventDefault();
+            commitTrayPlateEdit(true);
+          }
+        });
+        inp.addEventListener('blur', () => {
+          if (editingTrayId === tray.id) commitTrayPlateEdit(false);
+        });
+      }
+    }
+
+    el.addEventListener('click', e => {
+      if (e.target.closest('[data-tray-del]') || e.target.closest('[data-tray-plate]') || e.target.closest('[data-tray-editor]')) return;
+      if (editingTrayId) commitTrayPlateEdit(false);
+      openTrayRail(tray.id);
     });
   }
+
+  function openTrayPlateEditor(trayId) {
+    const tray = getTrayById(trayId);
+    if (!tray) return;
+    commitActiveEdit();
+    editingTrayId = tray.id;
+    editingTrayBackup = { label: tray.label, color: tray.color };
+    renderWireTrays();
+  }
+
+  function commitTrayPlateEdit(cancel = false) {
+    if (!editingTrayId) return;
+    const trayId = editingTrayId;
+    const tray = getTrayById(trayId);
+    const el = trayEls.get(trayId);
+    const inp = el && el.querySelector(`[data-tray-input="${trayId}"]`);
+
+    if (tray) {
+      if (cancel && editingTrayBackup) {
+        tray.label = editingTrayBackup.label;
+        tray.color = editingTrayBackup.color;
+      } else if (inp) {
+        const val = inp.value.trim().toUpperCase().slice(0, 22);
+        if (val) tray.label = val;
+      }
+    }
+
+    editingTrayId = null;
+    editingTrayBackup = null;
+    saveState();
+    renderWireTrays();
+    if (openTrayKey === trayId) renderTrayRailContent(openTrayKey, false);
+  }
+
+  function addWireTray() {
+    if (state.trays.length >= MAX_TRAYS) return;
+    commitActiveEdit();
+    const usedColors = new Set(state.trays.map(t => t.color.toLowerCase()));
+    const nextColor = TRAY_COLORS.find(c => !usedColors.has(c.toLowerCase())) || TRAY_COLORS[state.trays.length % TRAY_COLORS.length];
+    const newTray = {
+      id: 't_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 5),
+      label: `KORB ${state.trays.length + 1}`,
+      color: nextColor
+    };
+    state.trays.unshift(newTray);
+    editingTrayId = newTray.id;
+    editingTrayBackup = { label: newTray.label, color: newTray.color };
+    saveState();
+    renderWireTrays();
+  }
+
+  function deleteWireTray(trayId) {
+    const idx = state.trays.findIndex(t => t.id === trayId);
+    if (idx === -1) return;
+    if (editingTrayId === trayId) {
+      editingTrayId = null;
+      editingTrayBackup = null;
+    }
+    if (openTrayKey === trayId) closeTrayRail();
+
+    state.trays.splice(idx, 1);
+
+    const rescued = state.bons.filter(b => b.location === trayId);
+    const mobile = isMobile();
+    const bonW = mobile ? 210 : 232;
+    const baseX = mobile
+      ? Math.max(12, Math.floor((window.innerWidth - bonW) * 0.5))
+      : clamp(window.innerWidth - 520, 320, Math.max(320, window.innerWidth - bonW - 24));
+    const baseY = mobile ? 176 : 120;
+
+    rescued.forEach((b, i) => {
+      b.location = 'desk';
+      b.x = clamp(baseX - i * 18, 14, Math.max(14, window.innerWidth - bonW - 14));
+      b.y = clamp(baseY + i * 24, 24, Math.max(24, window.innerHeight - 180));
+      b.rot = (Math.random() * 5 - 2.5);
+      b.z = ++topZ;
+    });
+
+    saveState();
+    renderAll();
+    if (rescued.length) {
+      showGlobalToast(`Korb entfernt · ${rescued.length} Bon${rescued.length === 1 ? '' : 's'} auf dem Desk`);
+    } else {
+      showGlobalToast('Korb entfernt');
+    }
+  }
+
+  trayAddBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    addWireTray();
+  });
 
   // Unified SVG rendering so the steel needle ALWAYS emerges cleanly OUT OF the top sheet's center hole!
   function renderSpikePile() {
@@ -6662,14 +6718,6 @@
       });
     }
 
-    const qrBtn = containerEl.querySelector('[data-qr-zoom]');
-    if (qrBtn) {
-      qrBtn.addEventListener('click', e => {
-        e.stopPropagation();
-        openQrZoomModal(bon.id);
-      });
-    }
-
     if (!containerEl.dataset.ctxBound) {
       containerEl.dataset.ctxBound = '1';
       containerEl.addEventListener('contextmenu', e => {
@@ -6697,66 +6745,11 @@
 
     containerEl.querySelectorAll('.bon-todo').forEach(li => {
       const todoId = li.dataset.todoId;
-
-      const delBtn = li.querySelector('[data-todo-del]');
-      if (delBtn) {
-        delBtn.addEventListener('click', e => {
-          e.stopPropagation();
-          deleteBonTodo(bon.id, todoId);
-        });
-      }
-
-      const editInput = li.querySelector('[data-todo-edit]');
-      if (editInput) {
-        let cancelled = false;
-        let committed = false;
-        const finishTodoEdit = () => {
-          if (committed || !editingTodoRef || editingTodoRef.bonId !== bon.id || editingTodoRef.todoId !== todoId) return;
-          committed = true;
-          const item = (bon.todos || []).find(t => t.id === todoId);
-          if (!cancelled && item) {
-            const val = editInput.value.trim();
-            if (val) item.text = val;
-          }
-          editingTodoRef = null;
-          saveState();
-          refreshSingleDeskBon(bon.id);
-          syncBonQrDom(bon.id);
-        };
-        editInput.addEventListener('click', e => e.stopPropagation());
-        editInput.addEventListener('keydown', e => {
-          e.stopPropagation();
-          if (e.key === 'Enter') {
-            e.preventDefault();
-            finishTodoEdit();
-          } else if (e.key === 'Escape') {
-            e.preventDefault();
-            cancelled = true;
-            finishTodoEdit();
-          }
-        });
-        editInput.addEventListener('blur', finishTodoEdit);
-        return;
-      }
-
       li.addEventListener('dblclick', e => e.stopPropagation());
-
       li.addEventListener('click', e => {
-        if (e.target.closest('.bon-todo-del') || e.target.closest('.bon-todo-edit')) return;
         if (dragCtx || Date.now() < suppressTodoClickUntil) return;
         e.stopPropagation();
         toggleBonTodoDone(bon.id, todoId, li, containerEl);
-
-        if (e.target.closest('[data-todo-text]')) {
-          const tapKey = `${bon.id}:${todoId}`;
-          const nowMs = Date.now();
-          if (e.detail === 2 || (lastTodoTap.key === tapKey && (nowMs - lastTodoTap.time) < 380)) {
-            lastTodoTap = { key: null, time: 0 };
-            openInlineTodoEdit(bon.id, todoId);
-            return;
-          }
-          lastTodoTap = { key: tapKey, time: nowMs };
-        }
       });
     });
 
@@ -6815,7 +6808,6 @@
         editingTitleBonId = null;
         saveState();
         refreshSingleDeskBon(bon.id);
-        syncBonQrDom(bon.id);
         if (bon.location !== 'desk') renderWireTrays();
       };
       titleInput.addEventListener('keydown', e => {
@@ -6845,43 +6837,6 @@
           }
         }
       }, { passive: true });
-    }
-
-    // Inline "+ To-do" form on work bons (desk & tray rail)
-    const addForm = containerEl.querySelector('[data-add-todo-form]');
-    if (addForm) {
-      const inp = addForm.querySelector('.bon-add-todo-input');
-      if (inp) {
-        inp.addEventListener('keydown', e => {
-          e.stopPropagation();
-          if (e.key === 'Escape') {
-            e.preventDefault();
-            inp.value = '';
-            inp.blur();
-          }
-        });
-      }
-      addForm.addEventListener('submit', e => {
-        e.preventDefault();
-        e.stopPropagation();
-        if (!inp) return;
-        const txt = inp.value.trim();
-        if (!txt) return;
-        if (!Array.isArray(bon.todos)) bon.todos = [];
-        bon.todos.push({ id: uid(), text: txt, done: false });
-        saveState();
-        refreshSingleDeskBon(bon.id);
-        syncBonQrDom(bon.id);
-        const scope = bon.location === 'desk'
-          ? deskLayer.querySelector(`.bon-wrapper[data-id="${bon.id}"]`)
-          : trayRailTrack;
-        const nextSb = scope && (scope === trayRailTrack
-          ? (scope.querySelector(`[data-add-todo-form="${bon.id}"]`)?.closest('.bon-card')?.querySelector('.bon-scroll-body'))
-          : scope.querySelector('.bon-scroll-body'));
-        if (nextSb) nextSb.scrollTop = nextSb.scrollHeight;
-        const nextInp = scope && scope.querySelector(`[data-add-todo-form="${bon.id}"] .bon-add-todo-input`);
-        if (nextInp) nextInp.focus();
-      });
     }
   }
 
@@ -6917,21 +6872,6 @@
     } else {
       refreshSingleDeskBon(bonId);
     }
-    syncBonQrDom(bonId);
-  }
-
-  function deleteBonTodo(bonId, todoId) {
-    const bon = state.bons.find(b => b.id === bonId);
-    if (!bon || !Array.isArray(bon.todos)) return;
-    if (editingTodoRef && editingTodoRef.bonId === bonId && editingTodoRef.todoId === todoId) {
-      editingTodoRef = null;
-    }
-    const next = bon.todos.filter(t => t.id !== todoId);
-    if (next.length === bon.todos.length) return;
-    bon.todos = next;
-    saveState();
-    refreshSingleDeskBon(bonId);
-    syncBonQrDom(bonId);
   }
 
   function commitActiveEdit(exceptBonId = null) {
@@ -6950,28 +6890,7 @@
       if (bon) {
         saveState();
         refreshSingleDeskBon(prevId);
-        syncBonQrDom(prevId);
         if (bon.location !== 'desk') renderWireTrays();
-      }
-    }
-
-    if (editingTodoRef && editingTodoRef.bonId !== exceptBonId) {
-      const { bonId: prevBonId, todoId: prevTodoId } = editingTodoRef;
-      const bon = state.bons.find(b => b.id === prevBonId);
-      const item = bon && (bon.todos || []).find(t => t.id === prevTodoId);
-      const scope = bon && bon.location === 'desk'
-        ? deskLayer.querySelector(`.bon-wrapper[data-id="${prevBonId}"]`)
-        : trayRailTrack;
-      const inp = scope && scope.querySelector(`[data-todo-edit="${prevTodoId}"]`);
-      if (item && inp) {
-        const val = inp.value.trim();
-        if (val) item.text = val;
-      }
-      editingTodoRef = null;
-      if (bon) {
-        saveState();
-        refreshSingleDeskBon(prevBonId);
-        syncBonQrDom(prevBonId);
       }
     }
 
@@ -6980,22 +6899,9 @@
       editingTimeBonId = null;
       refreshSingleDeskBon(prev);
     }
-  }
 
-  function openInlineTodoEdit(bonId, todoId) {
-    if (editingTodoRef && editingTodoRef.bonId === bonId && editingTodoRef.todoId === todoId) return;
-    const bon = state.bons.find(b => b.id === bonId);
-    if (!bon || !Array.isArray(bon.todos) || !bon.todos.some(t => t.id === todoId)) return;
-    commitActiveEdit();
-    editingTodoRef = { bonId, todoId };
-    refreshSingleDeskBon(bonId);
-    const scope = bon.location === 'desk'
-      ? deskLayer.querySelector(`.bon-wrapper[data-id="${bonId}"]`)
-      : trayRailTrack;
-    const inp = scope && scope.querySelector(`[data-todo-edit="${todoId}"]`);
-    if (inp) {
-      inp.focus();
-      inp.select();
+    if (editingTrayId) {
+      commitTrayPlateEdit(false);
     }
   }
 
@@ -7021,7 +6927,264 @@
   /* =========================================================
      STEPPER-MOTOR PRINTING & ZERO-GLITCH TEAR-OFF ENGINE
      ========================================================= */
+  function finishActiveFeedIn() {
+    if (!activeFeedIn) return;
+    const f = activeFeedIn;
+    activeFeedIn = null;
+    if (f.rafId) cancelAnimationFrame(f.rafId);
+    if (f.stepTimer) clearInterval(f.stepTimer);
+    if (f.shredTimer) clearTimeout(f.shredTimer);
+    if (f.openTimer) clearTimeout(f.openTimer);
+    if (f.sourceEl && f.sourceEl.parentNode) f.sourceEl.remove();
+    if (!activePrint) {
+      printStage.innerHTML = '';
+      printStage.classList.remove('has-bon');
+      printerChassis.classList.remove('vibrating');
+      printerLed.classList.remove('blinking');
+    }
+    if (f.openNow) f.openNow();
+  }
+
+  function spawnPaperShreds(isCalc) {
+    const unitW = shredStage.offsetWidth || 308;
+    const count = 15;
+    const strips = [];
+
+    for (let i = 0; i < count; i++) {
+      const el = document.createElement('div');
+      el.className = 'shred-strip' + (isCalc ? ' is-calc' : '');
+      const w = 7 + Math.random() * 8;
+      const h = 14 + Math.random() * 14;
+      el.style.width = w.toFixed(1) + 'px';
+      el.style.height = h.toFixed(1) + 'px';
+      shredStage.appendChild(el);
+
+      const startX = 24 + (unitW - 56) * ((i + 0.5) / count) + (Math.random() * 16 - 8);
+      const sideBias = (startX < unitW * 0.5 ? -1 : 1) * (0.4 + Math.random() * 0.9);
+      strips.push({
+        el,
+        x: startX,
+        y: 12 + Math.random() * 14,
+        vx: sideBias + (Math.random() * 1.4 - 0.7),
+        vy: -(1.2 + Math.random() * 2.4),
+        rotZ: Math.random() * 360,
+        vRotZ: (Math.random() * 10 - 5),
+        rotX: Math.random() * 180,
+        vRotX: 5 + Math.random() * 8,
+        flutterPhase: Math.random() * Math.PI * 2,
+        flutterAmp: 0.4 + Math.random() * 0.85,
+        delay: i * 16 + Math.random() * 45,
+        life: 720 + Math.random() * 280
+      });
+    }
+
+    const t0 = performance.now();
+    function step(now) {
+      let alive = 0;
+      for (const s of strips) {
+        const dt = now - t0 - s.delay;
+        if (dt < 0) {
+          s.el.style.opacity = '0';
+          alive++;
+          continue;
+        }
+        const u = dt / s.life;
+        if (u >= 1) {
+          if (s.el.parentNode) s.el.remove();
+          continue;
+        }
+        alive++;
+        s.vy += 0.24; // gravity
+        s.vx *= 0.985;
+        s.flutterPhase += 0.16;
+        s.x += s.vx + Math.sin(s.flutterPhase) * s.flutterAmp;
+        s.y += s.vy;
+        s.rotZ += s.vRotZ;
+        s.rotX += s.vRotX;
+        const opacity = u < 0.12 ? (u / 0.12) : (u > 0.62 ? Math.max(0, 1 - (u - 0.62) / 0.38) : 1);
+        s.el.style.opacity = opacity.toFixed(3);
+        s.el.style.transform = `translate3d(${s.x.toFixed(1)}px, ${s.y.toFixed(1)}px, 0) rotateZ(${s.rotZ.toFixed(1)}deg) rotateX(${s.rotX.toFixed(1)}deg)`;
+      }
+      if (alive > 0) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function isBonFeedable(bon) {
+    if (!bon) return false;
+    if (bon.type === 'summary') return false;
+    if (bon.type === 'calc') return !!bon.calcData;
+    return true;
+  }
+
+  function feedAndShredBonIntoPrinter(bon, sourceWrapEl = null, dragSnap = null) {
+    if (!isBonFeedable(bon)) return;
+    if (activePrint) forceReleaseActivePrintToDesk();
+    if (activeFeedIn) finishActiveFeedIn();
+    commitActiveEdit();
+
+    if (bon.timerStartedAt) {
+      pauseBonTimer(bon);
+      updateRunningTabTitle();
+    }
+
+    // Snapshot data before physically removing the old bon
+    const bonSnap = bon.type === 'calc'
+      ? {
+          type: 'calc',
+          title: bon.title,
+          calcData: JSON.parse(JSON.stringify(bon.calcData))
+        }
+      : {
+          type: 'work',
+          title: bon.title,
+          durationMin: bon.durationMin || null,
+          elapsedMs: bon.elapsedMs || 0,
+          todos: (bon.todos || []).map(t => ({ text: t.text, done: !!t.done }))
+        };
+    const visualBonCopy = JSON.parse(JSON.stringify(bon));
+
+    // Delete old bon immediately from state so it can never be duplicated
+    state.bons = state.bons.filter(b => b.id !== bon.id);
+    if (openTrayKey) closeTrayRail();
+    saveState();
+    renderWireTrays();
+
+    let opened = false;
+    const openComposerWithSnap = () => {
+      if (opened) return;
+      opened = true;
+      if (bonSnap.type === 'calc') {
+        loadCalcBonIntoCalculator(bonSnap);
+      } else {
+        loadWorkBonIntoComposer(bonSnap);
+      }
+    };
+
+    const feedCtx = {
+      rafId: 0,
+      stepTimer: null,
+      shredTimer: null,
+      openTimer: null,
+      sourceEl: sourceWrapEl,
+      openNow: openComposerWithSnap
+    };
+    activeFeedIn = feedCtx;
+
+    const beginSlotRetract = () => {
+      if (activeFeedIn !== feedCtx) return;
+      if (sourceWrapEl && sourceWrapEl.parentNode) sourceWrapEl.remove();
+
+      printStage.innerHTML = '';
+      const carrier = document.createElement('div');
+      carrier.className = 'printing-bon-carrier';
+      carrier.style.pointerEvents = 'none';
+      carrier.innerHTML = buildBonCardHTML(visualBonCopy, false);
+      printStage.appendChild(carrier);
+
+      const fullHeight = Math.max(170, carrier.getBoundingClientRect().height || 240);
+      const totalSteps = 8;
+      let step = 0;
+
+      printerChassis.classList.add('vibrating');
+      printerLed.classList.add('blinking');
+      SFX.shred();
+
+      // Eject shredded paper confetti behind the printer mid-feed
+      feedCtx.shredTimer = setTimeout(() => {
+        spawnPaperShreds(bonSnap.type === 'calc');
+      }, 115);
+
+      // Open prefilled composer smoothly as shreds begin falling
+      feedCtx.openTimer = setTimeout(() => {
+        openComposerWithSnap();
+      }, 280);
+
+      feedCtx.stepTimer = setInterval(() => {
+        if (activeFeedIn !== feedCtx) {
+          clearInterval(feedCtx.stepTimer);
+          return;
+        }
+        step++;
+        const u = Math.min(1, step / totalSteps);
+        const y = -fullHeight * u;
+        carrier.style.transform = `translateY(${y.toFixed(1)}px)`;
+        if (step >= totalSteps) {
+          clearInterval(feedCtx.stepTimer);
+          feedCtx.stepTimer = null;
+          if (!activePrint) {
+            printStage.innerHTML = '';
+            printStage.classList.remove('has-bon');
+            printerChassis.classList.remove('vibrating');
+            printerLed.classList.remove('blinking');
+          }
+          openComposerWithSnap();
+          if (activeFeedIn === feedCtx) activeFeedIn = null;
+        }
+      }, 48);
+    };
+
+    // If we have a visible bon element on the desk, glide it neatly to the printer mouth first
+    if (sourceWrapEl && sourceWrapEl.isConnected) {
+      const cardEl = sourceWrapEl.querySelector('.bon-card');
+      const sheenEl = sourceWrapEl.querySelector('.bon-flutter-sheen');
+      const curRect = sourceWrapEl.getBoundingClientRect();
+      const bonW = sourceWrapEl.offsetWidth || 232;
+      const stageRect = printStage.getBoundingClientRect();
+      const targetX = stageRect.left + (stageRect.width - bonW) * 0.5;
+      const targetY = stageRect.top;
+
+      const startX = dragSnap ? dragSnap.x : curRect.left;
+      const startY = dragSnap ? dragSnap.y : curRect.top;
+      const startRotZ = dragSnap ? dragSnap.rotZ : (bon.rot || 0);
+      const startTiltX = dragSnap ? dragSnap.tiltX : 0;
+      const startTiltY = dragSnap ? dragSnap.tiltY : 0;
+      const startScale = dragSnap ? dragSnap.scale : 1;
+
+      sourceWrapEl.classList.remove('dragging');
+      sourceWrapEl.style.pointerEvents = 'none';
+      sourceWrapEl.style.transition = '';
+      sourceWrapEl.style.zIndex = '9400';
+      if (cardEl) {
+        cardEl.style.transition = '';
+        cardEl.style.transformOrigin = '50% 8%';
+      }
+
+      const T_ALIGN = 135;
+      const t0 = performance.now();
+      const alignFrame = now => {
+        if (activeFeedIn !== feedCtx) return;
+        const u = easeOutCubic(clamp((now - t0) / T_ALIGN, 0, 1));
+        const cx = lerp(startX, targetX, u);
+        const cy = lerp(startY, targetY, u);
+        const sc = lerp(startScale, 1, u);
+        const rZ = lerp(startRotZ, 0, u);
+        const rX = lerp(startTiltX, 0, u);
+        const rY = lerp(startTiltY, 0, u);
+
+        sourceWrapEl.style.left = cx.toFixed(1) + 'px';
+        sourceWrapEl.style.top = cy.toFixed(1) + 'px';
+        sourceWrapEl.style.transform = 'rotate(0deg)';
+        if (cardEl) {
+          cardEl.style.transform = `scale(${sc.toFixed(3)}) rotateZ(${rZ.toFixed(2)}deg) rotateX(${rX.toFixed(2)}deg) rotateY(${rY.toFixed(2)}deg)`;
+          cardEl.style.boxShadow = '';
+        }
+        if (sheenEl) sheenEl.style.background = '';
+
+        if (u < 1) {
+          feedCtx.rafId = requestAnimationFrame(alignFrame);
+        } else {
+          beginSlotRetract();
+        }
+      };
+      feedCtx.rafId = requestAnimationFrame(alignFrame);
+    } else {
+      beginSlotRetract();
+    }
+  }
+
   function startPrintingBon(bon) {
+    if (activeFeedIn) finishActiveFeedIn();
     if (activePrint) forceReleaseActivePrintToDesk();
     if (!state.bons.find(b => b.id === bon.id)) {
       state.bons.push(bon);
@@ -7318,7 +7481,7 @@
       flutterPhase: 0,
       hoverTray: null,
       hoverSpike: false,
-      hoverCalcTarget: false,
+      hoverFeedTarget: false,
       rafId: 0
     };
 
@@ -7345,43 +7508,45 @@
   function updateDropTargets(px, py) {
     if (!dragCtx) return;
 
-    let overCalc = false;
-    if (dragCtx.bon.type === 'calc' && dragCtx.bon.calcData) {
+    let overFeed = false;
+    if (isBonFeedable(dragCtx.bon)) {
       const pr = printerChassis.getBoundingClientRect();
-      const overPrinter = (px >= pr.left - 10 && px <= pr.right + 10 && py >= pr.top - 10 && py <= pr.bottom + 10);
+      const overPrinter = (px >= pr.left - 12 && px <= pr.right + 12 && py >= pr.top - 10 && py <= pr.bottom + 16);
       let overComposer = false;
       if (!composerCard.classList.contains('collapsed')) {
         const cr = composerCard.getBoundingClientRect();
         overComposer = (px >= cr.left - 6 && px <= cr.right + 6 && py >= cr.top - 6 && py <= cr.bottom + 6);
       }
-      overCalc = overPrinter || overComposer;
-      printerChassis.classList.toggle('calc-drop-hover', overPrinter);
-      composerCard.classList.toggle('calc-drop-hover', overComposer);
+      overFeed = overPrinter || overComposer;
+      printerChassis.classList.toggle('feed-drop-hover', overPrinter);
+      composerCard.classList.toggle('feed-drop-hover', overComposer);
     } else {
-      printerChassis.classList.remove('calc-drop-hover');
-      composerCard.classList.remove('calc-drop-hover');
+      printerChassis.classList.remove('feed-drop-hover');
+      composerCard.classList.remove('feed-drop-hover');
     }
-    dragCtx.hoverCalcTarget = overCalc;
+    dragCtx.hoverFeedTarget = overFeed;
 
     const sr = spikeZone.getBoundingClientRect();
-    const overSpike = !overCalc && (px >= sr.left - 18 && px <= sr.right + 18 && py >= sr.top - 26 && py <= sr.bottom + 10);
+    const overSpike = !overFeed && (px >= sr.left - 18 && px <= sr.right + 18 && py >= sr.top - 26 && py <= sr.bottom + 10);
     dragCtx.hoverSpike = overSpike;
     spikeZone.classList.toggle('drop-hover', overSpike);
     spikeNeedleFront.classList.toggle('active', overSpike);
 
     let hitTray = null;
-    if (!overSpike && !overCalc) {
-      for (const k of ['wip', 'todo', 'note']) {
-        const r = trayEls[k].getBoundingClientRect();
+    if (!overSpike && !overFeed) {
+      for (const t of state.trays) {
+        const el = trayEls.get(t.id);
+        if (!el) continue;
+        const r = el.getBoundingClientRect();
         if (px >= r.left - 12 && px <= r.right + 12 && py >= r.top - 8 && py <= r.bottom + 8) {
-          hitTray = k;
+          hitTray = t.id;
           break;
         }
       }
     }
     dragCtx.hoverTray = hitTray;
-    ['wip', 'todo', 'note'].forEach(k => {
-      trayEls[k].classList.toggle('drop-hover', k === hitTray);
+    trayEls.forEach((el, k) => {
+      el.classList.toggle('drop-hover', k === hitTray);
     });
   }
 
@@ -7409,10 +7574,10 @@
     const bonH = d.wrapEl.offsetHeight || 240;
     const heightScale = clamp(240 / Math.max(240, bonH), 0.38, 1);
 
-    if (d.hoverCalcTarget) {
+    if (d.hoverFeedTarget) {
       targetTiltX = 18;
       targetTiltY = clamp(-dx * 0.14, -8, 8);
-      scale = 0.78;
+      scale = 0.84;
     } else if (d.hoverSpike) {
       targetTiltX = 36;
       targetTiltY = clamp(-dx * 0.10, -6, 6);
@@ -7472,10 +7637,10 @@
     window.removeEventListener('pointerup', onGlobalPointerUp);
     window.removeEventListener('pointercancel', onGlobalPointerUp);
 
-    ['wip', 'todo', 'note'].forEach(k => trayEls[k].classList.remove('drop-hover'));
+    trayEls.forEach(el => el.classList.remove('drop-hover'));
     spikeZone.classList.remove('drop-hover');
-    printerChassis.classList.remove('calc-drop-hover');
-    composerCard.classList.remove('calc-drop-hover');
+    printerChassis.classList.remove('feed-drop-hover');
+    composerCard.classList.remove('feed-drop-hover');
 
     const dragSnap = {
       x: d.curX,
@@ -7516,12 +7681,9 @@
       }, durMs + 40);
     };
 
-    if (commitDrop && d.hoverCalcTarget && d.bon.type === 'calc' && d.bon.calcData) {
-      loadCalcBonIntoCalculator(d.bon);
-      const wBack = d.wrapEl.offsetWidth || 232;
-      const backX = clamp(d.originX, 12, Math.max(12, window.innerWidth - wBack - 12));
-      const backY = clamp(d.originY, 12, Math.max(12, window.innerHeight - 130));
-      settleDraggedBon(backX, backY, d.originRot, 280);
+    if (commitDrop && d.hoverFeedTarget && isBonFeedable(d.bon)) {
+      deskLayer.classList.remove('is-dragging-active');
+      feedAndShredBonIntoPrinter(d.bon, d.wrapEl, dragSnap);
       return;
     }
 
@@ -7603,7 +7765,14 @@
   }
 
   function animateSlideIntoTray(bon, wrapEl, trayKey, snap) {
-    const trayEl = trayEls[trayKey];
+    const trayEl = trayEls.get(trayKey);
+    if (!trayEl) {
+      bon.location = trayKey;
+      saveState();
+      wrapEl.remove();
+      renderWireTrays();
+      return;
+    }
     // Snap tray out of .drop-hover scale so the front wire-mesh overlay aligns pixel-exact
     trayEl.style.transition = 'none';
     void trayEl.offsetWidth;
@@ -7718,10 +7887,13 @@
         if (!bounceTriggered && elapsed >= T_LAND + 10) {
           bounceTriggered = true;
           frontMask.remove();
-          trayEl.classList.remove('drop-bounce');
-          void trayEl.offsetWidth;
-          trayEl.classList.add('drop-bounce');
-          setTimeout(() => trayEl.classList.remove('drop-bounce'), 460);
+          const liveEl = trayEls.get(trayKey);
+          if (liveEl) {
+            liveEl.classList.remove('drop-bounce');
+            void liveEl.offsetWidth;
+            liveEl.classList.add('drop-bounce');
+            setTimeout(() => liveEl.classList.remove('drop-bounce'), 460);
+          }
         }
       }
 
@@ -7747,10 +7919,13 @@
         if (frontMask.parentNode) frontMask.remove();
         if (!stackUpdated) renderWireTrays();
         if (!bounceTriggered) {
-          trayEl.classList.remove('drop-bounce');
-          void trayEl.offsetWidth;
-          trayEl.classList.add('drop-bounce');
-          setTimeout(() => trayEl.classList.remove('drop-bounce'), 460);
+          const liveEl = trayEls.get(trayKey);
+          if (liveEl) {
+            liveEl.classList.remove('drop-bounce');
+            void liveEl.offsetWidth;
+            liveEl.classList.add('drop-bounce');
+            setTimeout(() => liveEl.classList.remove('drop-bounce'), 460);
+          }
         }
       }
     }
@@ -7932,12 +8107,14 @@
   }
 
   function updateTrayRailTitle(trayKey, shownCount, totalCount) {
-    const meta = TRAY_META[trayKey];
+    const meta = getTrayById(trayKey) || { label: 'KORB', color: '#94a3b8' };
     const countTxt = shownCount === totalCount ? `${totalCount}` : `${shownCount} / ${totalCount}`;
-    trayRailTitle.innerHTML = `<span class="plate-dot" style="background:${meta.color}; width:8px; height:8px;"></span><span>${meta.label}</span><span class="tray-filter-count">${countTxt}</span>`;
+    trayRailTitle.innerHTML = `<span class="plate-dot" style="background:${meta.color}; width:8px; height:8px;"></span><span>${escHtml(meta.label)}</span><span class="tray-filter-count">${countTxt}</span>`;
   }
 
   function openTrayRail(trayKey) {
+    if (!getTrayById(trayKey)) return;
+    commitActiveEdit();
     openTrayKey = trayKey;
     resetTrayFilter();
     trayRailBackdrop.classList.remove('closing-for-drag');
@@ -8147,10 +8324,6 @@
     });
   }
 
-  ['wip', 'todo', 'note'].forEach(k => {
-    trayEls[k].addEventListener('click', () => openTrayRail(k));
-  });
-
   trayRailClose.addEventListener('click', closeTrayRail);
   trayRailBackdrop.addEventListener('click', e => {
     if (e.target === trayRailBackdrop || e.target === trayRailTrack) closeTrayRail();
@@ -8246,13 +8419,51 @@
     compClock.textContent = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
   }
 
+  function syncCarriedTimeUI() {
+    if (carriedElapsedMs >= 1000) {
+      compCarryText.textContent = `⏱ Stoppuhr: ${formatStopwatchHMS(carriedElapsedMs)}`;
+      compCarryRow.classList.add('visible');
+    } else {
+      compCarryRow.classList.remove('visible');
+    }
+  }
+
+  compCarryClear.addEventListener('click', () => {
+    carriedElapsedMs = 0;
+    syncCarriedTimeUI();
+  });
+
   function renderComposerTodos() {
-    compTodoList.innerHTML = composerTodos.map((txt, idx) => `
-      <li class="comp-todo-item">
-        <span>□ ${escHtml(txt)}</span>
-        <button type="button" class="comp-todo-del" data-idx="${idx}">×</button>
+    compTodoList.innerHTML = composerTodos.map((item, idx) => `
+      <li class="comp-todo-item ${item.done ? 'done' : ''}">
+        <button type="button" class="comp-todo-chk" data-chk-idx="${idx}" title="Abhaken / Zurücksetzen">${item.done ? '☑' : '□'}</button>
+        <input type="text" class="comp-todo-item-input" data-edit-idx="${idx}" value="${escHtml(item.text)}" autocomplete="off" />
+        <button type="button" class="comp-todo-del" data-idx="${idx}" title="Entfernen">×</button>
       </li>
     `).join('');
+
+    compTodoList.querySelectorAll('[data-chk-idx]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const i = parseInt(btn.dataset.chkIdx, 10);
+        if (composerTodos[i]) {
+          composerTodos[i].done = !composerTodos[i].done;
+          renderComposerTodos();
+        }
+      });
+    });
+
+    compTodoList.querySelectorAll('[data-edit-idx]').forEach(inp => {
+      inp.addEventListener('input', () => {
+        const i = parseInt(inp.dataset.editIdx, 10);
+        if (composerTodos[i]) composerTodos[i].text = inp.value;
+      });
+      inp.addEventListener('keydown', e => {
+        if (e.key === 'Enter' && !e.metaKey && !e.ctrlKey) {
+          e.preventDefault();
+          compTodoInput.focus();
+        }
+      });
+    });
 
     compTodoList.querySelectorAll('.comp-todo-del').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -8265,10 +8476,37 @@
   function addComposerTodo() {
     const val = compTodoInput.value.trim();
     if (!val) return;
-    composerTodos.push(val);
+    composerTodos.push({ text: val, done: false });
     compTodoInput.value = '';
     renderComposerTodos();
     compTodoInput.focus();
+  }
+
+  function loadWorkBonIntoComposer(bonSnap) {
+    compTitle.value = bonSnap.title || '';
+    selectedMinutes = bonSnap.durationMin > 0 ? bonSnap.durationMin : null;
+    compTimeRow.querySelectorAll('.time-chip').forEach(c => c.classList.remove('active'));
+    compCustomWrap.classList.remove('visible');
+    compCustomMin.value = '';
+
+    if (selectedMinutes) {
+      const presetChip = compTimeRow.querySelector(`.time-chip[data-min="${selectedMinutes}"]`);
+      if (presetChip) {
+        presetChip.classList.add('active');
+      } else {
+        const customChip = compTimeRow.querySelector('.time-chip[data-min="custom"]');
+        if (customChip) customChip.classList.add('active');
+        compCustomWrap.classList.add('visible');
+        compCustomMin.value = String(selectedMinutes);
+      }
+    }
+
+    composerTodos = (bonSnap.todos || []).map(t => ({ text: String(t.text || ''), done: !!t.done }));
+    carriedElapsedMs = bonSnap.elapsedMs || 0;
+    compTodoInput.value = '';
+    renderComposerTodos();
+    syncCarriedTimeUI();
+    setComposerOpen(true, 'bon');
   }
 
   compTimeRow.querySelectorAll('.time-chip').forEach(chip => {
@@ -8800,26 +9038,33 @@
 
     // Regular Work Bon Print
     if (compTodoInput.value.trim()) {
-      composerTodos.push(compTodoInput.value.trim());
+      composerTodos.push({ text: compTodoInput.value.trim(), done: false });
       compTodoInput.value = '';
     }
 
-    const title = compTitle.value.trim() || (composerTodos.length ? composerTodos[0] : 'Kurze Notiz');
-    const todos = composerTodos.map(t => ({ id: uid(), text: t, done: false }));
+    const cleanTodos = composerTodos
+      .map(t => ({ text: String(t.text || '').trim(), done: !!t.done }))
+      .filter(t => t.text.length > 0);
+
+    const title = compTitle.value.trim() || (cleanTodos.length ? cleanTodos[0].text : 'Kurze Notiz');
+    const todos = cleanTodos.map(t => ({ id: uid(), text: t.text, done: t.done }));
 
     const newBon = createBon({
       title,
       durationMin: selectedMinutes,
+      elapsedMs: carriedElapsedMs || 0,
       todos
     });
 
     compTitle.value = '';
     composerTodos = [];
+    carriedElapsedMs = 0;
     selectedMinutes = null;
     compCustomMin.value = '';
     compCustomWrap.classList.remove('visible');
     compTimeRow.querySelectorAll('.time-chip').forEach(c => c.classList.remove('active'));
     renderComposerTodos();
+    syncCarriedTimeUI();
     saveState();
 
     startPrintingBon(newBon);
@@ -8853,11 +9098,20 @@
     exportTargetBonId = bonId;
     exportMenuHead.textContent = `#${String(bon.num).padStart(4, '0')} · ${bon.title}`;
     const isWorkEditable = bon.type !== 'summary' && bon.type !== 'calc' && bon.location !== 'spike';
+    const canFeedFromLive = isBonFeedable(bon) && bon.location !== 'spike';
+    const canLoadSpikedCalc = bon.type === 'calc' && !!bon.calcData && bon.location === 'spike';
+
+    expFeedEditBtn.style.display = (canFeedFromLive || canLoadSpikedCalc) ? 'flex' : 'none';
+    if (canFeedFromLive) {
+      expFeedEditLbl.textContent = 'Im Drucker bearbeiten';
+    } else if (canLoadSpikedCalc) {
+      expFeedEditLbl.textContent = 'In Rechner laden';
+    }
+
     expSetTimeBtn.style.display = isWorkEditable ? 'flex' : 'none';
     if (isWorkEditable) {
       expSetTimeLbl.textContent = bon.durationMin > 0 ? 'Planzeit ändern' : 'Planzeit setzen';
     }
-    expLoadCalcBtn.style.display = (bon.type === 'calc' && bon.calcData) ? 'flex' : 'none';
     bonExportMenu.classList.add('open');
 
     const mw = bonExportMenu.offsetWidth || 205;
@@ -8942,85 +9196,6 @@
     }
     return lines.join('\n');
   }
-
-  // Compact UTF-8 payload for TSE-QR (fewer bytes => larger, easier-to-scan QR modules!)
-  function formatBonForQr(bon) {
-    const numStr = `#${String(bon.num).padStart(4, '0')}`;
-    const lines = [];
-
-    if (bon.type === 'calc' && bon.calcData) {
-      const cd = bon.calcData;
-      lines.push(`${bon.title} (${numStr})`);
-      if (cd.mode === 'kalk') {
-        lines.push(`EP: ${formatDECurrency(cd.ep)} € | VK: ${formatDECurrency(cd.vk)} €`);
-        lines.push(`DB: ${formatDECurrency(cd.dbUnit)} € | Marge: ${formatDECurrency(cd.marge, 1)}%`);
-        if (Number.isFinite(cd.aufschlag)) lines.push(`Aufschlag: ${formatDECurrency(cd.aufschlag, 1)}%`);
-        if (cd.qty > 1) {
-          lines.push(`${cd.qty} Stk: VK ${formatDECurrency(cd.totalVk)} € | DB ${formatDECurrency(cd.totalDb)} €`);
-        }
-      } else {
-        (cd.lines || []).forEach(l => {
-          const n = l.note ? `${l.note} ` : '';
-          lines.push(`${n}${l.valText}${l.op ? ' ' + l.op : ''}`.trim());
-        });
-        lines.push(`SUMME: ${formatDECurrency(cd.total)}`);
-      }
-      return lines.join('\n');
-    }
-
-    if (bon.type === 'summary' && bon.summaryData) {
-      const sd = bon.summaryData;
-      const isWeek = sd.period === 'week';
-      const totalSec = typeof sd.totalSeconds === 'number' ? sd.totalSeconds : (sd.totalMinutes || 0) * 60;
-      lines.push(isWeek
-        ? `WOCHENFAZIT KW ${sd.kw} (${numStr})`
-        : `TAGESFAZIT ${formatDE(sd.date)} (${numStr})`);
-      lines.push(`${sd.bonCount} Bons | ${sd.doneTodoCount} To-dos | ${formatDurationSec(totalSec)}`);
-      const pushQrEntry = e => {
-        const eSec = typeof e.durationSec === 'number' ? e.durationSec : (e.durationMin || 0) * 60;
-        lines.push(`- ${e.title}${eSec > 0 ? ' (' + formatDurationSec(eSec) + ')' : ''}`);
-        (e.doneTodos || []).forEach(t => lines.push(`  [x] ${t}`));
-      };
-      if (isWeek && Array.isArray(sd.dayGroups)) {
-        sd.dayGroups.forEach(dg => {
-          lines.push(`${dg.dayLabel} (${dg.totalSec > 0 ? formatDurationSec(dg.totalSec) : '-'})`);
-          (dg.entries || []).forEach(pushQrEntry);
-        });
-      } else {
-        (sd.entries || []).forEach(pushQrEntry);
-      }
-      return lines.join('\n');
-    }
-
-    // Work Bon
-    lines.push(`${bon.title} (${numStr} ${formatDateShortDE(bon.createdAt)})`);
-    const meta = [];
-    const liveMs = getLiveElapsedMs(bon);
-    if (liveMs >= 1000) meta.push(`Zeit ${formatStopwatchHMS(liveMs)}`);
-    if (bon.durationMin > 0) meta.push(`Plan ${formatDuration(bon.durationMin)}`);
-    if (meta.length) lines.push(meta.join(' | '));
-    (bon.todos || []).forEach(t => lines.push(`${t.done ? '[x]' : '[ ]'} ${t.text}`));
-    return lines.join('\n');
-  }
-
-  function openQrZoomModal(bonId) {
-    const bon = state.bons.find(b => b.id === bonId);
-    if (!bon) return;
-    qrZoomModal.dataset.bonId = bonId;
-    qrZoomFrame.innerHTML = QR.toSVG(formatBonForQr(bon), 3, '#111214');
-    qrZoomTitle.textContent = `#${String(bon.num).padStart(4, '0')} · ${bon.title}`;
-    qrZoomModal.classList.add('open');
-  }
-
-  function closeQrZoomModal() {
-    qrZoomModal.classList.remove('open');
-    delete qrZoomModal.dataset.bonId;
-  }
-
-  qrZoomClose.addEventListener('click', closeQrZoomModal);
-  qrZoomModal.addEventListener('click', e => {
-    if (e.target === qrZoomModal) closeQrZoomModal();
-  });
 
   // Pure offline Canvas 2D Receipt Renderer (2x Retina PNG — zero clipping for long numbers & titles!)
   function renderBonToCanvasBlob(bon) {
@@ -9657,10 +9832,21 @@
     }
   });
 
-  expShowQrBtn.addEventListener('click', () => {
-    const id = exportTargetBonId;
+  expFeedEditBtn.addEventListener('click', () => {
+    const bon = state.bons.find(b => b.id === exportTargetBonId);
     closeBonExportMenu();
-    if (id) openQrZoomModal(id);
+    if (!bon) return;
+    if (bon.location === 'spike') {
+      if (bon.type === 'calc' && bon.calcData) {
+        if (archiveModal.classList.contains('open')) closeArchiveModal();
+        loadCalcBonIntoCalculator(bon);
+      }
+      return;
+    }
+    const deskWrap = bon.location === 'desk'
+      ? deskLayer.querySelector(`.bon-wrapper[data-id="${bon.id}"]`)
+      : null;
+    feedAndShredBonIntoPrinter(bon, deskWrap, null);
   });
 
   expSetTimeBtn.addEventListener('click', () => {
@@ -9678,15 +9864,6 @@
       const sb = ed.closest('.bon-scroll-body');
       if (sb) sb.scrollTop = 0;
     }
-  });
-
-  expLoadCalcBtn.addEventListener('click', () => {
-    const bon = state.bons.find(b => b.id === exportTargetBonId);
-    closeBonExportMenu();
-    if (!bon) return;
-    if (archiveModal.classList.contains('open')) closeArchiveModal();
-    if (openTrayKey) closeTrayRail();
-    loadCalcBonIntoCalculator(bon);
   });
 
   window.addEventListener('pointerdown', e => {
@@ -11172,9 +11349,10 @@
     const padRight = mobile ? 12 : 24;
     const bonW = mobile ? 210 : 232;
 
-    const trayRect = document.getElementById('tray-tower').getBoundingClientRect();
-    const traySafeTop = trayRect.top - 16;
-    const traySafeLeft = trayRect.left - 16;
+    const hasTrays = state.trays.length > 0;
+    const trayRect = hasTrays ? trayTower.getBoundingClientRect() : null;
+    const traySafeTop = trayRect ? (trayRect.top - 16) : (winH - 22);
+    const traySafeLeft = trayRect ? (trayRect.left - 16) : winW;
 
     const startX = mobile ? Math.max(12, Math.floor((winW - bonW) * 0.5)) : 338;
     const usableW = Math.max(bonW, winW - startX - padRight);
@@ -11191,7 +11369,7 @@
       const hitsCounter = !mobile && counterRect && (cx + bonW) > (counterRect.left - 14);
       colX.push(cx);
       colY.push(hitsCounter ? Math.max(padTop, Math.ceil(counterRect.bottom + 14)) : padTop);
-      colMaxY.push((!mobile && (cx + bonW) > traySafeLeft) ? Math.max(padTop + 120, traySafeTop) : (winH - 22));
+      colMaxY.push((!mobile && hasTrays && (cx + bonW) > traySafeLeft) ? Math.max(padTop + 120, traySafeTop) : (winH - 22));
     }
 
     deskBons.forEach(bon => {
@@ -11257,8 +11435,8 @@
         closeArchiveModal();
         closeBackupModal();
         closeNotifyModal();
-        closeQrZoomModal();
         closeInfoModal();
+        if (editingTrayId) commitTrayPlateEdit(true);
       }
       return;
     }
@@ -11270,7 +11448,6 @@
       archiveModal.classList.contains('open') ||
       backupModal.classList.contains('open') ||
       notifyModal.classList.contains('open') ||
-      qrZoomModal.classList.contains('open') ||
       infoModal.classList.contains('open')
     );
 
