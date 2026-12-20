@@ -6251,7 +6251,9 @@
 
   // Unified SVG rendering so the steel needle ALWAYS emerges cleanly OUT OF the top sheet's center hole!
   function renderSpikePile() {
-    const spiked = state.bons.filter(b => b.location === 'spike');
+    const spiked = state.bons
+      .filter(b => b.location === 'spike')
+      .sort((a, b) => (a.spikedAt || a.createdAt || 0) - (b.spikedAt || b.createdAt || 0));
     $('spike-count').textContent = spiked.length;
 
     const visible = spiked.slice(-14);
@@ -9328,10 +9330,11 @@
     if (isSearching) {
       shownBons = state.bons
         .filter(b => b.location === 'spike' && bonMatchesQuery(b, q, formatDE(getBonSpikeISO(b))))
-        .sort((a, b) => getBonSpikeISO(b).localeCompare(getBonSpikeISO(a)) || ((b.spikedAt || b.createdAt || 0) - (a.spikedAt || a.createdAt || 0));
+        .sort((a, b) => getBonSpikeISO(b).localeCompare(getBonSpikeISO(a)) || ((b.spikedAt || b.createdAt || 0) - (a.spikedAt || a.createdAt || 0)));
       statBons = shownBons.filter(b => b.type !== 'summary' && b.type !== 'calc');
     } else {
-      shownBons = getAllSpikedBonsForDate(isoDate).sort((a, b) => (b.spikedAt || b.createdAt || 0) - (a.spikedAt || a.createdAt || 0));
+      shownBons = getAllSpikedBonsForDate(isoDate)
+        .sort((a, b) => (b.spikedAt || b.createdAt || 0) - (a.spikedAt || a.createdAt || 0));
       statBons = getWorkBonsForDate(isoDate);
     }
 
